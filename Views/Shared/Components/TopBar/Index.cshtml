@@ -1,0 +1,71 @@
+@model FossTech.ViewComponents.TopBarViewModel
+
+<section class="headcolor">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7 d-none d-md-block d-xl-block">
+                <ul class="top-search-list" style="margin-top: 20px;">
+                    <li>
+                        <span class="text-blue">
+                            @Model.BusinessProfile.BusinessName
+                        </span>
+                    </li>
+                    <li>
+                        <span class="text-blue">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:@Model.BusinessProfile?.RegisteredContactNumber" style="color: inherit; text-decoration: none;">@Model.BusinessProfile?.RegisteredContactNumber</a>
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile?.AlternateContactNumber))
+                            {
+                                <span> / <a href="tel:@Model.BusinessProfile.AlternateContactNumber" style="color: inherit; text-decoration: none;">@Model.BusinessProfile.AlternateContactNumber</a></span>
+                            }
+                        </span>
+                    </li>
+                    <li>
+                        <span class="text-blue">
+                            <i class="fas fa-envelope"></i>
+                            @Model.BusinessProfile.EmailAddress
+                        </span>
+                    </li>
+                    @* <li>
+                        <span class="text-blue">
+                            <i class="fas fa-map-marker-alt"></i>
+                            @Model.BusinessProfile.City
+                        </span>
+                    </li> *@
+                    <li>
+                        <span class="text-blue">
+                            <i class="fas fa-clock"></i>
+                            9AM to 6PM
+                        </span>
+                    </li>
+                </ul>
+
+
+            </div>
+            <div class="col-md-5">
+                <ul class="top-search-list">
+                    <li>
+                        <div class="top-search-area shearch-three">
+                            <div class="search-categories">
+                                <form method="get" role="search" asp-controller="Search" asp-action="Index">
+                                    <div class="search-form-input">
+                                        <select id="select" name="category" class="nice-select">
+                                            @foreach (Category category in Model.Categories)
+                                            {
+                                                <option value="@category.Name">@category.Name</option>
+                                            }
+                                        </select>
+                                        <input name="query" type="text" placeholder="Search product...">
+                                        <button class="top-search-btn text-blue" type="submit"><i class="fa fa-search"></i></button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+
+                    <partial name="_LoginPartial" />
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

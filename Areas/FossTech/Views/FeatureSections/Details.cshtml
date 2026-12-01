@@ -1,0 +1,109 @@
+@model FossTech.Models.FeatureSection
+
+@{
+    ViewData["Title"] = "Feature Section Details";
+}
+
+<h1>Feature Section Details</h1>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">@Model.Title</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image" alt="@Model.Title" class="img-fluid rounded shadow" />
+                }
+                else
+                {
+                    <div class="alert alert-warning">No image available</div>
+                }
+            </div>
+            <div class="col-md-8">
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ShortDescription)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.ShortDescription)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @Html.DisplayFor(model => model.Description)
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not provided</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ButtonText)</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.ButtonText))
+                        {
+                            @Html.DisplayFor(model => model.ButtonText)
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not provided</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ButtonLink)</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.ButtonLink))
+                        {
+                            <a href="@Model.ButtonLink" target="_blank">@Model.ButtonLink <i class="fa fa-external-link-alt"></i></a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not provided</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Icon)</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.Icon))
+                        {
+                            <i class="@Model.Icon"></i> @Model.Icon
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not provided</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SortOrder)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.SortOrder)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsActive)</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge badge-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary">Inactive</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-3">Created At</dt>
+                    <dd class="col-sm-9">@Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+                    <dt class="col-sm-3">Last Modified</dt>
+                    <dd class="col-sm-9">@Model.LastModified.ToString("dd MMM yyyy hh:mm tt")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="fa fa-edit"></i> Edit</a>
+        <a asp-action="Index" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Back to List</a>
+    </div>
+</div>

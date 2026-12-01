@@ -1,0 +1,139 @@
+@model FossTech.Models.HaltingPoint
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+
+
+            <h4>Update Halting Point</h4>
+            <hr />
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+
+        </div>
+        <div class="card-body">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+            <div class="form-group col-md-6">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" oninput="generateSlug()" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="Slug" class="control-label"></label>
+                <input asp-for="Slug" class="form-control" />
+                <span asp-validation-for="Slug" class="text-danger"></span>
+            </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShortDescription" class="control-label"></label>
+                <input asp-for="ShortDescription" class="form-control" />
+                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            @*<div class="row">
+            <div class="form-group col-md-6">
+                <label asp-for="MainImage" class="control-label"></label>
+                <input asp-for="MainImage" type="file" name="image" multiple class="form-control" />
+                <span asp-validation-for="MainImage" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="MultipleImages" class="control-label"></label>
+                <input asp-for="MultipleImages" type="file" name="multipleImages" class="form-control" multiple accept="image/*" onchange="previewImages()" />
+                <span asp-validation-for="MultipleImages" class="text-danger"></span>
+            </div>
+
+            <div id="image-preview" class="row"></div>
+            </div>*@
+
+            <div class="row">
+            <div class="form-group col-md-6">
+                <label asp-for="VideoUrl" class="control-label"></label>
+                <input asp-for="VideoUrl" class="form-control" />
+                <span asp-validation-for="VideoUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="ShortsUrl" class="control-label"></label>
+                <input asp-for="ShortsUrl" class="form-control" />
+                <span asp-validation-for="ShortsUrl" class="text-danger"></span>
+            </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="MetaKeyword" class="control-label"></label>
+                <input asp-for="MetaKeyword" class="form-control" />
+                <span asp-validation-for="MetaKeyword" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MetaDescription" class="control-label"></label>
+                <input asp-for="MetaDescription" class="form-control" />
+                <span asp-validation-for="MetaDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SortOrder" class="control-label"></label>
+                <input asp-for="SortOrder" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MumbaiDarshanTravelId" class="control-label">Link to MumbaiDarshan Travel Page</label>
+                <select asp-for="MumbaiDarshanTravelId" asp-items="ViewBag.MumbaiDarshanTravelList" class="form-control">
+                    <option value="">-- None (use HaltingPoints details page) --</option>
+                </select>
+                <small class="text-muted">When set, "Explore More" on the public halting points page will open this Travel page instead.</small>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function generateSlug() {
+            var title = document.getElementById("Name").value;
+            var slug = title.toLowerCase().replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "-");
+            document.getElementById("Slug").value = slug;
+            //oninput = "generateSlug()"
+        }
+    </script>
+    <script>
+        function previewImages() {
+            const previewContainer = document.getElementById('image-preview');
+            previewContainer.innerHTML = ''; // Clear previous previews
+            const files = document.querySelector('input[type="file"]').files;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.classList.add('img-thumbnail', 'col-md-3');
+                    img.style.margin = '5px';
+                    previewContainer.appendChild(img);
+                }
+
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+
+}

@@ -1,0 +1,274 @@
+@model FossTech.Controllers.TravelRouteViewModel
+
+@{
+    ViewData["Title"] = "Booking";
+}
+
+<div class="Wirthcarm" style="width: 100%; margin-top: 90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+    <img src="~/images/BusBookingBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
+</div>
+
+
+
+<div style="padding-bottom: 0px;padding-top: 0px;background-color: #F4F4F4;" id="company1">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="content">
+                    <h2 class="animated fadeInUp visible" data-animation="fadeInUp" data-animation-delay="200">CHALO MUMBAI  Bus from @Model.TravelRoute.Name</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="padding-bottom: 70px;padding-top: 70px;" id="popular_cruises1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="thumb3 animated flipInY visible" data-animation="flipInY" data-animation-delay="300">
+                    <div class="thumbnail clearfix">
+                        <figure class="">
+                            <div style="padding-top: 20px;padding-bottom: 20px;" class="caption">
+                                <div style="padding-left: 30px;padding-right: 30px;">
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="get" class="form-horizontal">
+                                        <input hidden asp-for="TravelRouteId" />
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <label style="display: block;">Bus Type *</label>
+
+                                                <input type="radio" id="option1" value="true" asp-for="IsAcBus" checked />
+                                                <label class="labell text-black" for="option1">Ac Bus</label>
+
+                                                <input type="radio" id="option2" value="false" asp-for="IsAcBus" />
+                                                <label class="labell text-white" for="option2">Non Ac Bus</label>
+                                            </fieldset>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Date of Travelling *</label>
+                                            <input asp-for="TravelDate" placeholder="dd-mm-yyyy" class="form-control">
+                                            <span asp-validation-for="TravelDate" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Pickup Point *</label>
+                                            <select asp-for="PickupPointId" class="form-control">
+                                                @foreach(var item in Model.TravelRoute.RoutePickupPoints)
+                                                {
+                                                      <option data-pickuppointid="@item.PickupPoint.Id" value="@item.PickupPoint.DisplayText">@item.PickupPoint.DisplayText</option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="PickupPointId" class="text-danger"></span>
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <label>Breakfast (Complimentary)</label>
+                                            <div>
+                                                <input style="display: inline" type="radio" asp-for="IsBreakfastIncluded" checked value="true" class="form-check">
+                                                <label>Included in Package</label>
+                                            </div>
+                                            
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Lunch Preference (Paid) *</label>
+                                            <select asp-for="SelectedLunchId" class="form-control">
+                                                @foreach (Meal item in ViewBag.Meals)
+                                                {
+                                                    <option data-lunchid="@item.Id" value="@item.Name">@item.Name</option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="SelectedLunchId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <input hidden id="singleprice" asp-for="SinglePrice" />
+                                            <input hidden asp-for="TotalPrice" />
+                                            <h3 style="color: var(--theme-primary);margin: 0px;padding: 0px;font-size: 25px;" id="totalAmount"></h3>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>No. of Passengers:</label>
+                                            <input type="number" asp-for="NumberOfPassengers" class="form-control">
+                                            <span asp-validation-for="NumberOfPassengers" class="text-danger"></span>
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <button style="display: inline;" type="submit" class="btn-default btn-cf-submit">Book Tickets <i style="transform: rotate(45deg);" class="fa-solid fa-arrow-up"></i></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6" style="font-size:14px; border:4px solid #dee2e6;">
+                @Html.Raw(Model.TravelRoute.Rules)
+            </div>
+        </div>
+        
+        
+
+    </div>
+</div>
+
+<div id="parallax1" class="parallax">
+    <div class="bg1 parallax-bg bg-fixed" style="background-position: 50% -1px;"></div>
+    <div class="parallax-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-10 animated fadeInLeft visible" data-animation="fadeInLeft" data-animation-delay="100">
+                    <div class="txt1">Get Special Group Rates for CHALO MUMBAI !?</div>
+                    <div class="txt2">Enjoy exclusive discounts, personalized itineraries, and a dedicated guide when you opt for a group booking with Renukaa Travels. Make your Mumbai tour memorable and affordable!</div>
+                </div>
+                <div class="col-sm-2 animated fadeInRight visible" data-animation="fadeInRight" data-animation-delay="200">
+                    <a asp-controller="Home" asp-action="Contact" class="btn-default btn0">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/css/select2.min.css" rel="stylesheet" />
+
+
+    <style>
+        /* Reset styles for radio buttons */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Style the labels for radio buttons */
+        .labell {
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            color: #444;
+            cursor: pointer;
+            font-size: 11px;
+            display: inline-block;
+            padding: 10px;
+            text-transform: uppercase;
+            transition: none;
+        }
+
+        /* Style checked radio buttons */
+        input[type="radio"]:checked + .labell {
+            background: var(--theme-primary);
+            border-color: var(--theme-primary);
+            color: #fff;
+            transition: all 125ms ease-out;
+        }
+
+        
+
+        /* Fieldset styles */
+        fieldset {
+            font-family: sans-serif;
+            border: 0;
+            padding: 0;
+            margin: 0px;
+            display: inline-block;
+        }
+
+        /* Legend styles */
+        legend {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 10px;
+            border: 0px solid transparent;
+        }
+
+    </style>
+}
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/js/select2.min.js"></script>
+
+    <script>
+        flatpickr('#TravelDate', {
+            dateFormat: "Y-m-d",
+            minDate: "today", // Restrict to today and future dates
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+
+            //$('#TravelDate').datepicker({
+            //    format: 'yyyy-mm-dd',
+            //    startDate: '0d', // Only allow today and future dates
+            //    autoclose: true
+            //});
+
+
+            $('#PickupPointId').select2({
+                placeholder: 'Select a pickup point',
+                width: '100%',
+                theme: 'classic'
+            });
+
+            var firstOptionValue = $('#PickupPointId option:first').val();
+            $('#PickupPointId').val(firstOptionValue).trigger('change');
+
+            $('#SelectedLunchId').select2({
+                placeholder: 'Select a Meal',
+                width: '100%',
+                theme: 'classic'
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            // Event handler for radio buttons (Ac Bus / Non Ac Bus)
+            $('input[name="IsAcBus"]').change(updateTotalPrice);
+
+            // Event handler for pickup point selection
+            $('#PickupPointId').change(updateTotalPrice);
+
+            // Event handler for meal selection
+            $('#SelectedLunchId').change(updateTotalPrice);
+
+            // Event handler for number of passengers input
+            $('#NumberOfPassengers').change(updateTotalPrice);
+
+            function updateTotalPrice() {
+                var isAcBus = $('input[name="IsAcBus"]:checked').val() === "true";
+                var pickupPoint = $('#PickupPointId').find("option:selected");
+                var selectedLunch = $('#SelectedLunchId').find("option:selected");
+                var pickupPointId = pickupPoint.data("pickuppointid");
+                var selectedLunchId = selectedLunch.data("lunchid");
+                var numberOfPassengers = parseInt($('#NumberOfPassengers').val()) || 0;
+                var id = @Model.TravelRoute.Id;
+
+                $.ajax({
+                    url: '/TravelRoutes/GetPrice', // Replace 'YourController' with your actual controller name
+                    type: 'GET',
+                    data: {
+                        isAcBus: isAcBus,
+                        pickupPointId: pickupPointId,
+                        selectedLunchId: selectedLunchId,
+                        numberOfPassengers: numberOfPassengers,
+                        id : id,
+                    },
+                    success: function (data) {
+                        console.log(data.totalPrice)
+                        $('#TotalPrice').val(data.totalPrice.toFixed(2));
+                        $("#totalAmount").text(`? ${data.totalPrice.toFixed(2)}`)
+
+                        var singleprice = data.totalPrice.toFixed(2) / numberOfPassengers;
+                        $("#singleprice").val(singleprice)
+                    },
+                    error: function (error) {
+                        console.error(error);
+                    }
+                });
+            }
+
+            // Initialize TotalPrice on page load
+            updateTotalPrice();
+        });
+    </script>
+
+
+
+
+}

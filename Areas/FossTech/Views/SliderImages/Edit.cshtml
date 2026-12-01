@@ -1,0 +1,62 @@
+﻿@model FossTech.Models.SliderImage
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+
+            <h1>Edit</h1>
+            <h4>Slider Image</h4>
+            <hr />
+            <div asp-validation-summary="All" class="text-danger"></div>
+            
+
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label asp-for="Image" class="control-label"></label>
+                    <input accept="image/*" name="img" type="file" class="form-control" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="OnImageTitle" class="control-label"></label>
+                    <input asp-for="OnImageTitle" class="form-control" />
+                    <span asp-validation-for="OnImageTitle" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="OnImageSubtitle" class="control-label"></label>
+                    <input asp-for="OnImageSubtitle" class="form-control" />
+                    <span asp-validation-for="OnImageTitle" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Order" class="control-label"></label>
+                    <input asp-for="Order" class="form-control" />
+                    <span asp-validation-for="Order" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+
+</div>

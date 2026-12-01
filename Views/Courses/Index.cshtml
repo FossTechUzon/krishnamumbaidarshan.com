@@ -1,0 +1,254 @@
+﻿@model IEnumerable<FossTech.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="column_attr clearfix align_center" style="padding:30px 0px 0px 0px;">
+    <hr class="no_line" style="margin:0 auto 10px">
+
+    <h3>JOIN THE SQUAD OF GEEKS</h3>
+
+</div>
+
+<div class="section mcb-section mcb-section-a8cd4073b  full-screen full-width bg-cover bg-cover" style="background-image: url(/img//care.jpg); background-repeat: no-repeat; background-position: center center; background-attachment: fixed; background-size: cover; padding: 0px; min-height: 718px; ">
+
+    <div class="section_wrapper mcb-section-inner" style="padding-top: 193px; padding-bottom: 173px;">
+        <div class="wrap mcb-wrap mcb-wrap-0a1e7fb11 one  valign-top clearfix" style="">
+            <div class="mcb-wrap-inner"></div>
+
+           
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="section mcb-section mcb-section-25gole4ym" style="padding-top:30px">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-t92y3yoj0 one  valign-top clearfix" style="">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-fvbq9deh9 one column_column">
+                    <div class="column_attr clearfix align_center" style="padding:30px 0px 0px 0px;">
+                        <hr class="no_line" style="margin:0 auto 10px">
+
+                        <h3>BENEFITS</h3>
+                        @*<h6>Professional Services ranging from Hair, Makeup, Skin and Nail Care, all conducted by an award-winning team of industry professionals.</h6>*@
+                    </div>
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="column mcb-column mcb-item-04h2t947q one-third column_column">
+                            <div class="column_attr clearfix align_center" style="">
+                                <div style="background: #fff; border: 1px solid #000; padding: 10px 16px 2px;">
+                                    <div class="zoom_box">
+                                        <a asp-controller="Courses" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                            <div class="photo">
+                                                <img class="scale-with-grid" src="@item.Image" alt="kerastase" width="401" height="401">
+                                            </div>
+                                            <div class="desc" style="background-color:rgba(15,20,29,0.8);">
+                                                <div class="desc_wrap" style="padding-top: 143.438px;">
+                                                    <div class="desc_img">
+                                                        <img class="scale-with-grid" src="~/wp-content/uploads/Button.png" alt="" width="" height="">
+                                                    </div>
+                                                    <div class="desc_txt">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <hr class="no_line" style="margin:0 auto 25px">
+
+                                    <h5><a asp-controller="Courses" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">@item.Name</a></h5>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="column_attr clearfix align_center" style="padding:30px 0px 0px 0px;">
+    <hr class="no_line" style="margin:0 auto 10px">
+
+    <h3>How We Are Responding To COVID-19 Outbreak </h3>
+    @*<h6>Professional Services ranging from Hair, Makeup, Skin and Nail Care, all conducted by an award-winning team of industry professionals.</h6>*@
+</div>
+<section class="service my-5">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="box">
+                    <i class="fas fa-warehouse"></i>
+                    <h5>Work From Home</h5>
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box">
+                    <i class="fas fa-users"></i>
+                    <h5>Marketing Support</h5>
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h5>Technology Support</h5>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<div class="section mcb-section mcb-section-b6rog8w91" style="">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-enict87oq one  valign-top clearfix" style="">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-jvoum1nez one column_divider">
+                    <div class="hr_zigzag" style="margin:0 auto 20px"><i class="icon-down-open" style=""></i><i class="icon-down-open" style=""></i><i class="icon-down-open" style=""></i></div>
+                </div><div class="column mcb-column mcb-item-p24usjq8p one column_column">
+                   
+                </div><div class="column mcb-column mcb-item-kkz3uvn6h one column_column">
+    <div class="column_attr clearfix align_center" style="padding:30px 0px 0px 0px;">
+        <hr class="no_line" style="margin:0 auto 10px">
+
+        <h3>JOIN US</h3>
+        @*<h6>Professional Services ranging from Hair, Makeup, Skin and Nail Care, all conducted by an award-winning team of industry professionals.</h6>*@
+    </div>
+    <div class="column_attr clearfix align_center" style="">
+        <div style="background: #fff; padding: 20px 20px 20px;">
+            <div class="zoom_box">
+                <a href="https://fosstechindia.com/">
+                    <div class="photo"><img class="scale-with-grid" src="~/img/arrow.png" alt="VC Logo 2019-06" width="401" height="481"></div><div class="desc" style="background-color:rgba(15,20,29,0.8);">
+                        <div class="desc_wrap" style="padding-top: 213.188px;">
+                            <div class="desc_img"><img class="scale-with-grid" src="~/wp-content/uploads/Button.png" alt="" width="" height=""></div><div class="desc_txt">
+
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+
+
+
+            <hr class="no_line" style="margin:0 auto 2px">
+
+            <div class="button_align align_center">
+                <a class="button  button_size_2 button_js" asp-controller="Home" asp-action="Contact"><span class="button_label">CLICK FOR JOIN </span></a>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div><div class="column mcb-column mcb-item-ft42yw7oi one column_divider">
+                    <hr class=" hr_color" style="margin:0 auto 15px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .service .box h3 {
+        font-size: 2rem;
+        color: white;
+        padding-top: 1rem;
+    }
+
+    .service .box {
+        margin-top: 10px;
+        text-align: center;
+        flex: 1 1 30rem;
+    }
+
+    .service .container {
+        border: solid 1px black;
+        background-image: url('../../img/computer-support.jpg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        background-size: cover;
+    }
+
+    .slick-slide img {
+        width: 100%;
+    }
+
+    .service .box i {
+        font-size: 4rem;
+        color: orange;
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,130 @@
+﻿@model IEnumerable<FossTech.Models.Team>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h5>Team Profiles</h5>
+            <a class="btn btn-primary float-right" asp-action="Create">Create New</a>
+        </div>
+        <div class="card-body">
+            <div class="dt-responsive table-responsive">
+                <table id="simpletable" class="table table-striped table-bordered nowrap">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Image)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Designation)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Post)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.SortOrder)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                        <tr>
+                            <td>
+                                <img src="@Html.DisplayFor(modelItem => item.Image)" alt="@item.Name" width="200" />
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Designation)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Post)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SortOrder)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section styles {
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/DataTables-1.10.20/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/Buttons-1.6.1/css/buttons.dataTables.min.css" />
+}
+
+@section Scripts {
+    <script type="text/javascript" src="/lib/DataTables/DataTables-1.10.20/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.print.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#simpletable').DataTable({
+                dom: 'lBfrtip',
+                buttons: [{
+                        extend: 'pdf',
+                        title: 'items',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 0, 1, 2]
+                        }
+                    }, {
+                        extend: 'excel',
+                        title: 'items',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 0, 1, 2]
+                        }
+                    }, {
+                        extend: 'csv',
+                        title: 'items',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 0, 1, 2]
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        title: 'items',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 0, 1, 2]
+                        }
+                    }],
+                "order": [],
+                "columnDefs": [ {
+                    "targets"  : 'no-sort',
+                    "orderable": false,
+                }],
+
+            });
+
+        });
+
+    </script>
+}

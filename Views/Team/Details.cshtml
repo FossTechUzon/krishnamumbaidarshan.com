@@ -1,0 +1,354 @@
+@model FossTech.Models.Team
+
+@{
+    ViewBag.Title = Model.Name + " - Our Guide";
+}
+
+<!-- Hero Section -->
+<div class="team-detail-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Left: Image -->
+            <div class="col-md-5 col-sm-12 text-center mb-4 mb-md-0">
+                <div class="team-detail-img-frame">
+                    <img src="@Model.Image" alt="@Model.Name" />
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="col-md-7 col-sm-12">
+                <div class="team-detail-info">
+                    <h1 class="team-detail-name">@Model.Name</h1>
+
+                    @if (!string.IsNullOrEmpty(Model.Designation))
+                    {
+                        <span class="team-detail-role">@Model.Designation</span>
+                    }
+
+                    <!-- Stats Row: Rating + Tours -->
+                    <div class="team-stats-row">
+                        @if (Model.Rating > 0)
+                        {
+                            <div class="team-stat-chip">
+                                <span class="stat-stars">
+                                    @for (int s = 1; s <= 5; s++)
+                                    {
+                                        if (s <= (int)Model.Rating)
+                                        {
+                                            <i class="fas fa-star"></i>
+                                        }
+                                        else if (s - Model.Rating < 1 && s - Model.Rating > 0)
+                                        {
+                                            <i class="fas fa-star-half-alt"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="far fa-star"></i>
+                                        }
+                                    }
+                                </span>
+                                <span class="stat-value">@Model.Rating.ToString("F1")/5</span>
+                            </div>
+                        }
+                        @if (Model.ToursCount > 0)
+                        {
+                            <div class="team-stat-chip">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <span class="stat-value">@Model.ToursCount+ Tours</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Experience))
+                        {
+                            <div class="team-stat-chip">
+                                <i class="fas fa-award"></i>
+                                <span class="stat-value">@Model.Experience Exp.</span>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Short Bio -->
+                    @if (!string.IsNullOrEmpty(Model.ShortBio))
+                    {
+                        <div class="team-detail-bio">
+                            <div class="team-quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p>@Model.ShortBio</p>
+                        </div>
+                    }
+                    else if (!string.IsNullOrEmpty(Model.Post))
+                    {
+                        <div class="team-detail-bio">
+                            <div class="team-quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p>@Model.Post</p>
+                        </div>
+                    }
+
+                    <!-- Languages Spoken -->
+                    @if (!string.IsNullOrEmpty(Model.LanguagesSpoken))
+                    {
+                        <div class="team-info-block">
+                            <div class="team-info-label"><i class="fas fa-language"></i> Languages</div>
+                            <div class="team-tag-list">
+                                @foreach (var lang in Model.LanguagesSpoken.Split(','))
+                                {
+                                    <span class="team-tag team-tag--lang">@lang.Trim()</span>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Specialty Tours -->
+                    @if (!string.IsNullOrEmpty(Model.SpecialtyTours))
+                    {
+                        <div class="team-info-block">
+                            <div class="team-info-label"><i class="fas fa-route"></i> Specialty Tours</div>
+                            <div class="team-tag-list">
+                                @foreach (var tour in Model.SpecialtyTours.Split(','))
+                                {
+                                    <span class="team-tag team-tag--tour">@tour.Trim()</span>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <div class="team-detail-social">
+                        <a href="#" class="team-social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fab fa-twitter"></i></a>
+                    </div>
+
+                    <a asp-controller="Home" asp-action="Index" class="team-back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .team-detail-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #f5f8fb 0%, #e8eff5 100%);
+        padding: 120px 0 80px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .team-detail-img-frame {
+        width: 320px;
+        height: 420px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(9, 66, 90, 0.2);
+        display: inline-block;
+        position: relative;
+    }
+
+    .team-detail-img-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .team-detail-info {
+        padding: 20px 0;
+    }
+
+    .team-detail-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: var(--theme-primary);
+        margin: 0 0 8px 0;
+        line-height: 1.2;
+    }
+
+    .team-detail-role {
+        display: inline-block;
+        font-size: 0.9rem;
+        color: var(--theme-primary);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--theme-header-hover, #ffbd30);
+    }
+
+    .team-detail-exp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--theme-primary);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .team-detail-exp i { color: var(--theme-header-hover, #ffbd30); }
+
+    /* Stats Row */
+    .team-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 16px 0 22px;
+    }
+
+    .team-stat-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--theme-page-bg, #f0f6fa);
+        border: 1.5px solid rgba(0,0,0,0.1);
+        color: var(--theme-primary);
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .team-stat-chip i { color: var(--theme-primary); font-size: 0.9rem; }
+    .stat-stars { color: var(--theme-header-hover, #ffbd30); font-size: 0.8rem; letter-spacing: 1px; }
+    .stat-value { font-weight: 700; }
+
+    /* Info Blocks (Languages, Specialty Tours) */
+    .team-info-block {
+        margin-bottom: 18px;
+    }
+
+    .team-info-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--theme-primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .team-info-label i { margin-right: 5px; }
+
+    .team-tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .team-tag {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .team-tag--lang {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #c8e6c9;
+    }
+
+    .team-tag--tour {
+        background: #fff3e0;
+        color: #e65100;
+        border: 1px solid #ffe0b2;
+    }
+
+    .team-detail-bio {
+        position: relative;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        background: var(--theme-page-bg, #ffffff);
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .team-quote-icon {
+        color: var(--theme-primary);
+        font-size: 1.5rem;
+        opacity: 0.2;
+        margin-bottom: 8px;
+    }
+
+    .team-detail-bio p {
+        font-size: 1rem;
+        color: var(--theme-page-text);
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .team-detail-social {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .team-social-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--theme-primary);
+        color: #ffffff !important;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+    }
+
+    .team-social-btn:hover {
+        background: var(--theme-header-hover, #ffbd30);
+        color: #ffffff !important;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .team-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--theme-primary) !important;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none !important;
+        padding: 10px 24px;
+        border: 2px solid var(--theme-primary);
+        border-radius: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .team-back-btn:hover {
+        background: var(--theme-primary);
+        color: #fff !important;
+    }
+
+    @@media (max-width: 768px) {
+        .team-detail-hero {
+            padding: 100px 0 60px;
+        }
+        .team-detail-img-frame {
+            width: 240px;
+            height: 320px;
+        }
+        .team-detail-name {
+            font-size: 2rem;
+            text-align: center;
+        }
+        .team-detail-info {
+            text-align: center;
+        }
+        .team-detail-social {
+            justify-content: center;
+        }
+        .team-back-btn {
+            display: flex;
+            justify-content: center;
+        }
+    }
+</style>

@@ -1,0 +1,114 @@
+@model FossTech.Models.PickupPoint
+
+@{
+    ViewData["Title"] = "Create";
+    var travelRoutes = ViewBag.TravelRoutes as List<FossTech.Models.TravelRoute> ?? new List<FossTech.Models.TravelRoute>();
+}
+
+
+<div class="col-sm-12">
+    <!-- Basic Form Inputs card start -->
+    <div class="card">
+        <div class="card-header">
+
+            <h1>Add</h1>
+            <h4>Pickup Point</h4>
+            <hr />
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="Area" class="control-label"></label>
+                    <input asp-for="Area" class="form-control" />
+                    <span asp-validation-for="Area" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Location" class="control-label"></label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Time" class="control-label"></label>
+                    <input asp-for="Time" type="time" class="form-control" />
+                    <span asp-validation-for="Time" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="AcPrice" class="control-label"></label>
+                    <input asp-for="AcPrice" class="form-control" />
+                    <span asp-validation-for="AcPrice" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="NonAcPrice" class="control-label"></label>
+                    <input asp-for="NonAcPrice" class="form-control" />
+                    <span asp-validation-for="NonAcPrice" class="text-danger"></span>
+                </div>
+
+                <!-- Travel Routes Selection -->
+                <div class="form-group">
+                    <label class="control-label font-weight-bold" style="font-size: 15px;">
+                        <i class="fa fa-route text-primary mr-1"></i>Travel Routes
+                    </label>
+                    <div class="card p-3" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted" style="font-size: 13px;">Select all travel routes this pickup point should belong to:</span>
+                            <div>
+                                <button type="button" class="btn btn-sm btn-outline-primary py-0" id="selectAllRoutesBtn" style="font-size: 11px;">Select All</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 ml-1" id="clearAllRoutesBtn" style="font-size: 11px;">Clear All</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            @if (travelRoutes != null && travelRoutes.Any())
+                            {
+                                foreach (var route in travelRoutes)
+                                {
+                                    <div class="col-md-6 mb-2">
+                                        <div class="custom-control custom-checkbox p-2 rounded" style="background: #ffffff; border: 1px solid #e2e8f0;">
+                                            <input type="checkbox"
+                                                   class="custom-control-input route-checkbox"
+                                                   id="route_@route.Id"
+                                                   name="travelRouteIds"
+                                                   value="@route.Id" />
+                                            <label class="custom-control-label font-weight-600 w-100" for="route_@route.Id" style="cursor: pointer; margin-left: 5px;">
+                                                @route.Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12 text-muted">No travel routes found.</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function () {
+            $('#selectAllRoutesBtn').click(function () {
+                $('.route-checkbox').prop('checked', true);
+            });
+            $('#clearAllRoutesBtn').click(function () {
+                $('.route-checkbox').prop('checked', false);
+            });
+        });
+    </script>
+}

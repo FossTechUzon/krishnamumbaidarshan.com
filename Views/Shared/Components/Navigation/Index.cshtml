@@ -1,0 +1,505 @@
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Full width Navbar Wrapper -->
+<div class="navbar-wrapper w-100">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light d-flex align-items-center justify-content-between w-100">
+
+            <!-- Brand / Logo (Far Left) -->
+            <a class="navbar-brand fw-bold text-dark d-flex align-items-center py-1 me-auto" asp-controller="Home" asp-action="Index">
+                @if (!string.IsNullOrEmpty(Model.Logo?.HeaderLogo))
+                {
+                    <img src="@Url.Content(Model.Logo.HeaderLogo)" alt=" CHALO MUMBAI  Logo" class="header-logo img-fluid">
+                }
+                else
+                {
+                    <span class="navbar-logo-text text-white fw-bold"> CHALO MUMBAI </span>
+                }
+            </a>
+
+            <!-- Mobile Toggler (Far Right) -->
+            <button class="navbar-toggler py-2 px-5 ms-auto" type="button" data-toggle="collapse" data-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars navbar-toggler-icon-custom"></i>
+            </button>
+
+            <!-- Menu Items -->
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav mb-lg-0 main-nav">
+                    @foreach (var menu in Model.Menus)
+                    {
+                        if (menu.Type == "interLink" || menu.Type == null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold px-4" href="@menu.Url">@menu.Name</a>
+                            </li>
+                        }
+                        else if (menu.Type == "externalLink")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold px-4" href="@menu.Url" target="_blank">@menu.Name</a>
+                            </li>
+                        }
+                        else if (menu.Type == "routeCollection")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle fw-semibold px-4" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    @menu.Name
+                                </a>
+                                <ul class="dropdown-menu shadow rounded-3 border-0" aria-labelledby="navbarDropdown">
+                                    @foreach (var menuRoutes in menu.MenuTravelRoutes)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="TravelRoutes"
+                                               asp-action="Details"
+                                               asp-route-id="@menuRoutes.TravelRouteId"
+                                               asp-route-slug="@menuRoutes.TravelRoute.Slug">
+                                                CHALO MUMBAI  Bus from @menuRoutes.TravelRoute.Name
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    }
+                    <!-- Book Now Button -->
+                    <li class="nav-item stat-end mx-5" style="">
+                        <a class="btn btn-book-now fw-semibold px-4 py-2 ms-3" asp-controller="BookNow" asp-action="Index" asp-fragment="booking-form-section">
+                            <i class="fas fa-bus me-2"></i>Book Now
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<!-- Navigation scroll script removed - keeping navigation fixed and stable -->
+
+<!-- Custom styling -->
+
+<style>
+    /* Background Image */
+    .hero {
+        min-height: 85vh;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        background: url('/images/hero-bg.jpg') center/cover no-repeat;
+        z-index: 0;
+    }
+
+    .overlay {
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1;
+    }
+
+    .z-2 {
+        z-index: 2;
+    }
+
+    /* Animations */
+    .animate-fade-down { animation: fadeInDown 1s ease-in-out; }
+    .animate-fade-up { animation: fadeInUp 1.2s ease-in-out; }
+
+    @@keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-40px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+
+
+<!-- Extra Styling -->
+<style>
+    /* ── Nav Link Typography ── */
+    .main-nav .nav-link {
+        position: relative;
+        color: var(--theme-header-text, #ffffff) !important;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.45px;
+        padding-top: .78rem;
+        padding-bottom: .78rem;
+        transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    /* ── Book Now Button Styling ── */
+    .btn-book-now {
+        background: #1d3557 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 25px !important;
+        font-family: 'Outfit', 'Inter', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px !important;
+        text-decoration: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
+        white-space: nowrap !important;
+    }
+
+    .btn-book-now:hover {
+        background: #0056b3 !important;
+        color: #ffffff !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4) !important;
+    }
+
+    .btn-book-now:focus,
+    .btn-book-now:active {
+        background: #0056b3 !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.5) !important;
+    }
+</style>
+
+
+<!-- Custom styling -->
+<style>
+    /* Fixed solid navbar — NO automatic color changes */
+    .navbar-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: var(--theme-header-bg, #09425A) !important;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 2px 20px rgba(0,0,0,0.15) !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        width: 100%;
+        z-index: 1000;
+        transition: none !important;
+    }
+
+    .navbar-wrapper .navbar {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* Header Logo Styling & Responsiveness */
+    .navbar-brand {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        text-decoration: none;
+        margin-right: auto !important;
+        float: none !important;
+    }
+
+    .header-logo {
+        max-height: 90px;
+        margin-top:24px;
+        height: auto;
+        width: auto;
+        max-width: 220px;
+        object-fit: contain;
+        object-position: left center;
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.15));
+        transition: max-height 0.25s ease, max-width 0.25s ease, transform 0.25s ease;
+    }
+
+    .navbar-wrapper.scrolled .header-logo {
+        max-height: 52px;
+    }
+
+    .header-logo:hover {
+        transform: scale(1.02);
+    }
+
+    .navbar-logo-text {
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+        color: #ffffff !important;
+    }
+
+
+    /* Clean nav look + animated underline on hover */
+    .main-nav .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--theme-header-hover, #ffbd30) !important;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+    }
+
+    .main-nav .nav-link:hover::after,
+    .main-nav .nav-link:focus::after,
+    .main-nav .nav-item.show > .nav-link::after { /* open dropdown */
+        transform: scaleX(1);
+    }
+
+    .main-nav .nav-link:hover {
+        color: var(--theme-header-hover, #ffbd30) !important;
+        transform: translateY(-1px);
+    }
+
+    /* Dynamic Mobile Toggler Styling */
+    .navbar-wrapper .navbar-toggler {
+        color: var(--theme-mobile-nav, var(--theme-header-text, #ffffff)) !important;
+        border: 1.5px solid var(--theme-mobile-nav, var(--theme-header-text, #ffffff)) !important;
+        background-color: transparent !important;
+        padding: 6px 12px;
+        border-radius: 8px;
+        outline: none !important;
+        box-shadow: none !important;
+        transition: all 0.25s ease;
+    }
+
+    .navbar-wrapper .navbar-toggler:hover,
+    .navbar-wrapper .navbar-toggler:focus,
+    .navbar-wrapper .navbar-toggler[aria-expanded="true"] {
+        color: var(--theme-header-hover, #ffbd30) !important;
+        border-color: var(--theme-header-hover, #ffbd30) !important;
+        background-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .navbar-wrapper .navbar-toggler-icon-custom {
+        font-size: 2.25rem;
+        color: inherit !important;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    /* Dropdown menu polish (ensures readability of dropdown items) */
+    .dropdown-menu {
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+        background-color: #ffffff !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+        border: none !important;
+        border-radius: 8px !important;
+    }
+
+    .dropdown-item {
+        padding: .6rem 1.1rem;
+        color: var(--theme-header-bg, #09425A) !important;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+        color: #ffffff !important;
+        background-color: var(--theme-header-bg, #09425A) !important;
+    }
+
+    /* Premium compact breadcrumb bar */
+    .breadcrumbs1_wrapper {
+        background: var(--theme-header-bg, #09425A) !important;
+        padding: 0 !important;
+        color: #ffffff !important;
+        position: relative;
+        border-bottom: 2px solid rgba(255, 189, 48, 0.35);
+        box-shadow: 0 2px 12px rgba(9, 66, 90, 0.18);
+        padding-top: 98px !important; /* offset for fixed navbar */
+    }
+
+    /* Gold left accent line */
+    .breadcrumbs1_wrapper::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 98px;
+        bottom: 0;
+        width: 3px;
+        background: var(--theme-header-hover, #ffbd30);
+    }
+
+
+    .breadcrumbs1_wrapper .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .breadcrumbs1_wrapper .breadcrumbs1 {
+        color: rgba(255, 255, 255, 0.75) !important;
+        font-size: 12.5px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.3px;
+        padding: 11px 0 !important;
+        margin: 0 !important;
+        float: none !important;
+        display: flex !important;
+        align-items: center;
+        gap: 2px;
+        font-family: 'Outfit', 'Inter', sans-serif;
+    }
+
+    .breadcrumbs1_wrapper .breadcrumbs1 i.fas.fa-home,
+    .breadcrumbs1_wrapper .breadcrumbs1 i.fa-home {
+        font-size: 11px;
+        color: var(--theme-header-hover, #ffbd30);
+        margin-right: 4px;
+    }
+
+    .breadcrumbs1_wrapper .breadcrumbs1 a {
+        color: #ffffff !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        transition: color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+
+    .breadcrumbs1_wrapper .breadcrumbs1 a:hover {
+        color: var(--theme-header-hover, #ffbd30) !important;
+    }
+
+
+    /* Replace the / separator with › */
+    .breadcrumbs1_wrapper .breadcrumbs1 span {
+        font-size: 0 !important;          /* hide the original / character */
+        margin: 0 6px !important;
+        display: inline-flex;
+        align-items: center;
+        line-height: 1;
+    }
+
+    .breadcrumbs1_wrapper .breadcrumbs1 span::after {
+        content: '›';
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 400;
+        display: inline-block;
+        line-height: 1;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .header-logo {
+            max-height: 55px;
+            max-width: 200px;
+        }
+        .navbar-wrapper.scrolled .header-logo {
+            max-height: 48px;
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .navbar-wrapper .navbar {
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+        }
+
+        .navbar-wrapper .navbar-toggler {
+            margin-left: auto !important;
+            float: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            order: 2 !important;
+        }
+
+        .navbar-wrapper .navbar-brand {
+            order: 1 !important;
+            margin-right: auto !important;
+        }
+
+        .header-logo {
+            max-height: 52px;
+            max-width: 185px;
+        }
+        .navbar-wrapper.scrolled .header-logo {
+            max-height: 44px;
+        }
+
+        /* Dynamic Mobile Navigation Drawer */
+        .navbar-wrapper .navbar-collapse {
+            order: 3 !important;
+            width: 100% !important;
+            flex-basis: 100% !important;
+            background: var(--theme-header-bg, #09425A) !important;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-top: 0.6rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .navbar-wrapper .main-nav .nav-link {
+            color: var(--theme-header-text, #ffffff) !important;
+            padding: 0.65rem 0.5rem !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-wrapper .main-nav .nav-item:last-child .nav-link {
+            border-bottom: none;
+        }
+
+        .navbar-wrapper .main-nav .nav-link:hover {
+            color: var(--theme-header-hover, #ffbd30) !important;
+        }
+
+        /* Book Now button mobile styling */
+        .btn-book-now {
+            margin-left: 0 !important;
+            margin-top: 0.5rem !important;
+            width: 100% !important;
+            justify-content: center !important;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .header-logo {
+            max-height: 48px;
+            max-width: 175px;
+        }
+        .breadcrumbs1_wrapper {
+            padding-top: 74px !important;
+        }
+        .breadcrumbs1_wrapper::before {
+            top: 74px;
+        }
+        .breadcrumbs1_wrapper .breadcrumbs1 {
+            font-size: 12px !important;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .header-logo {
+            max-height: 46px;
+            max-width: 165px;
+        }
+        .navbar-logo-text {
+            font-size: 1.1rem;
+        }
+        .breadcrumbs1_wrapper {
+            padding-top: 68px !important;
+        }
+        .breadcrumbs1_wrapper::before {
+            top: 68px;
+        }
+    }
+</style>
+

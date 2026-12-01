@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    @*<title>@ViewData["Title"] | Star Enterprises</title>*@
+<title>@ViewData["Title"] | TechUzon</title>
+
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.css">
+    @await RenderSectionAsync("Styles", false)
+</head>
+<body>
+
+    @RenderBody()
+
+    <script src="~/lib/jquery/jquery.js"></script>
+    <script src="~/lib/popper.js/umd/popper.js"></script>
+    <script src="~/lib/twitter-bootstrap/js/bootstrap.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+</body>
+</html>

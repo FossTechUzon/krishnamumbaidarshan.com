@@ -1,0 +1,137 @@
+@model FossTech.Models.FAQ
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="col-sm-12">
+    <!-- Basic Form Inputs card start -->
+    <div class="card">
+        <div class="card-header">
+
+            <h1>Edit</h1>
+            <h4>FAQ's</h4>
+            <hr />
+            <div asp-validation-summary="All" class="text-danger"></div>
+            
+
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group">
+                    <label asp-for="Question" class="control-label"></label>
+                    <input asp-for="Question" class="form-control" oninput="generateSlug()" />
+                    <span asp-validation-for="Question" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Slug" class="control-label"></label>
+                    <input asp-for="Slug" class="form-control" />
+                    <span asp-validation-for="Slug" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Answer" class="control-label">
+                        Answer
+                    </label>
+                    <textarea id="editor" asp-for="Answer" class="form-control"></textarea>
+                    <span asp-validation-for="Answer" class="text-danger"></span>
+                    
+                </div>
+                <div class="form-group">
+                    <label asp-for="Order" class="control-label"></label>
+                    <input asp-for="Order" class="form-control" />
+                    <span asp-validation-for="Order" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Font" class="control-label">FontAwesome Icon Class (e.g., fa-landmark)</label>
+                    <input asp-for="Font" class="form-control" placeholder="e.g. fa-landmark" />
+                    <span asp-validation-for="Font" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Image Option</label>
+                    <input type="file" name="formImage" class="form-control" accept="image/*" />
+                    @if (!string.IsNullOrEmpty(Model.Img))
+                    {
+                        <div class="mt-2">
+                            <img src="@Model.Img" alt="FAQ Image" style="max-height: 100px; border-radius: 4px;" />
+                        </div>
+                    }
+                </div>
+                <div class="form-group d-flex justify-content-between">
+                    <div>
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                    <div>
+                        <a asp-area="" asp-controller="FAQs" asp-action="Index" class="btn btn-primary" target="_blank">Preview</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+
+</div>
+
+
+        @section Scripts {
+
+            @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+            <script type="text/javascript" src="/lib/tinymce/tinymce.min.js"></script>
+    <script type="text/javascript">
+        tinymce.init({
+            selector: '#editor',
+            plugins: [
+                'advlist autolink link image lists charmap print preview hr anchor pagebreak spellchecker',
+                'searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking',
+                'table emoticons template paste help'
+            ],
+            toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify |' +
+                'fontselect fontsizeselect | forecolor backcolor' +
+                ' bullist numlist outdent indent | link image | print preview media fullpage | ' +
+                'forecolor backcolor emoticons | help',
+            menu: {
+                favs: { title: 'My Favorites', items: 'code visualaid | searchreplace | spellchecker | emoticons' }
+            },
+            menubar: 'favs file edit view insert format tools table help',
+            images_upload_handler: function (blobInfo, success, failure) {
+                var xhr, formData;
+
+                xhr = new XMLHttpRequest();
+                xhr.withCredentials = false;
+                xhr.open('POST', '/FossTech/FAQs/ImageUpload');
+
+                xhr.onload = function () {
+                    var json;
+
+                    if (xhr.status != 200) {
+                        failure('HTTP Error: ' + xhr.status);
+                        return;
+                    }
+
+                    json = xhr.responseText;
+
+                    success(json);
+
+                };
+
+                formData = new FormData();
+                formData.append('file', blobInfo.blob(), blobInfo.filename());
+
+                xhr.send(formData);
+            }
+        });
+    </script>
+
+    <script>
+        function generateSlug() {
+            var title = document.getElementById("Question").value;
+            var slug = title.toLowerCase().replace(/[^a-zA-Z0-9 ]/g, "").replace(/ /g, "-");
+            document.getElementById("Slug").value = slug;
+            //oninput = "generateSlug()"
+        }
+    </script>
+        }

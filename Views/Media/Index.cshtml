@@ -1,0 +1,113 @@
+﻿@model FossTech.Models.BusinessProfile
+
+@{
+    ViewData["Title"] = "Media";
+}
+
+
+@*<div class="title-box clearfix mb-5" style="margin-top: 50px;">
+    <h2 class="heading wow fadeInUp" style="visibility: visible; animation-name: fadeInUp; text-align: center;">
+        OUR SOCIAL ENGAGEMENT PLATFORMS
+    </h2>
+
+</div>*@
+<div class="column_attr clearfix align_center" style="padding:30px 0px 0px 0px;">
+    <hr class="no_line" style="margin:0 auto 10px">
+
+    <h3>OUR SOCIAL ENGAGEMENT PLATFORMS</h3>
+
+</div>
+
+
+<div class="section mcb-section mcb-section-25gole4ym" style="padding-top:30px">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-t92y3yoj0 one  valign-top clearfix" style="">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-fvbq9deh9 one column_column">
+                    @if (Model.FacebookPageURL != null)
+                    {
+                        <div class="column mcb-column mcb-item-04h2t947q one-second column_column">
+                            <div class="column_attr clearfix align_center" style="">
+                                <div style="background: #fff; padding: 35px 20px 20px;">
+                                    <div class="fb-page" data-href="@Model.FacebookPageURL" data-tabs="timeline" data-width="500" data-height="" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                                        <blockquote cite="@Model.FacebookPageURL" class="fb-xfbml-parse-ignore">
+                                            <a href="@Model.FacebookPageURL">@Model.Title</a>
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.TwitterURL != null)
+                    {
+                        <div class="column mcb-column mcb-item-04h2t947q one-second column_column">
+                            <div class="column_attr clearfix align_center" style="">
+                                <div style="background: #fff; padding: 35px 20px 20px;">
+                                    @*<a class="twitter-timeline" data-width="500" data-height="500" data-theme="dark" href="https://twitter.com/TwitterMusic/timelines/393773266801659904?ref_src=twsrc%5Etfw">Music Superstars - Curated tweets by TwitterMusic</a>*@
+                                    <a class="twitter-timeline" data-width="500" data-height="500" data-theme="dark" href="@Model.TwitterURL">@Model.Title</a>
+                                    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<hr />
+
+<div class="section mcb-section mcb-section-25gole4ym" style="padding-top:30px">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-t92y3yoj0 one  valign-top clearfix" style="">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-fvbq9deh9 one column_column">
+                    <div class="column mcb-column mcb-item-04h2t947q one-second column_column">
+            <div class="column_attr clearfix align_center" style="">
+                <div style="background: #fff; padding: 35px 20px 20px;">
+                    <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:6767924332267151360" height="500" width="500" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+                </div>
+            </div>
+        </div>
+                    @if (Model.YoutubeURL != null)
+                    {
+                        <div class="column mcb-column mcb-item-04h2t947q one-second column_column">
+                            <div class="column_attr clearfix align_center" style="">
+                                <div style="background: #fff; padding: 35px 20px 20px;">
+                                    <iframe src="https://embedsocial.com/facebook_album/pro_hashtag/e1135f2243a4f40f3f216c817d0a8a2ad37856b4" width="500px" height="500px" frameborder="0" marginheight="0" marginwidth="0"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+<!--<div class="container my-5">
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="fb-page" data-href="https://www.facebook.com/facebook" data-tabs="timeline" data-width="500" data-height="" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/facebook" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/facebook">Facebook</a></blockquote></div>
+        </div>
+        <div class="col-md-6">
+            <a class="twitter-timeline" data-width="500" data-height="500" data-theme="dark" href="https://twitter.com/TwitterMusic/timelines/393773266801659904?ref_src=twsrc%5Etfw">Music Superstars - Curated tweets by TwitterMusic</a>
+            <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+    </div>
+    <hr />
+    <div class="row my-5">
+        <div class="col-md-6">
+            <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:6767924332267151360" height="500" width="500" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        </div>
+        <div class="col-md-6">-->
+@* <div class="embedsocial-hashtag" data-ref="e1135f2243a4f40f3f216c817d0a8a2ad37856b4" ><a class="feed-powered-by-es" href="https://embedsocial.com/products/embedfeed/" target="_blank" title="Powered by EmbedSocial">Powered by EmbedSocial<span>→</span></a></div><script>(function(d, s, id){var js; if (d.getElementById(id)) {return;} js = d.createElement(s); js.id = id; js.src = "https://embedsocial.com/cdn/ht.js"; d.getElementsByTagName("head")[0].appendChild(js);}(document, "script", "EmbedSocialHashtagScript"));</script>*@
+<!--<iframe src="https://embedsocial.com/facebook_album/pro_hashtag/e1135f2243a4f40f3f216c817d0a8a2ad37856b4" width="500px" height="500px" frameborder="0" marginheight="0" marginwidth="0"></iframe>
+        </div>
+    </div>
+</div>-->

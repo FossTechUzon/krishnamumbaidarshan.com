@@ -1,0 +1,596 @@
+@model FossTech.Controllers.AboutUsController.AboutViewModel
+
+@{
+	ViewData["Title"] = "About Us -  CHALO MUMBAI ";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<style>
+    /* Modern About Us Page Styling */
+    :root {
+        --primary-color: #1e3a8a;
+        --accent-color: #f97316;
+        --dark-text: #1f2937;
+        --light-text: #6b7280;
+        --white: #ffffff;
+        --light-bg: #f8fafc;
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-accent: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* Full-width Banner Styling */
+    .pickup-banner-wrapper {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .pickup-banner-img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* Hero Section */
+    .about-hero {
+        position: relative;
+        background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(59, 130, 246, 0.9)), 
+                    url('/images/mumbai-skyline.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding: 140px 0 100px;
+        color: var(--white);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .about-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(249, 115, 22, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(102, 126, 234, 0.2) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .about-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .about-hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .about-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        line-height: 1.1;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-hero h1 span {
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .about-hero p {
+        font-size: 1.25rem;
+        opacity: 0.95;
+        margin-bottom: 40px;
+        line-height: 1.7;
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stat-item {
+        text-align: center;
+    }
+
+    .hero-stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+
+    .hero-stat-label {
+        font-size: 0.95rem;
+        opacity: 0.9;
+        font-weight: 500;
+    }
+
+    /* Story Section */
+    .about-story-section {
+        padding: 50px 0;
+        background: var(--white);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-story-section::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .about-story-section::after {
+        content: '';
+        position: absolute;
+        bottom: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .story-content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .story-image-container {
+        position: relative;
+    }
+
+    .story-main-image {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        position: relative;
+        z-index: 2;
+    }
+
+    .story-image-decoration {
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        width: 100%;
+        height: 100%;
+        border: 3px solid var(--accent-color);
+        border-radius: 20px;
+        z-index: 1;
+    }
+
+    .story-floating-badge {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+        background: var(--white);
+        padding: 20px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        z-index: 3;
+        text-align: center;
+    }
+
+    .floating-badge-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent-color);
+        line-height: 1;
+        margin-bottom: 5px;
+    }
+
+    .floating-badge-text {
+        font-size: 0.85rem;
+        color: var(--light-text);
+        font-weight: 600;
+    }
+
+    .story-content {
+        padding: 20px;
+    }
+
+    .section-label {
+        display: inline-block;
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--accent-color);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .story-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark-text);
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .story-title span {
+        color: var(--accent-color);
+    }
+
+    .story-description {
+        font-size: 1.05rem;
+        color: var(--light-text);
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .story-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .story-feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+        background: var(--light-bg);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .story-feature-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-feature-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--gradient-accent);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .story-feature-content h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 5px;
+    }
+
+    .story-feature-content p {
+        font-size: 0.9rem;
+        color: var(--light-text);
+        margin: 0;
+    }
+
+    /* Values Section */
+    .values-section {
+        padding: 100px 0;
+        background: linear-gradient(180deg, var(--light-bg) 0%, var(--white) 100%);
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 60px;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 50px;
+    }
+
+    .value-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--gradient-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .value-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        border-color: rgba(249, 115, 22, 0.2);
+    }
+
+    .value-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--gradient-primary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 2rem;
+        color: var(--white);
+        position: relative;
+    }
+
+    .value-card:hover .value-icon {
+        transform: scale(1.1) rotate(5deg);
+        transition: all 0.4s ease;
+    }
+
+    .value-card h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 15px;
+    }
+
+    .value-card p {
+        font-size: 0.95rem;
+        color: var(--light-text);
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* Team Section */
+    .team-section {
+        padding: 100px 0;
+        background: var(--white);
+    }
+
+    .team-cta {
+        text-align: center;
+        max-width: 600px;
+        margin: 60px auto 0;
+        padding: 50px 40px;
+        background: var(--gradient-primary);
+        border-radius: 20px;
+        color: var(--white);
+    }
+
+    .team-cta h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .team-cta p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        margin-bottom: 30px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: var(--white);
+        color: var(--primary-color);
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1024px) {
+        .story-content-wrapper,
+        .values-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .story-image-container {
+            order: -1;
+        }
+
+        .hero-stats {
+            gap: 40px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .about-hero {
+            padding: 120px 0 80px;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .about-hero p {
+            font-size: 1.1rem;
+        }
+
+        .hero-stat-number {
+            font-size: 2.2rem;
+        }
+
+        .story-title {
+            font-size: 2rem;
+        }
+
+        .story-features {
+            grid-template-columns: 1fr;
+        }
+
+        .story-main-image {
+            height: 400px;
+        }
+
+        .values-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .team-cta {
+            padding: 40px 30px;
+        }
+
+        .team-cta h3 {
+            font-size: 1.6rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+
+        .hero-stats {
+            gap: 30px;
+        }
+
+        .hero-stat-number {
+            font-size: 1.8rem;
+        }
+
+        .story-title {
+            font-size: 1.7rem;
+        }
+
+        .story-description {
+            font-size: 0.95rem;
+        }
+
+        .story-main-image {
+            height: 300px;
+        }
+
+        .about-story-section,
+        .values-section,
+        .team-section {
+            padding: 60px 0;
+        }
+    }
+</style>
+
+<!-- Hero Section - Full Width Banner -->
+<div class="Wirthcarm pickup-banner-wrapper" style="width: 100%; margin: 0; padding: 0; text-align: center; background: transparent;">
+    <img src="~/images/aboutBreathkarm.png" alt="About Us - Pickup Points" class="pickup-banner-img" style="width: 100%; max-width: 100%; height: auto; display: block; object-fit: cover;" />
+</div>
+
+<!-- Story Section -->
+<section class="about-story-section">
+    <div class="container">
+        <div class="story-content-wrapper">
+            <div class="story-image-container" data-aos="fade-right">
+                <div class="story-image-decoration"></div>
+                <img src="@(Model.AboutUsList.FirstOrDefault()?.Image ?? "/images/about-story.jpg")" 
+                     alt="@(Model.AboutUsList.FirstOrDefault()?.Title ?? "Our Story")" 
+                     class="story-main-image">
+                <div class="story-floating-badge">
+                    <div class="floating-badge-number">4.9★</div>
+                    <div class="floating-badge-text">Customer Rating</div>
+                </div>
+            </div>
+
+            <div class="story-content" data-aos="fade-left">
+                <h2 class="story-title">
+                    @(Model.AboutUsList.FirstOrDefault()?.Title ?? "Your Trusted Travel Partner in <span>Mumbai</span>")
+                </h2>
+                <div class="story-description">
+                    @Html.Raw(Model.AboutUsList.FirstOrDefault()?.Description ?? 
+                    "<p>We are dedicated to providing exceptional travel experiences that showcase the best of Mumbai. From iconic landmarks to hidden gems, our expertly curated tours bring the city's magic to life.</p>" +
+                    "<p>With years of experience and a passion for excellence, we ensure every journey is safe, comfortable, and memorable.</p>")
+                </div>
+
+                <div class="story-features">
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize AOS (Animate On Scroll)
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100,
+                easing: 'ease-out-cubic'
+            });
+        });
+    </script>
+}

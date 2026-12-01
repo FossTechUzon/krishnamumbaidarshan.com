@@ -1,0 +1,42 @@
+﻿[
+  {
+    "outputFile": "wwwroot/css/app.css",
+    "inputFile": "wwwroot/css/app.scss"
+  },
+  {
+    "outputFile": "wwwroot/admin/css/app.css",
+    "inputFile": "wwwroot/admin/css/app.scss"
+  },
+  {
+    "outputFile": "wwwroot/admin/css/admin.css",
+    "inputFile": "wwwroot/admin/css/admin.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/about-us.css",
+    "inputFile": "wwwroot/css/about-us.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/custom.css",
+    "inputFile": "wwwroot/css/custom.scss"
+  },
+  {
+    "outputFile": "wwwroot/css2/muli.css",
+    "inputFile": "wwwroot/css2/muli.scss"
+  },
+  {
+    "outputFile": "wwwroot/theme/justin/assets/css/justin-red.css",
+    "inputFile": "wwwroot/theme/justin/assets/css/justin-red.scss"
+  },
+  {
+    "outputFile": "wwwroot/css2/app.css",
+    "inputFile": "wwwroot/css2/app.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/style.css",
+    "inputFile": "wwwroot/css/style.scss"
+  },
+  {
+    "outputFile": "wwwroot/theme.css",
+    "inputFile": "wwwroot/theme.scss"
+  }
+]

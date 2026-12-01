@@ -1,0 +1,133 @@
+﻿@model FossTech.Models.Order
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h5>Order</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+
+                    <h1>Details</h1>
+                    <div>
+                        <hr />
+                        <dl class="row">
+                            @* <dt class = "col-sm-2"> *@
+                            @*     @Html.DisplayNameFor(model => model.AddressId) *@
+                            @* </dt> *@
+                            @* <dd class = "col-sm-10"> *@
+                            @*     @Html.DisplayFor(model => model.AddressId) *@
+                            @* </dd> *@
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.Ip)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.Ip">@(Model.Ip)</a>
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.PaymentId)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Html.DisplayFor(model => model.PaymentId)
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.TransactionId)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Html.DisplayFor(model => model.TransactionId)
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.PaymentStatus)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Html.DisplayFor(model => model.PaymentStatus)
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.Amount)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Html.DisplayFor(model => model.Amount)
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.Date)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Html.DisplayFor(model => model.Date)
+                            </dd>
+                        </dl>
+                    </div>
+                    <h1>Address</h1>
+                    <div>
+                        <hr />
+                        <dl class="row">
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.Address.FullName)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Model.Address.FullName
+                            </dd>
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.Address.MobileNumber)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Model.Address.MobileNumber
+                            </dd>
+                            <dt class = "col-sm-2">
+                                @Html.DisplayNameFor(model => model.Address.Email)
+                            </dt>
+                            <dd class = "col-sm-10">
+                                @Model.Address.Email
+                            </dd>
+                        </dl>
+                        </div>
+                    
+                    <h1>Order Products</h1>
+                    <hr />
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                       @*  @foreach (var item in Model)
+                        {
+                            <tr>
+                              
+                                <td>
+                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.TravelRoute.Id"><img width="200" src="~/green-raffle-tickets-300x300.jpeg" alt="@item.TravelRoute.Name"/></a>
+                                </td>
+                                <td>
+                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.TravelRoute.Id">@item.TravelRoute.Name</a> <br />
+                                    @if (item.OrderProductOptions.Any())
+                                    {
+                                        foreach (var option in item.OrderProductOptions)
+                                        {
+                                            <span>@option.Name : @option.Value</span> <br />
+                                        }
+                                    }
+                                </td>
+                                <td>
+                                    @item.Quantity
+                                </td>
+                            </tr>
+                        } *@
+                        </tbody>
+                    </table>
+
+                    <div>
+                        <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a> 
+                        <a class="btn btn-primary" asp-action="Index">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

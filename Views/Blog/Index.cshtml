@@ -1,0 +1,288 @@
+@model List<FossTech.Models.Post>
+@{
+    ViewData["Title"] = "Latest Travel Stories - CHALO MUMBAI ";
+}
+
+<style>
+    /* Blog Design System */
+    :root {
+        --primary-blue: var(--theme-header-bg, #09425A);
+        --accent-gold: var(--theme-primary, #C5A059);
+        --bg-soft: var(--theme-page-bg, #F8F9FA);
+        --text-dark: var(--theme-page-text, #2D3436);
+        --text-muted: #636E72;
+        --white: #FFFFFF;
+    }
+
+
+    .blog-hero {
+        position: relative;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.65)), url('/images/featured-news.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding: 90px 0 40px;
+        color: var(--white);
+        text-align: center;
+    }
+
+    .breadcrumb-minimal {
+        background: rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 30px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 0.83rem;
+        font-weight: 500;
+    }
+
+    .breadcrumb-minimal a {
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .breadcrumb-minimal a:hover { color: #ffbd30; }
+    .breadcrumb-minimal .bc-sep {
+        color: rgba(255,255,255,0.45);
+        font-size: 0.62rem;
+    }
+    .breadcrumb-minimal .bc-current {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .blog-hero h1 {
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .blog-hero p {
+        font-size: 1.15rem;
+        opacity: 0.95;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 400;
+    }
+
+    .blog-section {
+        background: var(--bg-soft);
+        padding: 80px 0;
+    }
+
+    .blog-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(9, 66, 90, 0.12);
+    }
+
+    .blog-img-box {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+        background: #f0f4f8;
+        padding: 10px;
+    }
+
+    .blog-img-box a {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .blog-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transition: transform 0.8s ease;
+        display: block;
+        border-radius: 8px;
+    }
+
+    .blog-card:hover .blog-img-box img {
+        transform: scale(1.1);
+    }
+
+    .date-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #EAF4F8;
+        color: var(--primary-blue);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        border: 1px solid rgba(9, 66, 90, 0.12);
+        letter-spacing: 0.3px;
+    }
+
+    .blog-content {
+        padding: 15px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-title {
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 1.42rem;
+        color: var(--primary-blue);
+        margin-bottom: 10px;
+        font-weight: 700 !important;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 3.8rem; /* Ensures alignment across rows */
+    }
+
+    .blog-excerpt {
+        color: #333d47;
+        font-size: 1.08rem;
+        line-height: 1.45;
+        margin-bottom: 15px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex-grow: 1;
+    }
+
+    .blog-footer {
+        border-top: 1px solid #f0f0f0;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .read-more-link {
+        color: var(--primary-blue);
+        font-weight: 700;
+        text-decoration: none !important;
+        font-size: 1.08rem;
+        display: flex;
+        align-items: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .read-more-link i {
+        margin-left: 8px;
+        transition: transform 0.3s;
+    }
+
+    .read-more-link:hover i {
+        transform: translateX(5px);
+    }
+
+    .blog-meta-info {
+        font-size: 0.98rem;
+        color: var(--accent-gold);
+        font-weight: 600;
+    }
+
+    @@media (max-width: 768px) {
+        .blog-hero h1 { font-size: 1.9rem; }
+        .blog-hero p { font-size: 0.92rem; }
+        .blog-title { font-size: 1.3rem; height: auto; font-weight: 700 !important; }
+        .blog-excerpt { font-size: 1rem; }
+        .blog-section { padding: 40px 0; }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<div class="Wirthcarm" style="width: 100%; margin-top:90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+    <img src="~/images/blogBreathkamr.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
+</div>
+
+@* <div class="blog-hero">
+    <div class="container">
+        <div class="breadcrumb-minimal" data-aos="fade-down">
+            <a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a>
+            <span class="bc-sep"><i class="fas fa-chevron-right"></i></span>
+            <span class="bc-current">Blogs</span>
+        </div>
+   data-aos="fade-up"
+    </div>
+</div> *@
+
+<div class="blog-section">
+    <div class="container">
+        @if (Model.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                        <div class="blog-card">
+                            <div class="blog-img-box">
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                    <img src="@item.Image" alt="@item.Title">
+                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="date-badge">
+                                    <i class="far fa-calendar-alt"></i> @item.CreatedAt.ToString("MMM dd, yyyy")
+                                </div>
+                                <h3 class="blog-title">
+                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" style="color: inherit; text-decoration: none;">
+                                        @item.Title
+                                    </a>
+                                </h3>
+                                <p class="blog-excerpt">@item.MetaDescription</p>
+                                <div class="blog-footer">
+                                    <span class="blog-meta-info">Travel Insights</span>
+                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" class="read-more-link">
+                                        Read Story <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                    offset: 50
+                });
+            }
+        });
+    </script>
+}

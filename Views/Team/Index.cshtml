@@ -1,0 +1,159 @@
+@model IEnumerable<FossTech.Models.Team>
+
+@{
+    ViewData["Title"] = "Team";
+}
+
+
+<!-- Page Header -->
+<div class="team-page-header">
+    <div class="team-page-header__content">
+        <h1 class="team-page-header__title">Our Team</h1>
+        <nav class="team-page-header__breadcrumb" aria-label="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span class="bc-sep"><i class="fas fa-chevron-right"></i></span>
+            <span class="bc-current">Team Members</span>
+        </nav>
+    </div>
+</div>
+
+<style>
+    .team-page-header {
+        background: linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.70)), url('/images/slide02.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 90px 0 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .team-page-header__content {
+        position: relative;
+        z-index: 1;
+    }
+    .team-page-header__title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0 0 10px 0;
+        letter-spacing: 0.5px;
+    }
+    .team-page-header__breadcrumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.2);
+        backdrop-filter: blur(4px);
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 0.83rem;
+        font-weight: 500;
+    }
+    .team-page-header__breadcrumb a {
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    .team-page-header__breadcrumb a:hover { color: #ffffff; }
+    .bc-sep { color: rgba(255,255,255,0.5); font-size: 0.65rem; }
+    .bc-current { color: #ffffff; font-weight: 700; }
+</style>
+
+
+<!-- Team Start -->
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="section-title text-center position-relative pb-3 mb-5 mx-auto" style="max-width: 600px;">
+            <h5 style="color: var(--theme-primary) !important;" class="fw-bold text-primary text-uppercase">Team Members</h5>
+            <h1 class="mb-0">Professional Staffs Ready to Help Your Business</h1>
+        </div>
+        <div class="row g-5">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 wow slideInUp" data-wow-delay="0.3s">
+                    <div class="team-item bg-light rounded overflow-hidden">
+                        <div class="team-img position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="@item.Image" alt="@item.Name">
+                            <div class="team-social">
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <h4 style="color: var(--theme-primary) !important;" class="text-primary">@item.Name</h4>
+                            <p class="text-uppercase m-0">@item.Designation</p>
+                            <p style="font-size: 14px;" class="text-uppercase p-2">
+                                @Html.Raw(item.Post)
+                            </p>
+                            <div class="guide-stats-row">
+                                @if (item.Rating > 0)
+                                {
+                                    <span class="guide-badge guide-badge--rating">
+                                        <i class="fas fa-star"></i> @item.Rating.ToString("F1")/5
+                                    </span>
+                                }
+                                @if (item.ToursCount > 0)
+                                {
+                                    <span class="guide-badge guide-badge--tours">
+                                        <i class="fas fa-map-marked-alt"></i> @item.ToursCount+ Tours
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+
+
+<!-- Vendor Start -->
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5 mb-5">
+        <div class="bg-white">
+            <div class="owl-carousel vendor-carousel">
+                @foreach (var item in ViewBag.Vendors)
+                {
+                    <img src="@item.Image" alt="">
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Vendor End -->
+
+<style>
+    .guide-stats-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+        padding-bottom: 4px;
+    }
+    .guide-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+    .guide-badge--rating {
+        background: #fff8e1;
+        color: #b45309;
+        border: 1px solid #fde68a;
+    }
+    .guide-badge--rating i { color: #f59e0b; }
+    .guide-badge--tours {
+        background: #e0f7fa;
+        color: #0d6e8a;
+        border: 1px solid #b2ebf2;
+    }
+    .guide-badge--tours i { color: #0d8aba; }
+</style>

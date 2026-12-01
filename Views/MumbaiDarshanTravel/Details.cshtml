@@ -1,0 +1,1601 @@
+@model FossTech.Models.MumbaiDarshanTravel
+@inject FossTech.Data.ApplicationDbContext DbContext
+@using Microsoft.EntityFrameworkCore
+@using Newtonsoft.Json.Linq
+
+@{
+    ViewData["Title"] = Model.Name;
+    // Fetch up to 5 places dynamically to populate attractions and the image gallery
+    var places = DbContext.Places
+        .Where(p => !(p.Name != null && p.Name.Contains("Nehru") && p.Name.Contains("Science"))
+                 && !(p.Slug != null && p.Slug.Contains("nehru") && p.Slug.Contains("science")))
+        .OrderBy(p => p.SortOrder).Take(5).ToList();
+    var hasPlaces = places != null && places.Any();
+}
+
+<!-- Top Cinematic Hero Section -->
+<div class="premium-hero-header" style="background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.8) 100%), url('@Model.Image');">
+    <div class="container hero-content-container">
+        <!-- Breadcrumbs -->
+        <nav class="premium-breadcrumbs">
+            <a asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Home</a>
+            <span class="separator">/</span>
+            <a href="/#trending">Holiday Packages</a>
+            <span class="separator">/</span>
+            <span class="current">@Model.Name</span>
+        </nav>
+
+        <!-- Badge -->
+        <span class="premium-badge"><i class="fas fa-star text-warning mr-1"></i> Trending Package</span>
+
+        <!-- Title -->
+        <h1 class="hero-title">@Model.Name</h1>
+
+        <!-- Metadata Row -->
+        <div class="hero-meta-bar">
+            <span class="meta-item"><i class="fas fa-map-marker-alt mr-2"></i> @(string.IsNullOrEmpty(Model.LocationName) ? "Mumbai, Maharashtra" : Model.LocationName)</span>
+            <span class="meta-item"><i class="fas fa-clock mr-2"></i> @(string.IsNullOrEmpty(Model.Duration) ? "Full Day (10-12 Hours)" : Model.Duration)</span>
+        </div>
+
+        <!-- Rating Row -->
+        <div class="hero-rating-bar">
+            <span class="stars mr-2">
+                @{
+                    var ratingValue = Model.Rating > 0 ? Model.Rating : 4.8;
+                    for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Math.Round(ratingValue))
+                        {
+                            <i class="fas fa-star"></i>
+                        }
+                        else
+                        {
+                            <i class="far fa-star"></i>
+                        }
+                    }
+                }
+            </span>
+            <span class="rating-text mr-3">@(Model.Rating > 0 ? Model.Rating.ToString("F1") : "4.8") (@(Model.ReviewsCount > 0 ? Model.ReviewsCount : 120) Reviews)</span>
+            <span class="divider mr-3">|</span>
+            <span class="photos-count"><i class="fas fa-image mr-1"></i> Photos (@(places.Count + 1))</span>
+        </div>
+
+        <!-- Description -->
+        <p class="hero-desc">@Model.ShortDescription</p>
+
+        <!-- Actions -->
+        @* <div class="hero-actions">
+            <a href="@(string.IsNullOrEmpty(Model.BookNowUrl) ? "#" : Model.BookNowUrl)" class="btn btn-book-now-hero">Book Experience</a>
+            <button class="btn btn-wishlist-hero" onclick="toggleWishlist()"><i class="far fa-heart mr-2"></i> Add to Wishlist</button>
+            <button class="btn btn-watch-video-hero" data-toggle="modal" data-target="#videoModal">
+                <span class="play-icon-circle"><i class="fas fa-play"></i></span>
+                <span class="play-text">Watch Video</span>
+            </button>
+        </div> *@
+
+        <!-- Thumbnail Photo Row -->
+        <div class="hero-gallery-row">
+            <div class="gallery-thumb-grid">
+                <div class="gallery-thumb active" onclick="changeHeroBg('@Model.Image')">
+                    <img src="@Model.Image" alt="@Model.Name">
+                </div>
+                @{
+                    var customGalleryImages = !string.IsNullOrEmpty(Model.GalleryImages)
+                        ? Model.GalleryImages.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList()
+                        : new List<string>();
+                    var hasCustomGallery = customGalleryImages.Any();
+                }
+                @if (hasCustomGallery)
+                {
+                    @for (int i = 0; i < Math.Min(customGalleryImages.Count, 4); i++)
+                    {
+                        var isLast = i == 3 || i == customGalleryImages.Count - 1;
+                        var galleryImg = customGalleryImages[i];
+                        <div class="gallery-thumb @(isLast ? "has-overlay" : "")" onclick="changeHeroBg('@galleryImg')">
+                            <img src="@galleryImg" alt="Gallery Image @(i + 1)">
+                            @if (isLast && customGalleryImages.Count > 4)
+                            {
+                                <div class="thumb-overlay">
+                                    <span>+@(customGalleryImages.Count - 4)<br>More Photos</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+                else if (hasPlaces)
+                {
+                    @for (int i = 0; i < Math.Min(places.Count, 4); i++)
+                    {
+                        var isLast = i == 3 || i == places.Count - 1;
+                        var placeImg = places[i].MainImage;
+                        <div class="gallery-thumb @(isLast ? "has-overlay" : "")" onclick="changeHeroBg('@placeImg')">
+                            <img src="@placeImg" alt="@places[i].Name">
+                            @if (isLast)
+                            {
+                                <div class="thumb-overlay">
+                                    <span>+42<br>More Photos</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Grid -->
+<div class="container package-content-body">
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-8 col-md-12">
+            <!-- About Section -->
+            <div class="content-section mb-5">
+                <h2 class="section-title">About this Package</h2>
+                <div class="section-title-line"></div>
+                @if (!string.IsNullOrEmpty(Model.DetailedDescription))
+                {
+                    <div class="description-text">
+                        @Html.Raw(Model.DetailedDescription)
+                    </div>
+                }
+                else
+                {
+                    <p class="lead-text">Discover the magic of Mumbai through this carefully curated holiday package. Designed for travelers who want to absorb the history, architecture, and cultural vibrancy of the city, this package ensures you visit the most iconic spots with hassle-free arrangements.</p>
+                    <p class="description-text">Whether it's the mesmerizing architectural marvel of the Gateway of India, the mysterious rock-cut sculptures at Elephanta Caves, the bustling historic terminals of CST, or the tranquil spiritual waters surrounding Haji Ali Dargah, this journey covers the soul of Mumbai. Enjoy a full day of sightseeing in comfortable AC coaches, accompanied by a professional guide who brings the city's rich history to life.</p>
+                }
+                
+                <!-- Best Time to Visit Highlight Box -->
+                <div class="best-time-box d-flex align-items-start mt-4 p-4 rounded-4">
+                    <div class="best-time-icon mr-3">
+                        <i class="fa-solid fa-sun-cloud fs-3 text-warning"></i>
+                    </div>
+                    <div>
+                        <h4 class="best-time-title mb-1">Best Time to Visit</h4>
+                        @if (!string.IsNullOrEmpty(Model.BestTimeToVisit))
+                        {
+                            <p class="best-time-desc mb-0">@Model.BestTimeToVisit</p>
+                        }
+                        else
+                        {
+                            <p class="best-time-desc mb-0"><strong>October to March</strong>: Pleasant weather and scenic sea views make it the ideal season to explore Mumbai's landmarks comfortably.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Things You Can Do -->
+            <div class="content-section mb-5">
+                <h2 class="section-title">Things You Can Do</h2>
+                <div class="section-title-line"></div>
+                <div class="row row-cols-2 row-cols-md-4 g-3 mt-2">
+                    @{
+                        JArray activities = null;
+                        if (!string.IsNullOrEmpty(Model.ActivitiesJson))
+                        {
+                            try { activities = JArray.Parse(Model.ActivitiesJson); } catch {}
+                        }
+                    }
+                    @if (activities != null && activities.Any())
+                    {
+                        @foreach (var act in activities)
+                        {
+                            <div class="col">
+                                <div class="activity-card text-center p-3 h-100 rounded-4">
+                                    <div class="activity-icon-wrapper mb-3">
+                                        <i class="fa-solid @(act["Icon"] ?? "fa-star")"></i>
+                                    </div>
+                                    <h4 class="activity-title">@act["Title"]</h4>
+                                    <p class="activity-desc mb-0">@act["Desc"]</p>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col">
+                            <div class="activity-card text-center p-3 h-100 rounded-4">
+                                <div class="activity-icon-wrapper mb-3">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                                <h4 class="activity-title">Photography</h4>
+                                <p class="activity-desc mb-0">Capture stunning views of the Gateway, sea, and skyline.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="activity-card text-center p-3 h-100 rounded-4">
+                                <div class="activity-icon-wrapper mb-3">
+                                    <i class="fa-solid fa-ship"></i>
+                                </div>
+                                <h4 class="activity-title">Boat Ride</h4>
+                                <p class="activity-desc mb-0">Take a ferry to Elephanta Caves and explore history.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="activity-card text-center p-3 h-100 rounded-4">
+                                <div class="activity-icon-wrapper mb-3">
+                                    <i class="fa-solid fa-utensils"></i>
+                                </div>
+                                <h4 class="activity-title">Street Food</h4>
+                                <p class="activity-desc mb-0">Enjoy local Mumbai snacks at nearby food stalls.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="activity-card text-center p-3 h-100 rounded-4">
+                                <div class="activity-icon-wrapper mb-3">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                </div>
+                                <h4 class="activity-title">Shopping</h4>
+                                <p class="activity-desc mb-0">Explore Colaba Causeway for shopping & souvenirs.</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Itinerary Timeline -->
+            <div class="content-section mb-5">
+                <h2 class="section-title">Itinerary Timeline</h2>
+                <div class="section-title-line"></div>
+                <div class="itinerary-timeline-wrapper mt-4">
+                    @{
+                        JArray itinerary = null;
+                        if (!string.IsNullOrEmpty(Model.ItineraryJson))
+                        {
+                            try { itinerary = JArray.Parse(Model.ItineraryJson); } catch {}
+                        }
+                    }
+                    @if (itinerary != null && itinerary.Any())
+                    {
+                        @foreach (var step in itinerary)
+                        {
+                            <div class="timeline-event">
+                                <div class="timeline-badge-circle"><i class="@(step["Icon"] ?? "fas fa-map-marker-alt")"></i></div>
+                                <div class="timeline-content-card">
+                                    <span class="timeline-time">@step["Time"]</span>
+                                    <h4 class="timeline-heading">@step["Title"]</h4>
+                                    <p class="timeline-text">@step["Desc"]</p>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-hourglass-start"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">08:00 AM - 08:30 AM</span>
+                                <h4 class="timeline-heading">Morning Boarding & Pickups</h4>
+                                <p class="timeline-text">Comfortable boarding from designated locations across Mumbai. Get introduced to your professional tour guide and fellow travelers.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-archway"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">09:30 AM - 10:45 AM</span>
+                                <h4 class="timeline-heading">Historical Gateway of India</h4>
+                                <p class="timeline-text">Visit Mumbai's iconic seafront monument built in the early 20th century. Experience the morning sea breeze and capture photos next to the Taj Mahal Palace hotel.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-ship"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">11:00 AM - 01:30 PM</span>
+                                <h4 class="timeline-heading">Elephanta Caves Sightseeing</h4>
+                                <p class="timeline-text">Take an optional scenic ferry ride across the harbor to Elephanta Island. Explore the ancient rock-cut cave temples dedicated to Lord Shiva.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-utensils"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">01:30 PM - 02:30 PM</span>
+                                <h4 class="timeline-heading">Traditional Lunch Break</h4>
+                                <p class="timeline-text">Enjoy a delicious, authentic lunch at a premium local restaurant showcasing Mumbai's traditional culinary flavors.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-university"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">03:00 PM - 05:00 PM</span>
+                                <h4 class="timeline-heading">CST Station & Haji Ali Dargah</h4>
+                                <p class="timeline-text">Marvel at the spectacular gothic architecture of Chhatrapati Shivaji Maharaj Terminus (CST) and take a peaceful walk on the causeway to Haji Ali Dargah.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-event">
+                            <div class="timeline-badge-circle"><i class="fas fa-undo"></i></div>
+                            <div class="timeline-content-card">
+                                <span class="timeline-time">06:00 PM onwards</span>
+                                <h4 class="timeline-heading">Evening Return & Drop-off</h4>
+                                <p class="timeline-text">Relax as we drive you back safely to your initial pickup points, concluding an unforgettable tour of Mumbai's finest destinations.</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Traveler Tips -->
+            <div class="content-section mb-5">
+                <h2 class="section-title">Traveler Tips</h2>
+                <div class="section-title-line"></div>
+                <div class="traveler-tips-card p-4 rounded-4 mt-3">
+                    <ul class="tips-checklist">
+                        @{
+                            var tips = string.IsNullOrEmpty(Model.TravelerTips)
+                                ? null
+                                : Model.TravelerTips.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                        }
+                        @if (tips != null && tips.Any())
+                        {
+                            @foreach (var tip in tips)
+                            {
+                                <li>
+                                    <span class="check-icon-circle"><i class="fas fa-check"></i></span>
+                                    <p class="mb-0">@tip</p>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <span class="check-icon-circle"><i class="fas fa-check"></i></span>
+                                <p class="mb-0">Visit early morning or evening for the best views and fewer crowds.</p>
+                            </li>
+                            <li>
+                                <span class="check-icon-circle"><i class="fas fa-check"></i></span>
+                                <p class="mb-0">Carry water, sunscreen, and a hat during the daytime.</p>
+                            </li>
+                            <li>
+                                <span class="check-icon-circle"><i class="fas fa-check"></i></span>
+                                <p class="mb-0">Keep your belongings safe in crowded areas.</p>
+                            </li>
+                            <li>
+                                <span class="check-icon-circle"><i class="fas fa-check"></i></span>
+                                <p class="mb-0">Combine your visit with Elephanta Caves for a perfect half-day trip.</p>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4 col-md-12">
+            <!-- Quick Information -->
+            <div class="sidebar-card p-4 rounded-4 mb-4">
+                <h3 class="sidebar-card-title">Quick Information</h3>
+                <div class="sidebar-card-line"></div>
+                <ul class="quick-info-list">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span class="qi-label">Location</span>
+                            <span class="qi-value">@(string.IsNullOrEmpty(Model.LocationName) ? "Apollo Bunder, Mumbai, Maharashtra" : Model.LocationName)</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="far fa-clock"></i>
+                        <div>
+                            <span class="qi-label">Time to Visit</span>
+                            <span class="qi-value">@(string.IsNullOrEmpty(Model.Duration) ? "Full Day (10-12 Hours)" : Model.Duration)</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="far fa-calendar-check"></i>
+                        <div>
+                            <span class="qi-label">Timings</span>
+                            <span class="qi-value">@(string.IsNullOrEmpty(Model.Timings) ? "Daily Departures at 8:00 AM" : Model.Timings)</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-ticket-alt"></i>
+                        <div>
+                            <span class="qi-label">Entry Fee</span>
+                            <span class="qi-value">@(string.IsNullOrEmpty(Model.EntryFee) ? "Excluded from standard fare" : Model.EntryFee)</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Highlights -->
+            <div class="sidebar-card p-4 rounded-4 mb-4">
+                <h3 class="sidebar-card-title">Highlights</h3>
+                <div class="sidebar-card-line"></div>
+                <ul class="highlights-checklist">
+                    @{
+                        var highlights = string.IsNullOrEmpty(Model.Highlights)
+                            ? null
+                            : Model.Highlights.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    }
+                    @if (highlights != null && highlights.Any())
+                    {
+                        @foreach (var highlight in highlights)
+                        {
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>@highlight</span>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Iconic architecture & historical landmarks</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Stunning sea views & photo opportunities</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Nearby attractions - Taj Hotel, Colaba Causeway</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Sanitized vehicles & professional tour guide</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <!-- Location Map -->
+            <div class="sidebar-card p-4 rounded-4 mb-4">
+                <h3 class="sidebar-card-title">Location</h3>
+                <div class="sidebar-card-line"></div>
+                <div class="map-container rounded-3 overflow-hidden mt-3 mb-3">
+                    @if (!string.IsNullOrEmpty(Model.MapEmbedUrl))
+                    {
+                        <iframe src="@Model.MapEmbedUrl" width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    }
+                    else
+                    {
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.801046922572!2d72.832465615386!3d18.92198408717805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7d1c73a0d5cbd%3A0x2c78578811696144!2sGateway%20Of%20India%20Mumbai!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    }
+                </div>
+                <a href="https://maps.google.com/?q=@(Uri.EscapeDataString(string.IsNullOrEmpty(Model.LocationName) ? (Model.Name ?? "Gateway of India Mumbai") : Model.LocationName))" target="_blank" class="btn btn-get-directions w-100"><i class="fas fa-location-arrow mr-2"></i>Get Directions</a>
+            </div>
+
+            <!-- Attractions Included -->
+            @if (hasPlaces)
+            {
+                <div class="sidebar-card p-4 rounded-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h3 class="sidebar-card-title mb-0">Nearby Attractions</h3>
+                        <a asp-controller="Places" asp-action="Index" class="view-all-link">View All</a>
+                    </div>
+                    <div class="sidebar-card-line"></div>
+                    <ul class="attractions-list mt-3">
+                        @foreach (var place in places.Take(3))
+                        {
+                            <li>
+                                <a asp-controller="Places" asp-action="Details" asp-route-id="@place.Id" class="d-flex align-items-center text-decoration-none">
+                                    <img src="@place.MainImage" alt="@place.Name" class="attraction-thumb rounded-3 mr-3">
+                                    <div class="flex-grow-1">
+                                        <h4 class="attraction-name mb-1">@place.Name</h4>
+                                        <span class="attraction-meta"><i class="far fa-clock mr-1"></i> Popular Stop</span>
+                                    </div>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <!-- Hassle-Free Experience Ad -->
+            <div class="sidebar-ad-card text-center p-4 rounded-4">
+                <h4 class="ad-title mb-3">Want a Hassle-Free Experience?</h4>
+                <p class="ad-desc mb-4">Book a guided tour with CHALO MUMBAI  and explore more with comfort.</p>
+                <a href="@(string.IsNullOrEmpty(Model.BookNowUrl) ? "#" : Model.BookNowUrl)" class="btn btn-ad-explore w-100">Explore Packages <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-header border-0 p-0 mb-2" style="justify-content: flex-end; border: none;">
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 1; outline: none; font-size: 2.25rem;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="embed-responsive embed-responsive-16by9 rounded overflow-hidden">
+                    @{
+                        var embedUrl = "https://www.youtube.com/embed/HwybpF54jJg";
+                        if (!string.IsNullOrEmpty(Model.VideoUrl))
+                        {
+                            if (Model.VideoUrl.Contains("youtube.com/embed/"))
+                            {
+                                embedUrl = Model.VideoUrl;
+                            }
+                            else if (Model.VideoUrl.Contains("watch?v="))
+                            {
+                                var videoId = Model.VideoUrl.Split("watch?v=")[1].Split("&")[0];
+                                embedUrl = "https://www.youtube.com/embed/" + videoId;
+                            }
+                            else if (Model.VideoUrl.Contains("youtu.be/"))
+                            {
+                                var videoId = Model.VideoUrl.Split("youtu.be/")[1].Split("?")[0];
+                                embedUrl = "https://www.youtube.com/embed/" + videoId;
+                            }
+                            else
+                            {
+                                embedUrl = Model.VideoUrl;
+                            }
+                        }
+                    }
+                    <iframe id="youtube-iframe" class="embed-responsive-item" src="@embedUrl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Self-Contained Premium Toast Notification -->
+<div id="customToast" class="custom-toast">Added to Wishlist!</div>
+
+@section Styles {
+    <style>
+        import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        /* Color Scheme & Typography */
+        :root {
+            --primary-blue: var(--theme-primary, #09425A);
+            --accent-gold: var(--theme-primary, #C5A059);
+            --hover-gold: var(--theme-header-hover, #b38e4a);
+            --bg-light: var(--theme-page-bg, #F8F9FA);
+            --text-dark: var(--theme-page-text, #2D3436);
+            --text-muted: var(--theme-page-text, #636E72);
+            --shadow-subtle: 0 10px 30px rgba(9, 66, 90, 0.05);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .rounded-4 {
+            border-radius: 16px !important;
+        }
+
+        /* Cinematic Hero Header */
+        .premium-hero-header {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 560px;
+            padding-top: 140px;
+            padding-bottom: 110px;
+            color: #ffffff;
+            display: flex;
+            align-items: flex-end;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        .hero-content-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        /* Breadcrumbs */
+        .premium-breadcrumbs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .premium-breadcrumbs a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .premium-breadcrumbs a:hover {
+            color: var(--accent-gold);
+        }
+
+        .premium-breadcrumbs .separator {
+            margin: 0 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+
+        .premium-breadcrumbs .current {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Badge Overlay */
+        .premium-badge {
+            background-color: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Text & Info */
+        .hero-title {
+            font-size: 3.75rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 14px rgba(9, 66, 90, 0.35);
+        }
+
+        .hero-meta-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .hero-meta-bar .meta-item i {
+            color: var(--accent-gold);
+        }
+
+        .hero-rating-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .hero-rating-bar .stars i {
+            color: #FFC107;
+        }
+
+        .hero-rating-bar .rating-text {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .hero-rating-bar .divider {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-rating-bar .photos-count {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            max-width: 800px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 45px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Actions Buttons */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-book-now-hero {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue) !important;
+            border: 2px solid var(--accent-gold);
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.35);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-book-now-hero:hover {
+            background-color: transparent;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-wishlist-hero {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-wishlist-hero:hover, .btn-wishlist-hero.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-watch-video-hero {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 0;
+            margin-left: auto;
+            transition: var(--transition-smooth);
+            outline: none !important;
+        }
+
+        .btn-watch-video-hero:hover {
+            color: var(--accent-gold);
+        }
+
+        .btn-watch-video-hero .play-icon-circle {
+            width: 54px;
+            height: 54px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-watch-video-hero:hover .play-icon-circle {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.6);
+        }
+
+        .btn-watch-video-hero .play-icon-circle i {
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-left: 3px;
+        }
+
+        .btn-watch-video-hero .play-text {
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Overlapping Gallery Row */
+        .hero-gallery-row {
+            margin-top: 10px;
+            margin-bottom: -110px; /* Pulls it down to overlap */
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-thumb-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-thumb {
+            position: relative;
+            width: 145px;
+            height: 95px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid #ffffff;
+            box-shadow: 0 8px 25px rgba(9, 66, 90, 0.15);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-thumb:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(9, 66, 90, 0.25);
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumb.active {
+            border-color: var(--accent-gold);
+        }
+
+        .gallery-thumb.has-overlay .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        /* Content Sections */
+        .package-content-body {
+            margin-top: 60px;
+            padding-top: 40px;
+            padding-bottom: 80px;
+        }
+
+        .content-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid rgba(9, 66, 90, 0.04);
+            margin-bottom: 28px !important;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 0 0 16px 0;
+            padding: 0;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title-line {
+            display: none;
+        }
+
+        .lead-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .description-text {
+            color: #333d47;
+            font-size: 1.15rem;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        /* Best Time Highlight Box */
+        .best-time-box {
+            background-color: rgba(197, 160, 89, 0.08);
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .best-time-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .best-time-desc {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* Things You Can Do (Activities) */
+        .activity-card {
+            border: 1px solid #F1F2F6;
+            background: #FCFDFE;
+            transition: var(--transition-smooth);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(9, 66, 90, 0.05);
+            background: #ffffff;
+            border-color: rgba(197, 160, 89, 0.25);
+        }
+
+        .activity-icon-wrapper {
+            background-color: rgba(9, 66, 90, 0.06);
+            color: var(--primary-blue);
+            width: 56px;
+            height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .activity-card:hover .activity-icon-wrapper {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .activity-desc {
+            font-size: 0.98rem;
+            color: #556270;
+            line-height: 1.35;
+        }
+
+        /* Itinerary Timeline */
+        .itinerary-timeline-wrapper {
+            position: relative;
+            padding-left: 40px;
+            margin-left: 20px;
+            border-left: 3px solid rgba(9, 66, 90, 0.1);
+        }
+
+        .timeline-event {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-event:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-badge-circle {
+            position: absolute;
+            left: -60px;
+            top: 2px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(9, 66, 90, 0.2);
+            border: 3px solid #ffffff;
+        }
+
+        .timeline-content-card {
+            background-color: #F8F9FA;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-event:hover .timeline-content-card {
+            transform: translateX(5px);
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(9, 66, 90, 0.05);
+            border-color: rgba(9, 66, 90, 0.1);
+        }
+
+        .timeline-time {
+            display: inline-block;
+            background-color: rgba(197, 160, 89, 0.12);
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-heading {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .timeline-text {
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: #556270;
+            margin-bottom: 0;
+        }
+
+        /* Traveler Tips */
+        .traveler-tips-card {
+            background-color: rgba(197, 160, 89, 0.05);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        .tips-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tips-checklist li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .tips-checklist li:last-child {
+            margin-bottom: 0;
+        }
+
+        .tips-checklist .check-icon-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tips-checklist p {
+            font-size: 1.12rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid rgba(9, 66, 90, 0.04);
+        }
+
+        .sidebar-card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .sidebar-card-line {
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        /* Quick Info List */
+        .quick-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .quick-info-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+        }
+
+        .quick-info-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .quick-info-list li i {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            width: 24px;
+            text-align: center;
+        }
+
+        .qi-label {
+            display: block;
+            font-size: 0.85rem;
+            color: #636e72;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .qi-value {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Highlights list */
+        .highlights-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .highlights-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .highlights-checklist li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlights-checklist li i {
+            color: #28a745;
+        }
+
+        /* Map styling */
+        .map-container {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-get-directions {
+            background-color: var(--primary-blue);
+            color: #ffffff !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 10px rgba(9, 66, 90, 0.15);
+        }
+
+        .btn-get-directions:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(197, 160, 89, 0.25);
+        }
+
+        /* Attractions List style */
+        .attractions-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .attractions-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+        }
+
+        .attractions-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .attraction-thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: var(--transition-smooth);
+        }
+
+        .attractions-list li:hover .attraction-thumb {
+            transform: scale(1.06);
+        }
+
+        .attraction-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            transition: var(--transition-smooth);
+        }
+
+        .attractions-list li:hover .attraction-name {
+            color: var(--accent-gold);
+        }
+
+        .attraction-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .view-all-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .view-all-link:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hassle-Free experience ad card */
+        .sidebar-ad-card {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(9, 66, 90, 0.15);
+            border: none;
+        }
+
+        .ad-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .ad-desc {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .btn-ad-explore {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue) !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-ad-explore:hover {
+            background-color: transparent;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+        }
+
+        /* Toast Styling */
+        .custom-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(9, 66, 90, 0.2);
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .custom-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+        /* Tablet (max-width: 991px) */
+        @@media (max-width: 991px) {
+            .premium-hero-header {
+                min-height: 480px;
+                padding-top: 100px;
+                padding-bottom: 120px;
+            }
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .hero-gallery-row {
+                margin-bottom: -160px;
+            }
+            .gallery-thumb {
+                width: 120px;
+                height: 80px;
+            }
+            .btn-book-now-hero,
+            .btn-wishlist-hero {
+                padding: 10px 22px;
+                font-size: 0.9rem;
+            }
+            .btn-watch-video-hero {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 10px;
+            }
+            .package-content-body {
+                margin-top: 100px;
+            }
+            .section-title {
+                font-size: 1.65rem;
+            }
+        }
+
+        /* Mobile (max-width: 768px) */
+        @@media (max-width: 768px) {
+            .premium-hero-header {
+                min-height: 420px;
+                padding-top: 90px;
+                padding-bottom: 110px;
+                align-items: flex-end;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+                font-weight: 800;
+                line-height: 1.2;
+                letter-spacing: -0.3px;
+                margin-bottom: 12px;
+            }
+            .hero-desc {
+                font-size: 0.92rem;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+            .hero-meta-bar {
+                gap: 10px;
+                font-size: 0.82rem;
+                margin-bottom: 10px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-rating-bar {
+                font-size: 0.82rem;
+                margin-bottom: 18px;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .hero-actions {
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 25px;
+            }
+            .btn-book-now-hero,
+            .btn-wishlist-hero,
+            .btn-watch-video-hero {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            .premium-badge {
+                font-size: 0.75rem;
+                padding: 5px 12px;
+                margin-bottom: 12px;
+            }
+            .premium-breadcrumbs {
+                font-size: 0.78rem;
+                margin-bottom: 14px;
+                gap: 4px;
+            }
+            .hero-gallery-row {
+                margin-bottom: -150px;
+            }
+            .gallery-thumb {
+                width: 90px;
+                height: 62px;
+            }
+            .gallery-thumb.has-overlay .thumb-overlay {
+                font-size: 0.68rem;
+            }
+            .package-content-body {
+                margin-top: 120px;
+            }
+        }
+
+        /* Small Mobile (max-width: 576px) */
+        @@media (max-width: 576px) {
+            .premium-hero-header {
+                min-height: 400px;
+                padding-top: 80px;
+                padding-bottom: 130px;
+            }
+            .hero-title {
+                font-size: 1.55rem;
+                margin-bottom: 10px;
+                line-height: 1.25;
+            }
+            .hero-desc {
+                font-size: 0.87rem;
+                margin-bottom: 16px;
+            }
+            .hero-meta-bar {
+                font-size: 0.78rem;
+                gap: 8px;
+            }
+            .hero-rating-bar {
+                font-size: 0.78rem;
+                margin-bottom: 14px;
+            }
+            .gallery-thumb {
+                width: 75px;
+                height: 52px;
+                border-width: 2px;
+            }
+            .gallery-thumb-grid {
+                gap: 6px;
+            }
+            .gallery-thumb.has-overlay .thumb-overlay {
+                font-size: 0.65rem;
+            }
+            .package-content-body {
+                margin-top: 140px;
+            }
+            .content-section {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+            .section-title {
+                font-size: 1.35rem;
+            }
+            .lead-text {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+            .description-text {
+                font-size: 0.9rem;
+                line-height: 1.75;
+            }
+            .best-time-box {
+                padding: 14px !important;
+                flex-direction: column;
+            }
+            .best-time-icon {
+                margin-right: 0 !important;
+                margin-bottom: 10px;
+            }
+            .best-time-title {
+                font-size: 0.95rem;
+            }
+            .best-time-desc {
+                font-size: 0.85rem;
+            }
+            .activity-card {
+                padding: 12px !important;
+            }
+            .activity-icon-wrapper {
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+                margin-bottom: 8px !important;
+            }
+            .activity-title {
+                font-size: 0.88rem;
+                margin-bottom: 4px;
+            }
+            .activity-desc {
+                font-size: 0.76rem;
+            }
+            .timeline-badge-circle {
+                left: -44px;
+                width: 30px;
+                height: 30px;
+                font-size: 0.7rem;
+            }
+            .itinerary-timeline-wrapper {
+                padding-left: 28px;
+                margin-left: 14px;
+            }
+            .timeline-content-card {
+                padding: 14px;
+            }
+            .timeline-heading {
+                font-size: 1rem;
+            }
+            .timeline-time {
+                font-size: 0.72rem;
+            }
+            .timeline-text {
+                font-size: 0.84rem;
+            }
+            .sidebar-card {
+                padding: 18px !important;
+            }
+            .sidebar-card-title {
+                font-size: 1.15rem;
+            }
+            .qi-label {
+                font-size: 0.72rem;
+            }
+            .qi-value {
+                font-size: 0.87rem;
+            }
+            .btn-book-now-hero,
+            .btn-wishlist-hero,
+            .btn-watch-video-hero {
+                padding: 11px 18px;
+                font-size: 0.85rem;
+            }
+            .hero-actions {
+                gap: 8px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Stop video from playing when modal closes
+            $('#videoModal').on('hide.bs.modal', function() {
+                var iframe = $('#youtube-iframe');
+                var src = iframe.attr('src');
+                iframe.attr('src', '');
+                iframe.attr('src', src);
+            });
+        });
+
+        // Hero Background Image Changer
+        function changeHeroBg(imgUrl) {
+            $('.premium-hero-header').css('background-image', 'linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.8) 100%), url(' + imgUrl + ')');
+            
+            // Update active thumbnail state
+            $('.gallery-thumb').removeClass('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Custom Wishlist Toggle
+        function toggleWishlist() {
+            var btn = $('.btn-wishlist-hero');
+            var icon = btn.find('i');
+            if (icon.hasClass('far')) {
+                icon.removeClass('far').addClass('fas text-danger');
+                btn.addClass('active');
+                showToast("Added to Wishlist!");
+            } else {
+                icon.removeClass('fas text-danger').addClass('far');
+                btn.removeClass('active');
+                showToast("Removed from Wishlist");
+            }
+        }
+
+        // Custom self-contained toast trigger
+        function showToast(message) {
+            var toast = $('#customToast');
+            toast.text(message);
+            toast.addClass('show');
+            setTimeout(function() {
+                toast.removeClass('show');
+            }, 3000);
+        }
+    </script>
+}

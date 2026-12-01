@@ -1,0 +1,76 @@
+@* @model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1" style="float:left"><a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a><span>/</span>Orders</div>
+    </div>
+</div>
+
+<div style="padding-bottom: 70px;padding-top: 70px;" id="popular_cruises1">
+    <div class="container">
+        <div class="row">
+            <section id="content" class="site-content col-md-12 col-xs-12">
+                <article id="post-6" class="post-6 page type-page status-publish hentry">
+                    @if (Model.Any())
+                    {
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="">Order Id</th>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Payment Status</th>
+                                    <th>Order date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+
+                                @foreach (var order in Model)
+                                {
+                                    foreach (var item in order.OrderProducts)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @order.Id
+                                            </td>
+                                            <td>
+                                                @if (item.TravelRoute.Name != null)
+                                                {
+                                                    <a asp-controller="TravelRoutes" asp-action="Details" asp-route-id="@item.TravelRoute.Id"><img width="100" src="~/green-raffle-tickets-300x300.jpeg" alt="@item.TravelRoute.Name" /></a>
+                                                }
+
+                                            </td>
+                                            <td>
+                                                <a asp-controller="TravelRoutes" asp-action="Details" asp-route-id="@item.TravelRoute.Id">@item.TravelRoute.Name</a>
+                                            </td>
+                                            <td>@item.Quantity</td>
+                                            <td><span style="font-family: Arial, sans-serif;">?</span> @order.Amount</td>
+                                            <td style="text-align: center">@order.PaymentStatus</td>
+                                            <td>@order.Date.ToShortDateString()</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+
+                        </table>
+                    }
+                    else
+                    {
+                        <h2>You haven't ordered yet, order something.</h2>
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-primary">Continue Shopping</a>
+                    }
+
+                </article>
+            </section>
+        </div>
+    </div>
+</div>
+
+    
+ *@

@@ -1,0 +1,54 @@
+﻿@model FossTech.Models.Course
+
+@{ ViewData["Title"] = Model.Name; }
+
+<div class="section mcb-section mcb-section-1f8a2b0ab  equal-height-wrap height:20% bg-cover" style="background-color:#0a0a0a;">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-c98e174d4 one  valign-middle bg-cover-ultrawide clearfix" style="background-color: rgb(10, 10, 10); height: 290px;">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-1710a707a one column_column">
+                    <div class="column_attr clearfix align_center mobile_align_center" style="padding:97px 10px 10px 10px;">
+                        <h2 style="font-size: 500%; line-height: 100%; margin-top: 50px; color: #ffffff;">@Model.Name</h2>
+                        <hr class="no_line" style="margin:0 auto 20px">
+
+                        <h6 style="color:#ffffff;">@Html.Raw(Model.ShortDescription)</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="section mcb-section mcb-section-d112c83dd full-width no-margin-h no-margin-v" style="">
+    <div class="section_wrapper mcb-section-inner">
+        <div class="wrap mcb-wrap mcb-wrap-706b78eed one  column-margin-0px valign-top clearfix" style="">
+            <div class="mcb-wrap-inner">
+                <div class="column mcb-column mcb-item-c46730722 one-second column_column">
+                    <div class="column_attr clearfix align_left" style="padding:82px 83px 0px 56px; margin-top:-61px">
+                        @*<h6></h6>*@
+                        <h2 style="letter-spacing:-1.5px;">@Model.Name</h2>
+                        <h6> @Html.Raw(Model.Description)</h6>
+                    </div>
+                </div>
+                <div class="column mcb-column mcb-item-bbd8b6e08 one-second column_image">
+                    <div class="image_frame image_item no_link scale-with-grid no_border">
+                        <div class="image_wrapper">
+                            <img class="scale-with-grid" src="@Model.Image" alt="" title="" style=" min-width: 500px; margin: auto; text-align: center; display: block; margin-top: 25px; margin-bottom:25px">
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="column mcb-column mcb-item-fvbq9deh9 one column_column">
+                    <div class="button_align align-content-lg-start" style="text-align:center ; margin-top:15px">
+                        <a class="button  button_size_2 button_js" style="background-color:powderblue" asp-controller="Home" asp-action="Contact"><span class="button_label">ENQUIRY NOW</span></a>
+                    </div>
+                </div>*@
+
+            </div>
+        </div>
+    </div>
+</div>

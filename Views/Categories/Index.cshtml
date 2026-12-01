@@ -1,0 +1,44 @@
+@model IEnumerable<FossTech.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1" style="float:left"><a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a><span>/</span>Category</div>
+    </div>
+</div>
+
+
+@if (Model.Any())
+{
+    <div style="padding-bottom: 70px;padding-top: 70px;" id="content">
+        <div class="container">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-sm-3">
+                        <div class="thumb6">
+                            <div class="thumbnail clearfix">
+                                <figure>
+                                    <a asp-controller="Products" asp-action="Index" asp-route-category="@item.Slug"> <img src="@item.Image" alt="@item.Name" class="img-responsive"></a>
+                                </figure>
+                                <div class="caption">
+                                    <div style="color: #09425A !important;text-align: center;" class="txt1">
+                                        <a style="text-decoration: none;" asp-controller="Products" asp-action="Index" asp-route-category="@item.Slug">
+                                            @item.Name
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+}
+
+

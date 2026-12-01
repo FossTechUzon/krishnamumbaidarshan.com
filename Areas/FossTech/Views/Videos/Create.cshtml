@@ -1,0 +1,247 @@
+@model FossTech.Models.Video
+
+@{
+    ViewData["Title"] = "Add Video";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0"><i class="fab fa-youtube me-2 text-danger"></i>Add New Video</h5>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i> Back to List
+            </a>
+        </div>
+        <div class="card-block p-4">
+            <div class="row g-4">
+                <!-- Form Column -->
+                <div class="col-lg-6">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display:none;"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-600">
+                                <i class="fas fa-heading me-1 text-muted"></i> Video Title <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Title" class="form-control" placeholder="e.g. CHALO MUMBAI  Tour Highlights" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Code" class="form-label fw-600">
+                                <i class="fab fa-youtube me-1 text-danger"></i> YouTube Video ID <small class="text-muted fw-normal">(optional)</small>
+                            </label>
+                            <input asp-for="Code" class="form-control" id="youtubeCodeInput"
+                                   placeholder="e.g. dQw4w9WgXcQ"
+                                   oninput="updatePreview(this.value)" />
+                            <span asp-validation-for="Code" class="text-danger small"></span>
+
+                            <!-- Help Info -->
+                            <div class="alert alert-info mt-2 mb-0 p-3" style="border-left:4px solid #17a2b8; background:#e8f7fb; border-radius:8px;">
+                                <p class="mb-1 fw-bold text-dark" style="font-size:0.88rem;">
+                                    <i class="fas fa-info-circle me-1"></i> YouTube Video ID kaise nikaalein?
+                                </p>
+                                <p class="mb-1 text-muted" style="font-size:0.82rem;">
+                                    YouTube URL mein <code>v=</code> ke baad wala part copy karein:
+                                </p>
+                                <div style="background:#d1ecf1; border-radius:5px; padding:7px 12px; font-size:0.8rem; font-family:monospace; word-break:break-all;">
+                                    https://www.youtube.com/watch?v=<span style="background:#ffc107; color:#000; padding:1px 5px; border-radius:3px; font-weight:700;">dQw4w9WgXcQ</span>
+                                </div>
+                                <p class="mb-0 mt-1 text-muted" style="font-size:0.8rem;">
+                                    ✅ Sirf highlighted part enter karein: <strong>dQw4w9WgXcQ</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Background Video Upload -->
+                        <div class="mb-3">
+                            <label for="backgroundVideo" class="form-label fw-600">
+                                <i class="fas fa-film me-1 text-muted"></i> Background Video <small class="text-muted fw-normal">(Optional)</small>
+                            </label>
+                            <div class="bg-upload-box" id="bgVideoUploadBox">
+                                <input type="file"
+                                       name="backgroundVideo"
+                                       id="backgroundVideo"
+                                       accept="video/mp4,video/webm,video/ogg"
+                                       class="form-control"
+                                       onchange="previewBgVideo(this)" />
+                                <small class="text-muted mt-1 d-block">
+                                    <i class="fas fa-info-circle me-1"></i> Accepted: MP4, WebM, OGG. Max size: 50MB.
+                                </small>
+                            </div>
+                            <div id="bgVideoPreviewBox" class="mt-2" style="display:none;">
+                                <video id="bgVideoPreview" controls muted
+                                       style="width:100%; max-height:180px; border-radius:10px; background:#000; object-fit:contain;">
+                                </video>
+                                <button type="button" class="btn btn-sm btn-outline-danger mt-1" onclick="clearBgVideo()">
+                                    <i class="fas fa-times me-1"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-600">
+                                <i class="fas fa-align-left me-1 text-muted"></i> Description <small class="text-muted fw-normal">(optional)</small>
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="3"
+                                      placeholder="Video ke baare mein short description..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="SortOrder" class="form-label fw-600">
+                                    <i class="fas fa-sort-numeric-up me-1 text-muted"></i> Sort Order
+                                </label>
+                                <input asp-for="SortOrder" type="number" class="form-control" min="0" placeholder="0" />
+                                <span asp-validation-for="SortOrder" class="text-danger small"></span>
+                                <small class="text-muted">Chhoti number pehle dikhega.</small>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center pt-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" asp-for="IsActive" type="checkbox" role="switch" id="isActiveSwitch" checked />
+                                    <label class="form-check-label fw-600" for="isActiveSwitch">
+                                        Active (Public par dikhaye)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i> Save Video
+                            </button>
+                            <a asp-action="Index" class="btn btn-light">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Preview Column -->
+                <div class="col-lg-6">
+                    <label class="form-label fw-600 text-muted">
+                        <i class="fas fa-eye me-1"></i> Live Preview
+                    </label>
+                    <div id="previewBox" class="preview-box">
+                        <div class="preview-placeholder" id="previewPlaceholder">
+                            <i class="fab fa-youtube fa-3x text-danger mb-2" style="opacity:0.5;"></i>
+                            <p class="text-muted mb-0" style="font-size:0.85rem;">Video ID type karne par preview dikhega</p>
+                        </div>
+                        <div id="previewEmbed" style="display:none;">
+                            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:10px;">
+                                <iframe id="previewIframe"
+                                        src=""
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen
+                                        style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:10px;"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-muted mt-2" style="font-size:0.78rem;">
+                        <i class="fas fa-lightbulb me-1 text-warning"></i>
+                        Preview automatically updates when you type the Video ID
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .preview-box {
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 12px;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+        padding: 8px;
+    }
+    .preview-box.has-content {
+        border-color: #09425A;
+        border-style: solid;
+        background: #000;
+        padding: 0;
+        align-items: stretch;
+    }
+    .preview-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px;
+    }
+    .fw-600 { font-weight: 600; }
+    .bg-upload-box {
+        border: 1.5px solid #dee2e6;
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #f8f9fa;
+    }
+</style>
+
+<script>
+    let previewTimer = null;
+
+    function updatePreview(val) {
+        clearTimeout(previewTimer);
+        val = val.trim();
+
+        const placeholder = document.getElementById('previewPlaceholder');
+        const embedDiv = document.getElementById('previewEmbed');
+        const iframe = document.getElementById('previewIframe');
+        const box = document.getElementById('previewBox');
+
+        if (!val) {
+            iframe.src = '';
+            embedDiv.style.display = 'none';
+            placeholder.style.display = 'flex';
+            box.classList.remove('has-content');
+            return;
+        }
+
+        previewTimer = setTimeout(function () {
+            iframe.src = 'https://www.youtube.com/embed/' + val + '?rel=0';
+            embedDiv.style.display = 'block';
+            placeholder.style.display = 'none';
+            box.classList.add('has-content');
+        }, 700);
+    }
+
+    // Trigger if field pre-filled
+    window.addEventListener('DOMContentLoaded', function () {
+        const val = document.getElementById('youtubeCodeInput').value;
+        if (val) updatePreview(val);
+    });
+
+    function previewBgVideo(input) {
+        const file = input.files[0];
+        const previewBox = document.getElementById('bgVideoPreviewBox');
+        const video = document.getElementById('bgVideoPreview');
+        if (file) {
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            previewBox.style.display = 'block';
+        } else {
+            previewBox.style.display = 'none';
+            video.src = '';
+        }
+    }
+
+    function clearBgVideo() {
+        const input = document.getElementById('backgroundVideo');
+        const previewBox = document.getElementById('bgVideoPreviewBox');
+        const video = document.getElementById('bgVideoPreview');
+        input.value = '';
+        video.src = '';
+        previewBox.style.display = 'none';
+    }
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

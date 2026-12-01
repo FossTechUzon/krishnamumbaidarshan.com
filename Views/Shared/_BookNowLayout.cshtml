@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+	<link href="~/booknow/css/style.css" rel="stylesheet" />
+	<link href="~/booknow/vender/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div>
+        @RenderBody()
+    </div>
+
+    <script src="~/booknow/js/script.js"></script>
+    <script>
+        // Unregister service workers to prevent API caching
+        (function() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for (var i = 0; i < registrations.length; i++) {
+                        registrations[i].unregister().then(function(success) {
+                            if (success) {
+                                console.log('Service worker unregistered');
+                            }
+                        });
+                    }
+                });
+            }
+        })();
+
+        // Configure axios to bypass cache once it's loaded
+        (function configureAxios() {
+            // Wait for page to be fully loaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', configureAxios);
+                return;
+            }
+
+            var maxAttempts = 50;
+            var attempts = 0;
+            
+            function tryConfigure() {
+                attempts++;
+                if (typeof axios !== 'undefined') {
+                    // Add request interceptor to add cache-busting parameters
+                    axios.interceptors.request.use(function(config) {
+                        // Add timestamp to all GET requests to bypass cache
+                        if (config.method === 'get' || config.method === 'GET') {
+                            var separator = config.url.indexOf('?') === -1 ? '?' : '&';
+                            config.url = config.url + separator + '_nocache=' + new Date().getTime();
+                        }
+                        
+                        // Force no-cache headers for all requests
+                        config.headers = config.headers || {};
+                        config.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+                        config.headers['Pragma'] = 'no-cache';
+                        config.headers['Expires'] = '0';
+                        
+                        return config;
+                    }, function(error) {
+                        return Promise.reject(error);
+                    });
+
+                    // Set default headers
+                    axios.defaults.headers.common['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+                    axios.defaults.headers.common['Pragma'] = 'no-cache';
+                    axios.defaults.headers.common['Expires'] = '0';
+                    
+                    console.log('Axios configured to bypass cache');
+                } else if (attempts < maxAttempts) {
+                    // Retry if axios is not loaded yet
+                    setTimeout(tryConfigure, 100);
+                }
+            }
+            
+            tryConfigure();
+        })();
+    </script>
+</body>
+</html>

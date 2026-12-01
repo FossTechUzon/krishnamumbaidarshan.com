@@ -1,0 +1,96 @@
+@model FossTech.ViewModels.Login
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1"><a asp-controller="Home" asp-action="Index">Home</a><span>/</span>Login</div>
+    </div>
+</div>
+
+<div class="auth-page-section">
+    <div class="container">
+        <div class="auth-card-wrapper">
+            <div class="auth-card animated fadeInDown">
+                
+                <!-- Card Header -->
+                <div class="auth-header">
+                    <div class="auth-icon-badge">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h2 class="auth-title">Welcome Back</h2>
+                    <p class="auth-subtitle">Sign in to manage your bookings and profile</p>
+                </div>
+
+                <!-- Form -->
+                <form asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="auth-error-msg mb-3"></div>
+
+                    <!-- Email Field -->
+                    <div class="auth-form-group">
+                        <label asp-for="Email">Email Address</label>
+                        <div class="auth-input-wrapper">
+                            <i class="auth-field-icon fa-solid fa-envelope"></i>
+                            <input asp-for="Email" type="email" placeholder="name@example.com" class="auth-input-control" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Email" class="auth-error-msg"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="auth-form-group">
+                        <label asp-for="Password">Password</label>
+                        <div class="auth-input-wrapper">
+                            <i class="auth-field-icon fa-solid fa-lock"></i>
+                            <input asp-for="Password" id="PasswordInput" type="password" placeholder="Enter your password" class="auth-input-control has-toggle" autocomplete="current-password" />
+                            <i id="passwordEye" class="auth-password-toggle fa-solid fa-eye" title="Toggle Password Visibility"></i>
+                        </div>
+                        <span asp-validation-for="Password" class="auth-error-msg"></span>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password Row -->
+                    <div class="auth-meta-row">
+                        <label class="auth-remember-checkbox">
+                            <input asp-for="RememberMe" type="checkbox" />
+                            <span>Remember me</span>
+                        </label>
+                        <a asp-action="ForgotPassword" class="auth-forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="auth-submit-btn">
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <!-- Divider & Register Prompt -->
+                <div class="auth-card-divider">
+                    <span>New User?</span>
+                </div>
+
+                <p class="auth-footer-prompt">
+                    Don't have an account?
+                    <a asp-action="Register" class="auth-switch-link">
+                        Create Account <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $("#passwordEye").click(function () {
+                const input = $("#PasswordInput");
+                const type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+                $(this).toggleClass('fa-eye fa-eye-slash');
+            });
+        });
+    </script>
+}

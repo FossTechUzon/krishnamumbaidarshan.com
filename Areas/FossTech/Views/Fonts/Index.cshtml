@@ -1,0 +1,362 @@
+@model FossTech.Areas.FossTech.ViewModels.Fonts
+
+@{
+    ViewData["Title"] = "Font Typography Setup";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-font text-info mr-2"></i>Font Typography Setup</h1>
+        <a class="btn btn-secondary shadow-sm" asp-controller="Fonts" asp-action="Reset" onclick="return confirm('Are you sure you want to reset all font settings to default (Montserrat)?');">
+            <i class="fas fa-undo mr-1"></i> Reset to Default Fonts
+        </a>
+    </div>
+
+    <!-- Quick Font Preset Selector Card -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-gradient-info text-white">
+            <h6 class="m-0 font-weight-bold"><i class="fas fa-magic mr-2"></i>Popular Component Typography Presets</h6>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-3">Select a pre-matched font combination, or customize individual site components below:</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-info btn-preset mr-2 mb-2" onclick="applyFontPreset('Montserrat', 'Montserrat', 'Montserrat', 'Montserrat', 'Montserrat')">
+                    <i class="fas fa-font mr-1"></i> Classic Montserrat (Default)
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-preset mr-2 mb-2" onclick="applyFontPreset('Playfair Display', 'Outfit', 'Poppins', 'Roboto', 'Poppins')">
+                    <i class="fas fa-font mr-1"></i> Editorial Luxury (Playfair + Outfit + Poppins)
+                </button>
+                <button type="button" class="btn btn-outline-dark btn-preset mr-2 mb-2" onclick="applyFontPreset('Outfit', 'Inter', 'Outfit', 'Inter', 'Outfit')">
+                    <i class="fas fa-font mr-1"></i> Modern Clean UI (Outfit + Inter)
+                </button>
+                <button type="button" class="btn btn-outline-success btn-preset mr-2 mb-2" onclick="applyFontPreset('Oswald', 'Roboto', 'Poppins', 'Open Sans', 'Roboto')">
+                    <i class="fas fa-font mr-1"></i> Bold Impact (Oswald + Roboto + Poppins)
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-preset mr-2 mb-2" onclick="applyFontPreset('Raleway', 'Lato', 'Raleway', 'Lato', 'Lato')">
+                    <i class="fas fa-font mr-1"></i> Elegant Corporate (Raleway + Lato)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Font Manager Card -->
+    <div class="card shadow mb-4 border-left-purple">
+        <div class="card-header py-3 bg-light">
+            <h6 class="m-0 font-weight-bold text-purple"><i class="fas fa-plus-circle mr-2"></i>Add Custom Google Font & Manage Available Fonts</h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="AddCustomFont" method="post" class="form-inline mb-3">
+                @Html.AntiForgeryToken()
+                <div class="input-group w-100" style="max-width: 600px;">
+                    <input type="text" name="fontName" class="form-control form-control-lg font-select-input" placeholder="Enter official Google Font family name (e.g. Permanent Marker, Pacifico, Lora)" required />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-purple text-white px-4 font-weight-bold">
+                            <i class="fas fa-plus mr-1"></i> Add Font to DB
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <label class="font-weight-bold text-secondary mb-2"><i class="fas fa-list mr-1"></i> Available Fonts in Database (Click 'X' to delete custom font):</label>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                @if (Model.AvailableFonts != null && Model.AvailableFonts.Any())
+                {
+                    @foreach (var font in Model.AvailableFonts)
+                    {
+                        <div class="badge-font-chip position-relative d-inline-flex align-items-center bg-light border rounded px-3 py-2 mr-2 mb-2 shadow-sm">
+                            <span class="font-name-text text-dark font-weight-bold mr-2">@font.Name</span>
+                            @if (font.IsCustom)
+                            {
+                                <span class="badge badge-info mr-2" style="font-size: 10px;">Custom</span>
+                                <form asp-action="DeleteFont" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete custom font \'@font.Name\' from database?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@font.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger p-0 px-1 border-0 rounded-circle delete-font-btn" title="Delete Font '@font.Name'">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary" style="font-size: 10px;">System</span>
+                            }
+                        </div>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">No fonts found in database.</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Font Configuration Form -->
+    <form asp-action="Update" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row">
+            <!-- Component Font Selectors -->
+            <div class="col-lg-7 mb-4">
+                <div class="card shadow border-left-info mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-info"><i class="fas fa-sliders-h mr-2"></i>Component-Specific Typography Controls</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- 1. Headings Font -->
+                            <div class="col-md-6 form-group mb-4">
+                                <label asp-for="HeadingFont" class="font-weight-bold text-dark"><i class="fas fa-heading text-primary mr-1"></i> Heading Font (H1 - H6)</label>
+                                <select asp-for="HeadingFont" class="form-control font-select-input" id="HeadingFontSelect" onchange="updateLivePreview()">
+                                    @if (Model.AvailableFonts != null)
+                                    {
+                                        @foreach (var font in Model.AvailableFonts)
+                                        {
+                                            <option value="@font.Name" selected="@(Model.HeadingFont == font.Name ? "selected" : null)">@font.Name @(font.IsCustom ? "(Custom)" : "")</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="form-text text-muted">Section titles, hero titles & card headings.</small>
+                            </div>
+
+                            <!-- 2. Navbar Font -->
+                            <div class="col-md-6 form-group mb-4">
+                                <label asp-for="NavFont" class="font-weight-bold text-dark"><i class="fas fa-bars text-info mr-1"></i> Navigation Menu Font</label>
+                                <select asp-for="NavFont" class="form-control font-select-input" id="NavFontSelect" onchange="updateLivePreview()">
+                                    @if (Model.AvailableFonts != null)
+                                    {
+                                        @foreach (var font in Model.AvailableFonts)
+                                        {
+                                            <option value="@font.Name" selected="@(Model.NavFont == font.Name ? "selected" : null)">@font.Name @(font.IsCustom ? "(Custom)" : "")</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="form-text text-muted">Header navbar links, dropdown items & brand logo.</small>
+                            </div>
+
+                            <!-- 3. Button Font -->
+                            <div class="col-md-6 form-group mb-4">
+                                <label asp-for="ButtonFont" class="font-weight-bold text-dark"><i class="fas fa-hand-pointer text-warning mr-1"></i> Buttons & Call-to-Actions Font</label>
+                                <select asp-for="ButtonFont" class="form-control font-select-input" id="ButtonFontSelect" onchange="updateLivePreview()">
+                                    @if (Model.AvailableFonts != null)
+                                    {
+                                        @foreach (var font in Model.AvailableFonts)
+                                        {
+                                            <option value="@font.Name" selected="@(Model.ButtonFont == font.Name ? "selected" : null)">@font.Name @(font.IsCustom ? "(Custom)" : "")</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="form-text text-muted">Primary action buttons, submit forms & booking CTAs.</small>
+                            </div>
+
+                            <!-- 4. Footer Font -->
+                            <div class="col-md-6 form-group mb-4">
+                                <label asp-for="FooterFont" class="font-weight-bold text-dark"><i class="fas fa-shoe-prints text-secondary mr-1"></i> Footer Section Font</label>
+                                <select asp-for="FooterFont" class="form-control font-select-input" id="FooterFontSelect" onchange="updateLivePreview()">
+                                    @if (Model.AvailableFonts != null)
+                                    {
+                                        @foreach (var font in Model.AvailableFonts)
+                                        {
+                                            <option value="@font.Name" selected="@(Model.FooterFont == font.Name ? "selected" : null)">@font.Name @(font.IsCustom ? "(Custom)" : "")</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="form-text text-muted">Footer column links, copyright bar & contact details.</small>
+                            </div>
+
+                            <!-- 5. Body Font -->
+                            <div class="col-md-6 form-group mb-4">
+                                <label asp-for="BodyFont" class="font-weight-bold text-dark"><i class="fas fa-paragraph text-success mr-1"></i> Body & Paragraph Font</label>
+                                <select asp-for="BodyFont" class="form-control font-select-input" id="BodyFontSelect" onchange="updateLivePreview()">
+                                    @if (Model.AvailableFonts != null)
+                                    {
+                                        @foreach (var font in Model.AvailableFonts)
+                                        {
+                                            <option value="@font.Name" selected="@(Model.BodyFont == font.Name ? "selected" : null)">@font.Name @(font.IsCustom ? "(Custom)" : "")</option>
+                                        }
+                                    }
+                                </select>
+                                <small class="form-text text-muted">General body copy, tour descriptions & paragraphs.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Component Typography Preview Box -->
+            <div class="col-lg-5 mb-4">
+                <div class="card shadow h-100 border-left-success">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-success"><i class="fas fa-eye mr-2"></i>Live Component Typography Preview</h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <!-- Mini Navbar Preview -->
+                        <div class="bg-dark text-white p-2 rounded mb-3 d-flex align-items-center justify-content-between shadow-sm">
+                            <span class="font-weight-bold text-warning px-2" style="font-size: 14px;">CHALO MUMBAI </span>
+                            <div id="previewNav" style="font-size: 12px; letter-spacing: 0.5px;">
+                                <span class="mr-2 text-white">Home</span>
+                                <span class="mr-2 text-white-50">Tours</span>
+                                <span class="text-white-50">Contact</span>
+                            </div>
+                        </div>
+
+                        <!-- Content Preview -->
+                        <div class="bg-light p-3 rounded border mb-3">
+                            <span class="badge badge-info mb-2 px-2 py-1">FEATURED PACKAGE</span>
+                            <!-- Heading Preview -->
+                            <h3 id="previewHeading" class="mb-2 text-primary" style="font-size: 22px; font-weight: 700;">
+                                Full Day CHALO MUMBAI  Bus Tour
+                            </h3>
+                            <!-- Body Preview -->
+                            <p id="previewBody" class="mb-3 text-secondary" style="font-size: 13px; line-height: 1.5;">
+                                Explore Gateway of India, Marine Drive, Siddhivinayak Temple & Bandra Worli Sea Link in luxury AC buses with certified guides.
+                            </p>
+                            <!-- Button Preview -->
+                            <div>
+                                <button type="button" class="btn btn-primary px-3 py-2 shadow-sm font-weight-bold" id="previewBtn" style="font-size: 13px;">
+                                    <i class="fas fa-ticket-alt mr-1"></i> Book Now @@ &#8377;499
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mini Footer Preview -->
+                        <div id="previewFooter" class="bg-secondary text-white-50 p-2 rounded text-center" style="font-size: 11px;">
+                            &copy; 2026 CHALO MUMBAI  . All Rights Reserved. Designed by FossTech.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button Card -->
+        <div class="card shadow mb-4">
+            <div class="card-body text-right">
+                <button type="submit" class="btn btn-info btn-lg px-5 shadow-sm font-weight-bold">
+                    <i class="fas fa-save mr-2"></i> Save & Apply All Typography Settings
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .btn-preset {
+        font-weight: 600;
+        font-size: 13px;
+    }
+    .font-select-input {
+        font-size: 14px;
+        height: 42px;
+        border-radius: 8px;
+    }
+    .badge-purple {
+        background-color: #6f42c1;
+    }
+    .btn-purple {
+        background-color: #6f42c1;
+        border-color: #6f42c1;
+    }
+    .btn-purple:hover {
+        background-color: #593196;
+        border-color: #593196;
+    }
+    .border-left-purple {
+        border-left: 0.25rem solid #6f42c1 !important;
+    }
+    .text-purple {
+        color: #6f42c1 !important;
+    }
+    .delete-font-btn {
+        width: 22px;
+        height: 22px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .delete-font-btn:hover {
+        background-color: #dc3545 !important;
+        color: #fff !important;
+    }
+</style>
+
+@section Scripts
+{
+    <script>
+        function loadGoogleFont(fontName) {
+            if (!fontName) return;
+            var fontUrlName = fontName.trim().replace(/\s+/g, '+');
+            var linkId = 'gfont_' + fontName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+            if (!document.getElementById(linkId)) {
+                var link = document.createElement('link');
+                link.id = linkId;
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=' + fontUrlName + ':wght@400;600;700&display=swap';
+                document.head.appendChild(link);
+            }
+        }
+
+        function updateLivePreview() {
+            var headingFont = document.getElementById('HeadingFontSelect').value;
+            var navFont = document.getElementById('NavFontSelect').value;
+            var buttonFont = document.getElementById('ButtonFontSelect').value;
+            var footerFont = document.getElementById('FooterFontSelect').value;
+            var bodyFont = document.getElementById('BodyFontSelect').value;
+
+            // Dynamically load Google fonts for preview
+            loadGoogleFont(headingFont);
+            loadGoogleFont(navFont);
+            loadGoogleFont(buttonFont);
+            loadGoogleFont(footerFont);
+            loadGoogleFont(bodyFont);
+
+            var headingElem = document.getElementById('previewHeading');
+            var navElem = document.getElementById('previewNav');
+            var btnElem = document.getElementById('previewBtn');
+            var footerElem = document.getElementById('previewFooter');
+            var bodyElem = document.getElementById('previewBody');
+
+            if (headingElem) headingElem.style.fontFamily = "'" + headingFont + "', sans-serif";
+            if (navElem) navElem.style.fontFamily = "'" + navFont + "', sans-serif";
+            if (btnElem) btnElem.style.fontFamily = "'" + buttonFont + "', sans-serif";
+            if (footerElem) footerElem.style.fontFamily = "'" + footerFont + "', sans-serif";
+            if (bodyElem) bodyElem.style.fontFamily = "'" + bodyFont + "', sans-serif";
+        }
+
+        function applyFontPreset(heading, nav, button, footer, body) {
+            setSelectValue('HeadingFontSelect', heading);
+            setSelectValue('NavFontSelect', nav);
+            setSelectValue('ButtonFontSelect', button);
+            setSelectValue('FooterFontSelect', footer);
+            setSelectValue('BodyFontSelect', body);
+            updateLivePreview();
+        }
+
+        function setSelectValue(id, val) {
+            var elem = document.getElementById(id);
+            if (elem) {
+                // Ensure value exists in option list, add if missing dynamically
+                var found = false;
+                for (var i = 0; i < elem.options.length; i++) {
+                    if (elem.options[i].value.toLowerCase() === val.toLowerCase()) {
+                        elem.selectedIndex = i;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    var opt = document.createElement('option');
+                    opt.value = val;
+                    opt.text = val;
+                    opt.selected = true;
+                    elem.add(opt);
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            updateLivePreview();
+        });
+    </script>
+}

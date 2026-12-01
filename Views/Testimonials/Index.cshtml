@@ -1,0 +1,250 @@
+@model IEnumerable<FossTech.Models.Testimonial>
+
+@{
+    ViewData["Title"] = "Client Experiences - CHALO MUMBAI ";
+}
+
+<style>
+    /* Testimonials Design System - Modern & Unique */
+    :root {
+        --primary-blue: var(--theme-header-bg, #09425A);
+        --accent-gold: var(--theme-primary, #C5A059);
+        --bg-soft: var(--theme-page-bg, #F4F7F6);
+        --text-dark: var(--theme-page-text, #1A1A1A);
+        --white: #FFFFFF;
+        --quote-color: rgba(9, 66, 90, 0.05);
+    }
+
+
+    .testimonials-hero {
+        position: relative;
+        background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('/images/slide02.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 90px 0 40px;
+        color: var(--white);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* Floating shapes */
+    .testimonials-hero::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        background: rgba(197, 160, 89, 0.1);
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .breadcrumb-minimal {
+        background: rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 30px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 0.83rem;
+        font-weight: 500;
+        position: relative;
+        z-index: 2;
+    }
+
+    .breadcrumb-minimal a {
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .breadcrumb-minimal a:hover { color: #ffbd30; }
+    .breadcrumb-minimal .bc-sep {
+        color: rgba(255,255,255,0.45);
+        font-size: 0.62rem;
+    }
+    .breadcrumb-minimal .bc-current {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+
+    .testimonials-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .testimonials-hero p {
+        font-size: 1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 300;
+        position: relative;
+        z-index: 2;
+    }
+
+    .testimonials-section {
+        background: var(--bg-soft);
+        padding: 0px 0;
+        position: relative;
+    }
+
+    /* Masonry-like grid with specific styling */
+    .testimonial-card-wrapper {
+        margin-bottom: 40px;
+    }
+
+    .testimonial-card {
+        background: var(--white);
+        padding: 50px 40px;
+        border-radius: 30px;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 70px rgba(9, 66, 90, 0.12);
+        border-color: var(--accent-gold);
+    }
+
+    /* Large quote mark background */
+    .testimonial-card::after {
+        content: '“';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-family: 'Playfair Display', serif;
+        font-size: 12rem;
+        color: var(--quote-color);
+        line-height: 1;
+        z-index: 0;
+    }
+
+    .client-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 25px;
+        border: 4px solid var(--white);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    .client-review {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: #444;
+        font-style: italic;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+        flex-grow: 1;
+    }
+
+    .client-info {
+        position: relative;
+        z-index: 1;
+    }
+
+    .client-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        color: var(--primary-blue);
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .client-caption {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent-gold);
+        font-weight: 700;
+    }
+
+    /* Rating Stars */
+    .rating-stars {
+        color: #FFD700;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    @@media (max-width: 768px) {
+        .testimonials-hero h1 { font-size: 1.9rem; }
+        .testimonials-hero p { font-size: 0.92rem; }
+        .testimonial-card { padding: 40px 30px; }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="Wirthcarm" style="width: 100%; margin-top: 80px ; text-align: center; background: #f8f9fa; padding: 0px; border-radius: 10px;">
+    <img src="~/images/TestimonialsBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
+</div>
+
+<div class="testimonials-section">
+    <div class="container">
+        @if (Model.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6 testimonial-card-wrapper" data-aos="fade-up">
+                        <div class="testimonial-card">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star)</i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <img class="client-img" src="@item.Image" alt="@item.Name">
+                            <div class="client-review">
+                                “ @item.Review ”
+                            </div>
+                            <div class="client-info">
+                                <h4 class="client-name">@item.Name</h4>
+                                <span class="client-caption">Verified Traveler</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                    offset: 50
+                });
+            }
+        });
+    </script>
+}

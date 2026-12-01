@@ -1,0 +1,75 @@
+﻿@using System.Text.RegularExpressions
+@model IEnumerable<FossTech.Models.Menu.Menu>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h5>Menus</h5>
+            <p>
+                <a class="btn btn-primary float-right" asp-action="Create">Create New</a>
+                <a class="btn btn-danger float-right mr-5" asp-action="ResetMenu">Reset Menu</a>
+            </p>
+        </div>
+        <div class="card-body">
+            <div class="dt-responsive table-responsive">
+                <table id="simpletable" class="table table-striped table-bordered nowrap">
+                    
+  
+                        <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Url)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Type)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Order)
+                            </th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Url)
+                                </td>
+                                <td class="text-capitalize">
+                                    @if (item.Type != null)
+                                    {
+                                        @Regex.Replace(item.Type, "(\\B[A-Z])", " $1")
+                                    }
+                                   
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Order)
+                                </td>
+                                <td class="dropdown">
+                                <button type="button" class="btn btn-primary dropdown-toggle" id="dropdownMenuButton-@item.Id" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-cog" aria-hidden="true"></i></button>
+                                <div class="dropdown-menu dropdown-menu-right" x-placement="top-end" aria-labelledby="dropdownMenuButton-@item.Id">
+                                    <a class="dropdown-item text-primary" asp-action="Details" asp-route-id="@item.Id"><i class="icofont icofont-eye-alt"></i>View</a>
+                                    <a class="dropdown-item text-success" asp-action="Edit" asp-route-id="@item.Id"><i class="icofont icofont-edit"></i>Edit</a>
+                                    <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="icofont icofont-ui-delete"></i>Delete</a>
+                                </div>
+                            </tr>
+                        }
+                        </tbody>
+                   
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

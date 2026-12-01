@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>@ViewData["Title"] </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="#">
+    <meta name="keywords" content="Dashboard">
+    <meta name="author" content="#">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Required Fremwork -->
+    <link rel="stylesheet" type="text/css" href="/admin/css/admin.css">
+    <!-- feather Awesome -->
+    <link rel="stylesheet" type="text/css" href="/assets/icon/feather/css/feather.css">
+    <link href="/assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="/assets/icon/icofont/css/icofont.css" rel="stylesheet" />
+
+    <link href="~/dist/vendor.min.css" rel="stylesheet"  asp-append-version="true"/>
+    <link href="~/dist/master.min.css" rel="stylesheet" asp-append-version="true"/>
+    <link href="~/dist/style.min.css" rel="stylesheet" asp-append-version="true"/>
+
+    @await RenderSectionAsync("styles", required: false)
+    @await RenderSectionAsync("HeadScript", required: false)
+
+
+</head>
+
+<body>
+@await Component.InvokeAsync("AdminHeader")
+
+<partial name="_Navigation" />
+
+        @RenderBody()
+
+        <script src="~/dist/vendor.min.js" asp-append-version="true"></script>
+        <script src="~/dist/master.min.js" asp-append-version="true"></script>
+
+        <script type="text/javascript" src="/lib/jquery/jquery.min.js"></script>
+        <script type="text/javascript" src="/lib/jqueryui/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="/lib/popper.js/umd/popper.min.js"></script>
+        <script type="text/javascript" src="/lib/twitter-bootstrap/js/bootstrap.js"></script>
+
+    <script type="text/javascript" src="/lib/jQuery-slimScroll/jquery.slimscroll.min.js"></script>
+        <script type="text/javascript" src="/lib/modernizr/modernizr.min.js"></script>
+      
+
+        <script src="/assets\js\jquery.mCustomScrollbar.concat.min.js"></script>
+        <script type="text/javascript" src="/assets\js\SmoothScroll.js"></script>
+        <script src="/assets\js\pcoded.min.js"></script>
+
+        <script src="/assets\js\vartical-layout.min.js"></script>
+
+        <script type="text/javascript" src="/assets\js\script.min.js"></script>
+
+
+@if (TempData["_alert.type"] != null)
+{
+    <script src="~/lib/notify/notify.min.js"></script>
+    <script>
+        $( document ).ready(function() {
+            $.notify('@TempData["_alert.title"]', '@TempData["_alert.type"]');
+        });
+
+    </script>
+}
+
+
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

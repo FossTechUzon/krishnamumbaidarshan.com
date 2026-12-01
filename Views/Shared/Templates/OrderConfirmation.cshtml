@@ -1,0 +1,48 @@
+@* @model FossTech.Models.Order
+@using System.Globalization
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Booking Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #333;">
+    <p>Dear @Model?.Address?.FullName,</p>
+
+    <p>Thank you for choosing <strong>CHALO MUMBAI </strong> for your city sightseeing experience!</p>
+
+    <p><strong>Your booking has been confirmed. Here are your trip details:</strong></p>
+
+    <ul style="line-height: 1.6;">
+        <li><strong>Payment Status:</strong> @Model.PaymentStatus</li>
+        <li><strong>Booking ID:</strong> @Model?.Id</li>
+        <li><strong>Passenger Name:</strong> @Model?.Address?.FullName</li>
+        <li><strong>Email:</strong> @Model?.Address?.Email</li>
+        <li><strong>Mobile:</strong> @Model?.Address?.MobileNumber</li>
+        <li><strong>Tour Date:</strong> @Model?.OrderProducts?.FirstOrDefault()?.TravelRoute?.StartTime</li>
+        <li><strong>Number of Seats:</strong> @Model?.OrderProducts?.Sum(p => p.Quantity)</li>
+        <li><strong>Pickup Location:</strong> @Model?.OrderProducts?.FirstOrDefault()?.TravelRoute?.RoutePickupPoints?.FirstOrDefault()?.PickupPoint?.Area</li>
+        <li><strong>Reporting Time:</strong> @Model?.OrderProducts?.FirstOrDefault()?.TravelRoute?.StartTime</li>
+        <li><strong>Total Amount Paid:</strong> ₹@Model?.Amount.ToString("N2", CultureInfo.InvariantCulture)</li>
+    </ul>
+
+    <p>Please arrive at the pickup point 15 minutes before the reporting time to ensure a smooth start.</p>
+
+    <p>If you have any questions or changes, contact us at
+        <a href="mailto:support@md.techuzon.com">support@md.techuzon.com</a>
+        or call us at <strong>+91-9**********</strong>.
+    </p>
+
+    <p>Safe travels and happy sightseeing!</p>
+
+    <p>
+        Warm regards,<br />
+        <strong>Team CHALO MUMBAI </strong><br />
+        <a href="https://md.techuzon.com">md.techuzon.com</a><br />
+        <a href="https://facebook.com/mumbaidarshan">Facebook</a> |
+        <a href="https://instagram.com/mumbaidarshan">Instagram</a>
+    </p>
+</body>
+</html>
+ *@

@@ -1,0 +1,89 @@
+@model FossTech.Models.TopSellingTour
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Top Selling Tour</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" style="border-radius: 10px;" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShortDescription" class="control-label"></label>
+                <textarea asp-for="ShortDescription" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Current Image</label>
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div>
+                        <img src="@Model.Image" alt="@Model.Name" style="height:100px; margin-bottom:10px;" />
+                    </div>
+                }
+                <label class="control-label">Upload New Image (optional)</label>
+                <input type="file" name="image" class="form-control" accept="image/*" />
+            </div>
+            <div class="form-group">
+                <label asp-for="BookNowUrl" class="control-label"></label>
+                <input asp-for="BookNowUrl" class="form-control" placeholder="e.g., /book-now or https://..." />
+                <span asp-validation-for="BookNowUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Duration" class="control-label"></label>
+                <input asp-for="Duration" class="form-control" placeholder="e.g., 9 hrs Duration, 6 Days Duration" />
+                <span asp-validation-for="Duration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input asp-for="Price" class="form-control" placeholder="e.g., Rs 13000 / Person" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Badge" class="control-label"></label>
+                <input asp-for="Badge" class="form-control" placeholder="e.g., Bestseller, Most Popular, Featured" />
+                <span asp-validation-for="Badge" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BadgeType" class="control-label"></label>
+                <select asp-for="BadgeType" class="form-control">
+                    <option value="danger">Danger (Red - Bestseller)</option>
+                    <option value="success">Success (Green - Most Popular)</option>
+                    <option value="warning">Warning (Yellow - Featured)</option>
+                    <option value="info">Info (Blue)</option>
+                    <option value="primary">Primary (Blue)</option>
+                </select>
+                <span asp-validation-for="BadgeType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SortOrder" class="control-label"></label>
+                <input asp-for="SortOrder" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Status" /> @Html.DisplayNameFor(model => model.Status)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,104 @@
+@model FossTech.Models.Quotes
+
+@{
+    ViewData["Title"] = "Quotes";
+}
+
+
+@section Slider{
+    <div class="container-fluid bg-primary py-5 bg-header" style="margin-bottom: 90px;">
+        <div class="row py-5">
+            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-4 text-white animated zoomIn">Free Quote</h1>
+                <a asp-controller="Home" asp-action="Index" class="h5 text-white">Home</a>
+                <i class="far fa-circle text-white px-2"></i>
+                <a href="" class="h5 text-white">Free Quote</a>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+<!-- Quote Start -->
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="section-title position-relative pb-3 mb-5">
+                    <h5 style="color: var(--theme-primary) !important;" class="fw-bold text-primary text-uppercase">Request A Quote</h5>
+                    <h1 class="mb-0">Need A Free Quote? Please Feel Free to Contact Us</h1>
+                </div>
+                <div class="row gx-3">
+                    <div class="col-sm-6 wow zoomIn" data-wow-delay="0.2s">
+                        <h5 class="mb-4"><i style="color: var(--theme-primary) !important;" class="fa fa-reply text-primary me-3"></i>Reply within 24 hours</h5>
+                    </div>
+                    <div class="col-sm-6 wow zoomIn" data-wow-delay="0.4s">
+                        <h5 class="mb-4"><i style="color: var(--theme-primary) !important;" class="fab fa-whatsapp text-primary me-3"></i>24 hrs WhatsApp Support</h5>
+                    </div>
+                </div>
+                <p class="mb-4">Eirmod sed tempor lorem ut dolores. Aliquyam sit sadipscing kasd ipsum. Dolor ea et dolore et at sea ea at dolor, justo ipsum duo rebum sea invidunt voluptua. Eos vero eos vero ea et dolore eirmod et. Dolores diam duo invidunt lorem. Elitr ut dolores magna sit. Sea dolore sanctus sed et. Takimata takimata sanctus sed.</p>
+                <div class="d-flex align-items-center mt-2 wow zoomIn" data-wow-delay="0.6s">
+                    <div class="bg-primary d-flex align-items-center justify-content-center rounded" style="width: 60px; height: 60px;background-color: var(--theme-primary) !important;">
+                        <i class="fa fa-phone-alt text-white"></i>
+                    </div>
+                    <div class="ps-4">
+                        <h5 class="mb-2">Call to ask any question</h5>
+                        <h4 style="color: var(--theme-primary) !important;" class="text-primary mb-0">+918956810132</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div style="background-color: var(--theme-primary) !important;" class="bg-primary rounded h-100 d-flex align-items-center p-5 wow zoomIn" data-wow-delay="0.9s">
+                    <form asp-action="Index" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row g-3">
+                            <div class="col-xl-12">
+                                <input required asp-for="YourName" type="text" class="form-control bg-light border-0" placeholder="Your Name" style="height: 55px;">
+                                <span asp-validation-for="YourName" class="text-danger"></span>
+                            </div>
+                            <div class="col-xl-12">
+                                <input required asp-for="MobileNumber" type="text" class="form-control bg-light border-0" placeholder="Your 10 Digit Mobile Number" style="height: 55px;">
+                                <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <input required asp-for="EmailId" type="text" class="form-control bg-light border-0" placeholder="Your Email" style="height: 55px;">
+                                <span asp-validation-for="EmailId" class="text-danger"></span>
+                            </div>
+                            <div class="col-xl-12">
+                                <input required asp-for="CompanyName" type="text" class="form-control bg-light border-0" placeholder="Your Company Name" style="height: 55px;">
+                                <span asp-validation-for="CompanyName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <textarea required asp-for="YourRequirement" class="form-control bg-light border-0" rows="3" placeholder="Your Requirement"></textarea>
+                                <span asp-validation-for="YourRequirement" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-dark w-100 py-3" type="submit" value="Create">Request A Quote</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Quote End -->
+<!-- Vendor Start -->
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container py-5 mb-5">
+        <div class="bg-white">
+            <div class="owl-carousel vendor-carousel">
+                @foreach (var item in ViewBag.Vendors)
+                {
+                    <img src="@item.Image" alt="">
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Vendor End -->
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

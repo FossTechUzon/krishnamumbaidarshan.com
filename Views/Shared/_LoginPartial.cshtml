@@ -1,0 +1,48 @@
+﻿﻿@using FossTech.Models
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@using Microsoft.AspNetCore.Http
+@using FossTech.Utility
+@using Microsoft.EntityFrameworkCore
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+
+    var user = await UserManager.Users.Include(a => a.Cart).FirstOrDefaultAsync(a => a.Id == UserManager.GetUserId(User));
+
+}
+
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="nav-item dropdown">
+        <a asp-controller="Account" asp-action="Login" style="color: #FAA41E !important;" class="nav-link dropdown-toggle colorchange">
+            <i style="color: #FAA41E !important;font-size: 30px;" class="fas fa-user-circle colorchange"></i>
+        </a>
+        <div style="min-width: 20px !important;" class="dropdown-menu m-0">
+            @if (user.Id != null && await UserManager.IsInRoleAsync(user, "Admin"))
+            {
+                <a class="dropdown-item" asp-area="FossTech" asp-controller="FossTech" asp-action="Index">Admin Panel</a>
+            }
+            <a class="dropdown-item" asp-controller="Account" asp-action="Profile">My Account</a>
+            <a class="dropdown-item" asp-controller="Orders" asp-action="Index">My Orders</a>
+            <a href="#" class="dropdown-item" onclick="document.getElementById('logout').submit();return false;">Logout</a>
+            <form id="logout" class="d-none" asp-controller="Account" asp-action="Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new {area = ""})" method="post">
+                <button type="submit" class="nav-link btn btn-link dropdown-item">Logout</button>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <div class="nav-item dropdown">
+        <a style="color: #FAA41E !important;" class="nav-link dropdown-toggle colorchange" asp-controller="Account" asp-action="Login">
+            <i style="color: #FAA41E !important;font-size: 30px;" class="fas fa-user-circle colorchange"></i>
+        </a>
+        <div style="min-width: 20px !important;" class="dropdown-menu m-0">
+            <a asp-controller="Account" asp-action="Login" class="dropdown-item">Login</a>
+            <a asp-controller="Account" asp-action="Register" class="dropdown-item">Register</a>
+        </div>
+    </div>
+}

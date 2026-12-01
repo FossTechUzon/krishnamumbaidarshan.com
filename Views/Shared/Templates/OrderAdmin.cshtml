@@ -1,0 +1,190 @@
+@model FossTech.Models.Order
+@{
+    Layout = null;
+    string logoUrl = "https://md.techuzon.com/img/Logos/3969adf5-c014-444d-9fc7-98bfaf42d003.png";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Order Received - CHALO MUMBAI</title>
+</head>
+<body style="margin: 0; padding: 20px; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 650px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+        <!-- Header -->
+        <tr>
+            <td style="background-color: #d32f2f; padding: 24px; text-align: center; color: #ffffff;">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td align="center">
+                            <img src="@logoUrl" alt="CHALO MUMBAI" style="max-height: 50px; background: #ffffff; padding: 6px 12px; border-radius: 6px; display: inline-block; margin-bottom: 12px;" />
+                            <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">Dev Tours and Travels - Chalo Mumbai Darshan</h1>
+                            <p style="margin: 6px 0 0 0; font-size: 14px; color: #fecaca;">New Booking Confirmed &bull; Booking #@Model.Id</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Salutation & Confirmation Intro -->
+        <tr>
+            <td style="padding: 24px 24px 10px 24px;">
+                <p style="margin: 0 0 12px 0; font-size: 15px; font-weight: 600; color: #0f172a;">Dear Admin,</p>
+                <p style="margin: 0; font-size: 14px; line-height: 22px; color: #334155;">
+                    A new booking has been successfully confirmed on <strong>md.techuzon.com – Dev Tours and Travels</strong>.
+                </p>
+            </td>
+        </tr>
+
+        <!-- Section: BOOKING SUMMARY -->
+        <tr>
+            <td style="padding: 16px 24px 6px 24px;">
+                <h2 style="margin: 0 0 12px 0; font-size: 15px; font-weight: 700; color: #d32f2f; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #fee2e2; padding-bottom: 6px;">
+                    BOOKING SUMMARY
+                </h2>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 14px; line-height: 22px;">
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; width: 170px; font-weight: 600;">Booking ID:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 700;">#@Model.Id</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Transaction ID:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@Model.TransactionId</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Payment ID:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@Model.PaymentId</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Booking Date:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@Model.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Payment Status:</td>
+                        <td style="padding: 6px 0; color: #16a34a; font-weight: 700;">@Model.PaymentStatus</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Amount Paid:</td>
+                        <td style="padding: 6px 0; color: #16a34a; font-weight: 700; font-size: 16px;">₹@Model.Amount.ToString("F2")</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Section: PASSENGER DETAILS -->
+        <tr>
+            <td style="padding: 16px 24px 6px 24px;">
+                <h2 style="margin: 0 0 12px 0; font-size: 15px; font-weight: 700; color: #d32f2f; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #fee2e2; padding-bottom: 6px;">
+                    PASSENGER DETAILS
+                </h2>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 14px; line-height: 22px;">
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; width: 170px; font-weight: 600;">Passenger Name:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 700;">@Model.Address?.FullName</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Email:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">
+                            <a href="mailto:@Model.Address?.Email" style="color: #2563eb; text-decoration: none;">@Model.Address?.Email</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Phone:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">
+                            <a href="tel:@Model.Address?.MobileNumber" style="color: #2563eb; text-decoration: none; font-weight: 600;">@Model.Address?.MobileNumber</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Total Passengers:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 700;">@Model.NumberOfPassengers Seats</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Section: JOURNEY DETAILS -->
+        <tr>
+            <td style="padding: 16px 24px 6px 24px;">
+                <h2 style="margin: 0 0 12px 0; font-size: 15px; font-weight: 700; color: #d32f2f; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #fee2e2; padding-bottom: 6px;">
+                    JOURNEY DETAILS
+                </h2>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 14px; line-height: 22px;">
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; width: 170px; font-weight: 600;">Bus Type:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@(string.IsNullOrEmpty(Model.BusType) ? "Standard" : Model.BusType)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Route:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 700;">@Model.Name</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Pickup Location:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 600;">@Model.Location</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Pickup Area:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@Model.Area</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Journey Date:</td>
+                        <td style="padding: 6px 0; color: #0f172a; font-weight: 600;">@Model.TravelDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Pickup Time:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@Model.Time.ToLongTimeString()</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Breakfast Included:</td>
+                        <td style="padding: 6px 0; color: #0f172a;">@(Model.BreakfastIncluded ? "Yes" : "No") @(!string.IsNullOrEmpty(Model.BreakfastName) ? $"({Model.BreakfastName})" : "")</td>
+                    </tr>
+                    @if (!string.IsNullOrEmpty(Model.LunchName) && Model.LunchName != "No Meal")
+                    {
+                        <tr>
+                            <td style="padding: 6px 0; color: #64748b; font-weight: 600;">Lunch Option:</td>
+                            <td style="padding: 6px 0; color: #0f172a;">@Model.LunchName</td>
+                        </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+
+        <!-- Section: TICKET ATTACHMENT / NOTICE -->
+        <tr>
+            <td style="padding: 16px 24px 20px 24px;">
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 18px; font-size: 13px; line-height: 20px; color: #334155;">
+                    <p style="margin: 0 0 8px 0; font-weight: 700; color: #d32f2f; text-transform: uppercase;">
+                        TICKET ATTACHMENT
+                    </p>
+                    <p style="margin: 0 0 6px 0;">
+                        The confirmed booking ticket is attached to this email in PDF format.
+                    </p>
+                    <p style="margin: 0 0 6px 0;">
+                        Please verify the booking details and ensure that the necessary travel arrangements are completed.
+                    </p>
+                    <p style="margin: 0; color: #64748b; font-style: italic;">
+                        This is an automated booking notification from md.techuzon.com.
+                    </p>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+            <td style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 24px; text-align: center; font-size: 13px; color: #475569; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; line-height: 20px;">
+                <p style="margin: 0 0 4px 0; font-weight: 700; color: #0f172a;">
+                    Regards,<br />
+                    Dev Tours and Travels - Chalo Mumbai Darshan
+                </p>
+                <p style="margin: 4px 0; font-weight: 600; color: #1e293b;">
+                    <a href="tel:+918850680916" style="color: #1e293b; text-decoration: none;">+91 88506 80916</a> &nbsp;|&nbsp; 
+                    <a href="tel:+918097206807" style="color: #1e293b; text-decoration: none;">+91 80972 06807 (Alt)</a>
+                </p>
+                <p style="margin: 0;">
+                    Website: <a href="https://md.techuzon.com" style="color: #d32f2f; text-decoration: none; font-weight: 600;">md.techuzon.com</a>
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

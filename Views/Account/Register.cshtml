@@ -1,0 +1,142 @@
+@model FossTech.ViewModels.Register
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1"><a asp-controller="Home" asp-action="Index">Home</a><span>/</span>Register</div>
+    </div>
+</div>
+
+<div class="auth-page-section">
+    <div class="container">
+        <div class="auth-card-wrapper wide-card">
+            <div class="auth-card animated fadeInDown">
+                
+                <!-- Card Header -->
+                <div class="auth-header">
+                    <div class="auth-icon-badge">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h2 class="auth-title">Create an Account</h2>
+                    <p class="auth-subtitle">Join us to book your CHALO MUMBAI  tours effortlessly</p>
+                </div>
+
+                <!-- Form -->
+                <form asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="auth-error-msg mb-3"></div>
+
+                    <!-- Name Row (2 Columns) -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="auth-form-group">
+                                <label asp-for="FirstName">First Name</label>
+                                <div class="auth-input-wrapper">
+                                    <i class="auth-field-icon fa-solid fa-user"></i>
+                                    <input asp-for="FirstName" type="text" placeholder="First Name" class="auth-input-control" />
+                                </div>
+                                <span asp-validation-for="FirstName" class="auth-error-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="auth-form-group">
+                                <label asp-for="LastName">Last Name</label>
+                                <div class="auth-input-wrapper">
+                                    <i class="auth-field-icon fa-solid fa-user"></i>
+                                    <input asp-for="LastName" type="text" placeholder="Last Name" class="auth-input-control" />
+                                </div>
+                                <span asp-validation-for="LastName" class="auth-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="auth-form-group">
+                        <label asp-for="Email">Email Address</label>
+                        <div class="auth-input-wrapper">
+                            <i class="auth-field-icon fa-solid fa-envelope"></i>
+                            <input asp-for="Email" type="email" placeholder="name@example.com" class="auth-input-control" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Email" class="auth-error-msg"></span>
+                    </div>
+
+                    <!-- Mobile Number Field -->
+                    <div class="auth-form-group">
+                        <label asp-for="MobileNumber">Mobile Number</label>
+                        <div class="auth-input-wrapper">
+                            <i class="auth-field-icon fa-solid fa-mobile-screen-button"></i>
+                            <input asp-for="MobileNumber" type="tel" placeholder="10-digit Mobile Number" class="auth-input-control" />
+                        </div>
+                        <span asp-validation-for="MobileNumber" class="auth-error-msg"></span>
+                    </div>
+
+                    <!-- Passwords Row (2 Columns) -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="auth-form-group">
+                                <label asp-for="Password">Password</label>
+                                <div class="auth-input-wrapper">
+                                    <i class="auth-field-icon fa-solid fa-lock"></i>
+                                    <input asp-for="Password" id="RegisterPassword" type="password" placeholder="Create password" class="auth-input-control has-toggle" autocomplete="new-password" />
+                                    <i id="passwordEyeRegister" class="auth-password-toggle fa-solid fa-eye" title="Toggle Visibility"></i>
+                                </div>
+                                <span asp-validation-for="Password" class="auth-error-msg"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="auth-form-group">
+                                <label asp-for="ConfirmPassword">Confirm Password</label>
+                                <div class="auth-input-wrapper">
+                                    <i class="auth-field-icon fa-solid fa-shield-halved"></i>
+                                    <input asp-for="ConfirmPassword" id="RegisterConfirmPassword" type="password" placeholder="Confirm password" class="auth-input-control has-toggle" autocomplete="new-password" />
+                                    <i id="confirmPasswordEyeRegister" class="auth-password-toggle fa-solid fa-eye" title="Toggle Visibility"></i>
+                                </div>
+                                <span asp-validation-for="ConfirmPassword" class="auth-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="auth-submit-btn mt-3">
+                        <span>Create Account</span>
+                        <i class="fa-solid fa-user-check"></i>
+                    </button>
+                </form>
+
+                <!-- Divider & Login Prompt -->
+                <div class="auth-card-divider">
+                    <span>Already Registered?</span>
+                </div>
+
+                <p class="auth-footer-prompt">
+                    Already have an account?
+                    <a asp-action="Login" class="auth-switch-link">
+                        Sign In Here <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $("#passwordEyeRegister").click(function () {
+                const input = $("#RegisterPassword");
+                const type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+                $(this).toggleClass('fa-eye fa-eye-slash');
+            });
+
+            $("#confirmPasswordEyeRegister").click(function () {
+                const input = $("#RegisterConfirmPassword");
+                const type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+                $(this).toggleClass('fa-eye fa-eye-slash');
+            });
+        });
+    </script>
+}

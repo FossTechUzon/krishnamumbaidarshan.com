@@ -1,0 +1,345 @@
+@model IEnumerable<FossTech.Models.Image>
+@{
+    ViewData["Title"] = "Gallery - CHALO MUMBAI ";
+}
+
+<style>
+    /* Gallery Design System */
+    :root {
+        --primary-blue: var(--theme-header-bg, #09425A);
+        --accent-gold: var(--theme-primary, #C5A059);
+        --bg-soft: var(--theme-page-bg, #F8F9FA);
+        --white: #FFFFFF;
+    }
+
+
+    .gallery-hero {
+        position: relative;
+        background: linear-gradient(rgba(9, 66, 90, 0.75), rgba(9, 66, 90, 0.6)), url('/images/slide01.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 90px 0 40px;
+        color: var(--white);
+        text-align: center;
+    }
+
+    .breadcrumb-minimal {
+        background: rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 30px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 0.83rem;
+        font-weight: 500;
+    }
+
+    .breadcrumb-minimal a {
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .breadcrumb-minimal a:hover { color: #ffbd30; }
+
+    .breadcrumb-minimal .bc-sep {
+        color: rgba(255,255,255,0.45);
+        font-size: 0.62rem;
+    }
+    .breadcrumb-minimal .bc-current {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .gallery-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .gallery-hero p {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+        font-weight: 300;
+    }
+
+    .gallery-section {
+        background: var(--bg-soft);
+        padding: 80px 0;
+    }
+
+    .gallery-item-wrapper {
+        margin-bottom: 30px;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        background: #fff;
+        line-height: 0;
+        transition: all 0.5s ease;
+    }
+
+    .gallery-item-wrapper:hover {
+        transform: scale(1.02) translateY(-5px);
+        box-shadow: 0 20px 40px rgba(9, 66, 90, 0.15);
+    }
+
+    .gallery-img-container {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .gallery-img-container img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-img-container:hover img {
+        transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(9, 66, 90, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .gallery-img-container:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .view-icon {
+        color: #fff;
+        font-size: 2.5rem;
+        border: 2px solid #fff;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+    }
+
+    .gallery-img-container:hover .view-icon {
+        transform: translateY(0);
+    }
+
+    /* Styling for the empty state */
+    .empty-gallery {
+        text-align: center;
+        padding: 100px 0;
+        color: #888;
+    }
+
+    .empty-gallery i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: var(--primary-blue);
+        opacity: 0.3;
+    }
+
+    @@media (max-width: 768px) {
+        .gallery-hero h1 { font-size: 1.9rem; }
+        .gallery-hero p { font-size: 1rem; }
+        .gallery-img-container img { height: 250px; }
+    }
+
+    /* Load More Styles */
+    .gallery-item {
+        display: none;
+    }
+    .gallery-item.visible-item {
+        display: block;
+    }
+
+    /* Fancybox Close Button override */
+    #fancybox-close {
+        top: 15px !important;
+        right: 15px !important;
+        width: 36px !important;
+        height: 36px !important;
+        background: rgba(9, 66, 90, 0.9) !important;
+        border-radius: 50% !important;
+        border: 2px solid #fff !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #fff !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+        opacity: 0.8;
+    }
+
+    #fancybox-close:hover {
+        background: #ffbd30 !important;
+        border-color: #ffbd30 !important;
+        transform: scale(1.1) !important;
+        opacity: 1;
+    }
+
+    #fancybox-close::before {
+        content: "\f00d" !important; /* FontAwesome close (times) symbol */
+        font-family: "Font Awesome 5 Free", "Font Awesome 6 Free", "FontAwesome" !important;
+        font-weight: 900 !important;
+        font-size: 16px !important;
+        display: inline-block !important;
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<div class="gallery-hero">
+    <div class="container">
+        <div class="breadcrumb-minimal" data-aos="fade-down">
+            <a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a>
+            <span class="bc-sep"><i class="fas fa-chevron-right"></i></span>
+            <span class="bc-current">Gallery</span>
+        </div>
+        @* <h1 data-aos="fade-up">Our Gallery</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Capturing the soul and vibrancy of Mumbai through our lens.</p> *@
+    </div>
+</div>
+
+<div class="gallery-section">
+    <div class="container">
+        @if (Model.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6 gallery-item" data-aos="fade-up">
+                        <div class="gallery-item-wrapper">
+                            <a href="@item.Img" class="fancybox" rel="lightbox">
+                                <div class="gallery-img-container">
+                                    <img src="@item.Img" alt="CHALO MUMBAI  Gallery">
+                                    <div class="gallery-overlay">
+                                        <div class="view-icon">
+                                            <i class="fas fa-search-plus"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.Count() > 9)
+            {
+                <div class="text-center mt-5" id="loadMoreContainer">
+                    <button id="loadMoreBtn" class="btn btn-primary" style="background: var(--primary-blue); border: 2px solid var(--primary-blue); border-radius: 50px; padding: 12px 35px; font-weight: 600; min-width: 170px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(9, 66, 90, 0.2);">
+                        Load More <i class="fas fa-sync-alt ms-2 button-icon"></i>
+                    </button>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-gallery" data-aos="fade-in">
+                <i class="fas fa-images"></i>
+                <h3>No memories captured yet.</h3>
+                <p>Our gallery is currently being curated. Please check back soon!</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-4" style="background: var(--primary-blue); border-radius: 50px; padding: 12px 35px;">Return Home</a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/1.3.4/jquery.fancybox-1.3.4.css" type="text/css" media="screen" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+}
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/1.3.4/jquery.fancybox-1.3.4.pack.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Fancybox Initialization
+            $(".fancybox").fancybox({
+                'padding': 0,
+                'transitionIn': 'elastic',
+                'transitionOut': 'elastic',
+                'overlayColor': '#09425A',
+                'overlayOpacity': 0.9,
+                'titleShow': false,
+                'showCloseButton': true,
+                'onStart': function () {
+                    $('body').addClass('fancybox-active');
+                },
+                'onClosed': function () {
+                    $('body').removeClass('fancybox-active');
+                }
+            });
+
+            // AOS Animation Initialization
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                    offset: 100
+                });
+            }
+
+            // Load More Logic
+            var itemsToShow = 9;
+            var itemsIncrement = 9;
+            var $items = $('.gallery-item');
+            
+            // Show initial items
+            $items.slice(0, itemsToShow).addClass('visible-item');
+            
+            if ($items.length <= itemsToShow) {
+                $('#loadMoreContainer').hide();
+            }
+            
+            $('#loadMoreBtn').on('click', function (e) {
+                e.preventDefault();
+                var $btn = $(this);
+                var $icon = $btn.find('.button-icon');
+                
+                $icon.addClass('fa-spin');
+                $btn.prop('disabled', true);
+                
+                setTimeout(function () {
+                    var currentVisible = $('.gallery-item.visible-item').length;
+                    var nextVisible = currentVisible + itemsIncrement;
+                    
+                    $items.slice(currentVisible, nextVisible).addClass('visible-item').fadeIn(400, function() {
+                        if (typeof AOS !== 'undefined') {
+                            AOS.refresh();
+                        }
+                    });
+                    
+                    $icon.removeClass('fa-spin');
+                    $btn.prop('disabled', false);
+                    
+                    if (nextVisible >= $items.length) {
+                        $('#loadMoreContainer').fadeOut();
+                    }
+                }, 500);
+            });
+        });
+    </script>
+}

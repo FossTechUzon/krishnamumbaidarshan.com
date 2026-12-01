@@ -1,0 +1,87 @@
+﻿@model IEnumerable<FossTech.Models.Place>
+
+@{
+    ViewData["Title"] = "Manage Halting Points";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Halting Points (Places)</h2>
+        </div>
+        <div class="col-md-4 text-right">
+            <a asp-action="Create" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Add New Halting Point
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> <strong>Note:</strong> Changes made here are immediately reflected on the home page halting points section.
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 8%;">Order</th>
+                        <th style="width: 25%;">Name</th>
+                        <th style="width: 35%;">Description (shown on home page)</th>
+                        <th style="width: 12%;">Image</th>
+                        <th style="width: 20%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model.OrderBy(p => p.SortOrder))
+                        {
+                            <tr>
+                                <td class="align-middle">
+                                    <span class="badge badge-primary" style="font-size: 1rem;">@item.SortOrder</span>
+                                </td>
+                                <td class="align-middle">
+                                    <strong>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" title="Edit this halting point">
+                                            @item.Name
+                                        </a>
+                                    </strong>
+                                </td>
+                                <td class="align-middle">
+                                    <small>@(string.IsNullOrEmpty(item.ShortDescription) ? "(no description)" : item.ShortDescription)</small>
+                                </td>
+                                <td class="align-middle">
+                                    @if (!string.IsNullOrEmpty(item.MainImage))
+                                    {
+                                        <img src="@item.MainImage" alt="@item.Name" style="height: 50px; object-fit: cover; border-radius: 4px;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                                <td class="align-middle">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Delete">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No halting points yet. <a asp-action="Create">Create the first one</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

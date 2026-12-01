@@ -1,0 +1,600 @@
+@model FossTech.Controllers.CheckoutController.APaymentOptions
+
+@{
+    ViewBag.Title = "Payment Option";
+}
+
+<div class="Wirthcarm" style="width: 100%; margin: 90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+    <img src="~/images/PaymnetBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
+</div>
+
+
+<div style="padding-bottom: 70px;" id="popular_cruises1" class="detail-form">
+    <div class="container">
+        <div class="row" style="display: flex;justify-content: center;align-items: center;">
+            <div class="col-md-8">
+                <div class="thumb3 animated flipInY visible" data-animation="flipInY" data-animation-delay="300">
+                    <div class="thumbnail clearfix">
+                        <figure class="">
+                            <div style="padding-top: 20px;padding-bottom: 20px;" class="caption">
+                                <div style="padding-left: 30px;padding-right: 30px;">
+                                    <form id="AddressForm" class="form-horizontal">
+                                        <div class="form-group">
+                                            <label asp-for="FirstName" class="control-label"></label>
+                                            <input asp-for="FirstName" class="form-control" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label asp-for="LastName" class="control-label"></label>
+                                            <input asp-for="LastName" class="form-control" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label asp-for="MobileNumber" class="control-label"></label>
+                                            <input asp-for="MobileNumber" class="form-control" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label asp-for="Email" class="control-label"></label>
+                                            <input asp-for="Email" class="form-control" />
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <button style="display: inline;" type="submit" class="btn-default btn-cf-submit">Continue <i style="transform: rotate(45deg);" class="fa-solid fa-arrow-up"></i></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="padding-bottom: 70px;padding-top: 70px;display:none;" id="content" class="payment-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-md-12 booking-row">
+                    <h3 class="line-top">
+                        ORDER SUMMARY
+                        <div class="d-flex">
+                            <p>To remove the trips go to : </p>
+                            <a class="btn mb-2 ml-2" style="color:white;background-color:#01726a" asp-controller="Cart" asp-action="Index">Your Cart</a>
+                        </div>
+                    </h3>
+
+                    <div class="input2_wrapper">
+                        <div class="col-md-12" style="padding-left:0;padding-top:12px;">
+                            <table style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th style="padding-bottom: 10px;">Travel Route</th>
+                                        <th style="padding-bottom: 10px;text-align: right;">SubTotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.cart != null)
+                                    {
+                                        @foreach (var item in Model.cart)
+                                    {
+                                        <tr class="cart_item">
+                                            <td class="product-name">
+                                                <dl class="variation">
+                                                    <dt class="variation-BusType">Route:</dt>
+                                                    <dd class="variation-BusType">
+                                                        <p>
+                                                            @item.TravelRoute.Name
+                                                            <strong class="product-quantity">×&nbsp;@item.NumberOfPassengers</strong>
+                                                        </p>
+                                                    </dd>
+                                                    <dt class="variation-BusType">Bus Type:</dt>
+                                                    <dd class="variation-BusType">
+                                                        @if (item.IsAcBus)
+                                                        {
+                                                            <p>Ac Bus</p>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p>Non Ac Bus</p>
+                                                        }
+                                                    </dd>
+                                                    <dt class="variation-DateofTravelling">Date of Travelling:</dt>
+                                                    <dd class="variation-DateofTravelling">
+                                                        <p>@item.TravelDate.ToLongDateString()</p>
+                                                    </dd>
+                                                    <dt class="variation-PickupPoint">Pickup Point:</dt>
+                                                    <dd class="variation-PickupPoint">
+                                                        <p>@item.PickupPointId</p>
+                                                    </dd>
+                                                    <dt class="variation-BreakfastComplimentary">Breakfast (Complimentary):</dt>
+                                                    <dd class="variation-BreakfastComplimentary">
+                                                        @if (item.IsBreakfastIncluded)
+                                                        {
+                                                            <p>Included in Package</p>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p>Not Included in Package</p>
+                                                        }
+                                                    </dd>
+                                                    <dt class="variation-LunchPreferencePaid">Lunch Preference (Paid):</dt>
+                                                    <dd class="variation-LunchPreferencePaid">
+                                                        <p>@item.SelectedLunchId</p>
+                                                    </dd>
+                                                </dl>
+                                            </td>
+                                            <td style="text-align: right;" class="product-total">
+                                                <span class="red">?@(item.SinglePrice * item.NumberOfPassengers)</span>
+                                            </td>
+                                        </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <div class="margin-top"></div>
+                    <h3></h3>
+                    <div class="input2_wrapper">
+                        <label class="col-md-6" style="padding-left:0;padding-top:12px;">SUBTOTAL</label>
+                        <div class="col-md-6 " style="padding-right:0;padding-left:0;text-align: right;">
+                            <span class="red">?@(ViewBag.Subtotal ?? 0)</span>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="input2_wrapper">
+                        <label class="col-md-6" style="padding-left:0;padding-top:12px;">Coupon:</label>
+                        <div class="col-md-6" style="padding-right:0;padding-left:0;text-align: right;">
+                            <span class="@((ViewBag.Coupon ?? 0) > 0 ? "green" : "red")">?@(ViewBag.Coupon ?? 0)</span>
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <div class="input2_wrapper">
+                        <label class="col-md-6" style="padding-left:0;padding-top:12px;">TOTAL</label>
+                        <div class="col-md-6" style="padding-right:0;padding-left:0;text-align: right;">
+                            <span class="red">?@(ViewBag.Ordertotal ?? 0)</span>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="margin-top" style="margin-top:40px;"></div>
+                    <div class="border-3px"></div>
+                    <div class="clearfix"></div>
+                    <div class="margin-top"></div>
+                    <h3>APPLY COUPON</h3>
+                    <div class="input2_wrapper">
+                        <form asp-action="PaymentOptions" method="get" id="applyCouponForm">
+                            <input type="hidden" id="AddressId2" asp-for="AddressId" />
+                            <div class="col-md-6">
+                                <input style="margin-top: 0px;" type="text" asp-for="CouponCode" class="form-control" id="couponCode1" placeholder="Coupon code">
+                            </div>
+                            <div class="col-md-6">
+                                <button id="applyCoupon" value="Apply coupon" name="apply_coupon" class="btn-default btn-cf-submit" type="submit">Apply coupon</button>
+                            </div>
+                            <div class="col-md-12">
+                                <span class="red" id="coponError"></span>
+                            </div>
+                        </form>
+                    </div>
+                    <form asp-action="PaymentOptions" method="post" id="paymentForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" id="AddressId" name="AddressId" />
+                        <input type="hidden" asp-for="CouponCode" />
+
+                        <h3>Select Payment Gateway</h3>
+                        <div class="form-check mt-2 mb-2">
+                            <label class="form-check-label">
+                                <input type="radio" value="phonepe" asp-for="PaymentOption" class="form-check-input" checked> PhonePe (UPI, Cards, NetBanking)
+                            </label>
+                        </div>
+                        <div class="form-check mt-2 mb-4">
+                            <label class="form-check-label">
+                                <input type="radio" value="razorpay" asp-for="PaymentOption" class="form-check-input"> Razorpay (UPI, Cards, NetBanking)
+                            </label>
+                        </div>
+
+                        <p>
+                            Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our <a href="">privacy policy</a>.
+                        </p>
+                        <input type="checkbox" checked> <b style="color:#464646;padding-left:10px;">I would like to receive order updates on WhatsApp</b>
+
+                        <button id="confirmOrder" type="submit" class="btn btn-default btn-cf-submit3" style="width: 100%;">BOOK TICKETS</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .booking-row .green {
+        color: lawngreen;
+        font-size: 21px;
+        font-weight: 700;
+        padding-top: 15px;
+        display: inline-block;
+    }
+</style>
+<style>
+    .booking-row h3.line-top {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 18px;
+        color: #01726a;
+        border-bottom: 2px solid #01726a;
+        padding-bottom: 9px;
+    }
+</style>
+
+
+@section Scripts
+{
+
+    <script>
+
+        $("#applyCoupon").click((e) => {
+            var couponCode = $("#couponCode1").val();
+            if (couponCode == "") {
+                //$("#coponError").removeAttr('class');
+                //$("#coponError").attr('class', '');
+                //$('#coponError')[0].className = '';
+
+                $("#coponError").addClass("text-danger")
+                $("#coponError").text("Please enter Coupon Code.")
+            } else {
+                $("#coponError").text("loading...")
+                $.ajax({
+                    url: "/TravelRoutes/CouponCheck",
+                    data: {
+                        CouponCode: couponCode.trim()
+                    },
+                    success: function (data) {
+                        if (data == true) {
+                            //alert("coupon code works.");
+                            $("#applyCouponForm").submit();
+                        }
+                        else {
+
+                            $("#coponError").addClass("text-danger")
+                            $("#coponError").text("Invalid coupon code.")
+                        }
+                    }
+                });
+            }
+            e.preventDefault();
+        })
+    </script>
+    <script>
+        /*showcoupon toggle function*/
+        $('#showcoupon').on('click', function () {
+            $('#checkout-coupon').slideToggle(500);
+        });
+    </script>
+    @*  <script>
+        $(document).ready(function() {
+            $(".payment-section").hide();
+        });
+    </script> *@
+
+    <!-- Toast Notification CSS -->
+    <style>
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            background: #fff;
+            border-left: 4px solid #dc3545;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            min-width: 300px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            border-left-color: #28a745;
+        }
+        
+        .toast.warning {
+            border-left-color: #ffc107;
+        }
+        
+        .toast.error {
+            border-left-color: #dc3545;
+        }
+        
+        .toast-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .toast-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .toast.success .toast-icon {
+            background: #28a745;
+        }
+        
+        .toast.warning .toast-icon {
+            background: #ffc107;
+        }
+        
+        .toast.error .toast-icon {
+            background: #dc3545;
+        }
+        
+        .toast-title {
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .toast-message {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .toast-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        /* Form validation styles */
+        .form-control.is-valid {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .form-control:focus.is-valid {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .form-control:focus.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Toast notification function
+        function showToast(message, type = 'error', title = 'Error') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? '?' : type === 'warning' ? '?' : '?';
+            
+            toast.innerHTML = `
+                <div class="toast-header">
+                    <div class="toast-icon">${icon}</div>
+                    <h6 class="toast-title">${title}</h6>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+                <p class="toast-message">${message}</p>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Show toast
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        $(document).ready(function() {
+            // Setup jQuery Validation
+            $("#AddressForm").validate({
+                rules: {
+                    FirstName: {
+                        required: true,
+                        minlength: 2
+                    },
+                    LastName: {
+                        required: true,
+                        minlength: 2
+                    },
+                    MobileNumber: {
+                        required: true,
+                        digits: true,
+                        minlength: 10,
+                        maxlength: 10
+                    },
+                    Email: {
+                        required: true,
+                        email: true
+                    }
+                },
+                messages: {
+                    FirstName: {
+                        required: "First name is required",
+                        minlength: "First name must be at least 2 characters"
+                    },
+                    LastName: {
+                        required: "Last name is required",
+                        minlength: "Last name must be at least 2 characters"
+                    },
+                    MobileNumber: {
+                        required: "Mobile number is required",
+                        digits: "Only digits are allowed",
+                        minlength: "Mobile number must be exactly 10 digits",
+                        maxlength: "Mobile number must be exactly 10 digits"
+                    },
+                    Email: {
+                        required: "Email address is required",
+                        email: "Please enter a valid email address"
+                    }
+                },
+                errorPlacement: function(error, element) {
+                    // Show toast instead of inline error
+                    showToast(error.text(), 'error', 'Validation Error');
+                },
+                invalidHandler: function(event, validator) {
+                    // Show toast for any validation errors
+                    const errors = validator.numberOfInvalids();
+                    if (errors > 0) {
+                        showToast(`Please fix ${errors} error(s) in the form`, 'error', 'Form Validation');
+                    }
+                },
+                submitHandler: function(form) {
+                    // Use AJAX to post data
+                    var formData = $(form).serialize();
+
+                    $.post("/Checkout/GetAddress", formData)
+                        .done(function(response) {
+                            if (response.success && response.id) {
+                                showToast("Address saved successfully!", 'success', 'Success');
+                                $("#AddressId").val(response.id);
+                                $("#AddressId2").val(response.id);
+
+                                $(".detail-form").fadeOut();
+                                $(".payment-section").fadeIn();
+                            } else {
+                                showToast("Failed to save address: " + (response.message || "Unknown error"), 'error', 'Error');
+                            }
+                        })
+                        .fail(function(jqXHR, textStatus, errorThrown) {
+                            var errorMessage = "Failed to submit form";
+                            if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
+                                errorMessage = jqXHR.responseJSON.message;
+                            } else if (jqXHR.responseText) {
+                                errorMessage = jqXHR.responseText;
+                            }
+                            showToast(errorMessage, 'error', 'Network Error');
+                            console.log("Error:", textStatus, errorThrown, jqXHR.responseText);
+                        });
+
+                    return false; // Prevent default form submit
+                }
+            });
+        });
+
+        // Payment form validation
+        $("#paymentForm").on("submit", function(e) {
+            var addressId = $("#AddressId").val();
+            var paymentOption = $("input[name='PaymentOption']:checked").val();
+            
+            if (!addressId || addressId === "0") {
+                e.preventDefault();
+                showToast("Please fill in your address details first.", 'warning', 'Required Information');
+                return false;
+            }
+            
+            if (!paymentOption) {
+                e.preventDefault();
+                showToast("Please select a payment option.", 'warning', 'Payment Required');
+                return false;
+            }
+            
+            // Show loading state
+            $("#confirmOrder").prop("disabled", true).text("Processing...");
+            showToast("Processing your payment...", 'success', 'Please Wait');
+        });
+
+        // Real-time mobile number validation
+        $("#MobileNumber").on("input", function() {
+            var mobileNumber = $(this).val();
+            var mobileInput = $(this);
+            
+            // Remove previous validation classes
+            mobileInput.removeClass("is-valid is-invalid");
+            
+            if (mobileNumber.length > 0) {
+                if (mobileNumber.length < 10) {
+                    mobileInput.addClass("is-invalid");
+                    showToast("Mobile number must be exactly 10 digits", 'warning', 'Invalid Mobile Number');
+                } else if (mobileNumber.length > 10) {
+                    mobileInput.addClass("is-invalid");
+                    showToast("Mobile number cannot be more than 10 digits", 'error', 'Invalid Mobile Number');
+                } else if (!/^\d+$/.test(mobileNumber)) {
+                    mobileInput.addClass("is-invalid");
+                    showToast("Mobile number should contain only digits", 'error', 'Invalid Mobile Number');
+                } else {
+                    mobileInput.addClass("is-valid");
+                }
+            }
+        });
+
+        // Real-time email validation
+        $("#Email").on("blur", function() {
+            var email = $(this).val();
+            var emailInput = $(this);
+            
+            emailInput.removeClass("is-valid is-invalid");
+            
+            if (email.length > 0) {
+                if (email.indexOf("@@") === -1 || email.indexOf(".") === -1 || email.indexOf("@@") === 0 || email.indexOf("@@") === email.length - 1) {
+                    emailInput.addClass("is-invalid");
+                    showToast("Please enter a valid email address", 'error', 'Invalid Email');
+                } else {
+                    emailInput.addClass("is-valid");
+                }
+            }
+        });
+
+        // Real-time name validation
+        $("#FirstName, #LastName").on("input", function() {
+            var name = $(this).val();
+            var nameInput = $(this);
+            
+            nameInput.removeClass("is-valid is-invalid");
+            
+            if (name.length > 0) {
+                if (name.length < 2) {
+                    nameInput.addClass("is-invalid");
+                    showToast("Name must be at least 2 characters long", 'warning', 'Invalid Name');
+                } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+                    nameInput.addClass("is-invalid");
+                    showToast("Name should contain only letters and spaces", 'error', 'Invalid Name');
+                } else {
+                    nameInput.addClass("is-valid");
+                }
+            }
+        });
+    </script>
+
+}

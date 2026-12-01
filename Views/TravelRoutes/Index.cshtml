@@ -1,0 +1,795 @@
+@model IEnumerable<FossTech.Models.TravelRoute>
+@{
+    ViewData["Title"] = "Travel Routes - CHALO MUMBAI ";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<style>
+    /* CHALO MUMBAI  Tour Routes - Premium Design */
+    :root {
+        --primary-blue: #1e3a8a;
+        --accent-orange: #f97316;
+        --light-blue: #e0f2fe;
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --white: #ffffff;
+        --border-light: #e5e7eb;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .routes-hero {
+        position: relative;
+        background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8)), url('/images/breathkarmtour.png');
+        background-size: cover;
+        background-position: center;
+        padding: 120px 0 80px;
+        color: var(--white);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .routes-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: var(--white);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+
+    .hero-title span {
+        color: var(--accent-orange);
+        background: linear-gradient(45deg, #f97316, #fb923c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    .hero-features {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .hero-feature {
+        text-align: center;
+    }
+
+    .hero-feature-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        font-size: 24px;
+        color: var(--white);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-feature h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 5px;
+    }
+
+    .hero-feature p {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        margin: 0;
+    }
+
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    @@media (max-width: 768px) {
+        .section-header {
+            margin-top: 5px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 10;
+        }
+    }
+
+    .section-badge {
+        display: inline-block;
+        background: var(--light-blue);
+        color: var(--primary-blue);
+        padding: 8px 20px;
+        border-radius: 50px;
+        margin-top:20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: -7px;
+    }
+
+    @@media (max-width: 768px) {
+        .section-badge {
+            margin-bottom: 8px;
+            margin-top: 0px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+        }
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    @@media (max-width: 768px) {
+        .section-title {
+            font-size: 1.55rem;
+            margin-bottom: 6px;
+            line-height: 1.25;
+        }
+    }
+
+    .section-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    @@media (max-width: 768px) {
+        .section-subtitle {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+    }
+
+    /* Tour Cards - 2 Cards Per Row */
+    .tour-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-top: 20px;
+    }
+
+    .tour-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid #e0e7ff;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        min-height: 180px;
+    }
+
+    .tour-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(30, 58, 138, 0.15);
+        border-color: var(--primary-blue);
+    }
+
+    .tour-image {
+        position: relative;
+        width: 42%;
+        min-height: 180px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .tour-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .tour-card:hover .tour-image img {
+        transform: scale(1.05);
+    }
+
+    .tour-time-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(30, 58, 138, 0.95);
+        color: var(--white);
+        padding: 11px 18px;
+        border-radius: 25px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .pickup-count-badge {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: var(--white);
+        padding: 11px 18px;
+        border-radius: 25px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+    }
+
+    .tour-content {
+        padding: 20px;
+        flex: 1;
+        width: 58%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .tour-info {
+        flex: 1;
+    }
+
+    .tour-title {
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 10px;
+        line-height: 1.2;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .tour-description {
+        color: #374151;
+        font-size: 1.15rem;
+        line-height: 1.5;
+        margin-bottom: 14px;
+        font-weight: 500;
+    }
+
+    .pickup-points {
+        margin-bottom: 12px;
+    }
+
+    .pickup-points h5 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .pickup-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pickup-item {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        color: #1e3a8a;
+        padding: 8px 15px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        border: 1.5px solid #cbd5e1;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 600;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+    }
+    
+    .pickup-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border-color: var(--primary-blue);
+    }
+
+    .tour-actions {
+        display: flex;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-schedule {
+        flex: 1;
+        /* padding: 12px 20px; */
+        border: 2.5px solid var(--primary-blue);
+        color: var(--primary-blue);
+        background: transparent;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-schedule:hover {
+        background: var(--primary-blue);
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-book {
+        flex: 1;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: var(--white);
+        border: 2.5px solid var(--accent-orange);
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-book::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-book:hover::before {
+        left: 100%;
+    }
+
+    .btn-book:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1200px) {
+        .tour-image {
+            width: 42%;
+            min-height: 170px;
+        }
+        .tour-content {
+            padding: 18px;
+            width: 58%;
+        }
+        .tour-card {
+            min-height: 170px;
+        }
+        .tour-title {
+            font-size: 1.85rem;
+        }
+        .tour-description {
+            font-size: 1.1rem;
+        }
+        .pickup-item {
+            font-size: 0.9rem;
+        }
+        .btn-schedule, .btn-book {
+            font-size: 1rem;
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .tour-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        /* Keep horizontal row layout at tablet — single column grid, image left */
+        .tour-card {
+            min-height: 160px;
+        }
+        .tour-image {
+            width: 38%;
+            min-height: 160px;
+        }
+        .tour-content {
+            width: 62%;
+            padding: 16px;
+        }
+        .tour-title { font-size: 1.7rem; }
+        .tour-description { font-size: 1rem; }
+        .hero-title { font-size: 2.5rem; }
+        .hero-features { flex-direction: column; gap: 20px; }
+        .section-title { font-size: 2.2rem; }
+    }
+
+    @@media (max-width: 768px) {
+        .tour-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .tour-card {
+            flex-direction: column;
+            min-height: auto;
+        }
+        .tour-image {
+            width: 100%;
+            min-height: 180px;
+        }
+        .tour-content { 
+            padding: 12px;
+            width: 100%;
+        }
+        .tour-title {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        .tour-description {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        .pickup-points {
+            margin-bottom: 8px;
+        }
+        .pickup-points h5 {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+        .pickup-item {
+            font-size: 0.85rem;
+            padding: 5px 10px;
+        }
+        .btn-schedule, .btn-book {
+            font-size: 0.9rem;
+            padding: 10px 15px;
+        }
+        .tour-time-badge, .pickup-count-badge {
+            font-size: 0.8rem;
+            padding: 6px 10px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .routes-hero { padding: 80px 0 50px; }
+        .hero-title { font-size: 1.8rem; }
+        .tour-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .tour-image { 
+            width: 100%;
+            min-height: 160px; 
+        }
+        .tour-content {
+            padding: 10px;
+            width: 100%;
+        }
+        .tour-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .tour-description {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+        .pickup-points {
+            margin-bottom: 6px;
+        }
+        .pickup-points h5 {
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        .pickup-item {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+        }
+        .tour-actions { 
+            flex-direction: column; 
+            gap: 6px;
+            padding-top: 8px;
+        }
+        .btn-schedule, .btn-book {
+            width: 100%;
+            font-size: 0.85rem;
+            padding: 10px 12px;
+        }
+        .tour-time-badge, .pickup-count-badge {
+            font-size: 0.72rem;
+            padding: 5px 9px;
+            gap: 4px;
+        }
+
+        .section-header {
+            margin-top: 5px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .section-badge {
+            font-size: 0.72rem !important;
+            padding: 3px 12px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .section-title {
+            font-size: 1.4rem !important;
+            margin-bottom: 5px !important;
+        }
+
+        .section-subtitle {
+            font-size: 0.82rem !important;
+            line-height: 1.35 !important;
+        }
+    }
+
+    /* Pickup Banner Section – Full-width hero banner below fixed navbar */
+    .pickup-banner-wrapper,
+    .Wirthcarm {
+        width: 100%;
+        /* Push banner below fixed navbar (desktop ~98px) */
+        margin-top:80px;
+        text-align: center;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .pickup-banner-img,
+    .Wirthcarm img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Tablet */
+    @@media (max-width: 991.98px) {
+        .pickup-banner-wrapper,
+        .Wirthcarm {
+            margin-top: 80px !important;
+            margin-bottom: 14px !important;
+        }
+    }
+
+    /* Mobile */
+    @@media (max-width: 768px) {
+        .pickup-banner-wrapper,
+        .Wirthcarm {
+            margin-top: 74px !important;
+            margin-bottom: 10px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            width: 100% !important;
+        }
+
+        .pickup-banner-img,
+        .Wirthcarm img {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            display: block !important;
+        }
+
+        .tours-section {
+            padding-top: 5px !important;
+        }
+    }
+
+    /* Small mobile */
+    @@media (max-width: 576px) {
+        .pickup-banner-wrapper,
+        .Wirthcarm {
+            margin-top: 90px !important;
+            margin-bottom: 8px !important;
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="Wirthcarm pickup-banner-wrapper">
+    <img src="~/images/pickupPointImage.png" alt="Pickup Point Information" class="pickup-banner-img" />
+</div>
+
+<!-- Tours Section -->
+<section class="tours-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-badge">
+                <i class="fas fa-map-marked-alt"></i> Explore
+            </div>
+            <h2 class="section-title">Mumbai Tour Packages</h2>
+            @* <p class="section-subtitle">
+                Discover the best of Mumbai with our carefully crafted tour routes. From heritage sites to modern attractions, experience it all.
+            </p> *@
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="tour-grid">
+                @foreach (var item in Model)
+                {
+                    <div class="tour-card" data-aos="fade-up" data-aos-delay="@(Model.ToList().IndexOf(item) * 100)">
+                        <!-- Left Side: Image -->
+                        <div class="tour-image">
+                            <img src="@(!string.IsNullOrEmpty(item.ImagePath) ? item.ImagePath : "/images/slide02.jpg")" 
+                                 alt="@item.Name" 
+                                 onerror="this.src='/images/slide02.jpg'">
+                            <div class="tour-time-badge">
+                                <i class="far fa-clock"></i> Starts @item.StartTime
+                            </div>
+                            <div class="pickup-count-badge">
+                                <i class="fas fa-bus"></i> @item.NoofPickupPoint Pickup Points
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side: Content -->
+                        <div class="tour-content">
+                            <div class="tour-info">
+                                <h3 class="tour-title">@item.Name</h3>
+                                <p class="tour-description">@Html.Raw(item.ShortDescription)</p>
+                                
+                                @if (item.RoutePickupPoints != null && item.RoutePickupPoints.Any())
+                                {
+                                    <div class="pickup-points">
+                                        <h5><i class="fas fa-location-dot"></i> Pickup Locations</h5>
+                                        <div class="pickup-list">
+                                            @foreach (var pickup in item.RoutePickupPoints.Take(5))
+                                            {
+                                                <span class="pickup-item">
+                                                    <i class="fas fa-map-pin"></i> @pickup.PickupPoint.Area
+                                                </span>
+                                            }
+                                            @if (item.RoutePickupPoints.Count() > 5)
+                                            {
+                                                <span class="pickup-item" style="background: var(--accent-orange); color: white; border-color: var(--accent-orange);">
+                                                    <i class="fas fa-plus"></i> +@(item.RoutePickupPoints.Count() - 5)
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <div class="tour-actions">
+                                <a href="@Url.Action("Details", "TravelRoutes", new { id = item.Id, slug = item.Slug })" 
+                                   class="btn-schedule">
+                                    <i class="far fa-calendar-alt"></i> View Schedule
+                                </a>
+                                <a href="@Url.Action("Booking", "TravelRoutes", new { id = item.Id, slug = item.Slug })" 
+                                   class="btn-book">
+                                    <i class="fas fa-ticket-alt"></i> Book Seats
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5" data-aos="fade-up">
+                <div class="mb-4">
+                    <i class="fas fa-route fa-4x text-muted mb-3"></i>
+                </div>
+                <h4>No Tours Available</h4>
+                <p class="text-muted">We're working on adding new exciting tour routes for you. Please check back soon!</p>
+            </div>
+        }
+    </div>
+</section>
+
+@section Styles {
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize AOS (Animate On Scroll)
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    offset: 100
+                });
+            }
+            
+            // Add click tracking for analytics
+            $('.btn-book').on('click', function() {
+                const tourName = $(this).closest('.tour-card').find('.tour-title').text();
+                console.log('Tour booking clicked:', tourName);
+                // Add your analytics tracking code here
+            });
+            
+            $('.btn-schedule').on('click', function() {
+                const tourName = $(this).closest('.tour-card').find('.tour-title').text();
+                console.log('Tour schedule viewed:', tourName);
+                // Add your analytics tracking code here
+            });
+        });
+    </script>
+}

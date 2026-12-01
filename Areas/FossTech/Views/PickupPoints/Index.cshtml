@@ -1,0 +1,353 @@
+@model IEnumerable<FossTech.Models.PickupPoint>
+
+@{
+    ViewData["Title"] = "Index";
+    var travelRoutes = ViewBag.TravelRoutes as List<FossTech.Models.TravelRoute> ?? new List<FossTech.Models.TravelRoute>();
+    var routePickupPoints = ViewBag.RoutePickupPoints as List<FossTech.Models.RoutePickupPoint> ?? new List<FossTech.Models.RoutePickupPoint>();
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<div class="col-sm-12">
+    <!-- Update All Prices Form -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">Update All Pickup Points Prices</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="UpdateAllPrices" method="post">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="acPrice">AC Bus Price</label>
+                            <input type="number" step="1" class="form-control" id="acPrice" name="acPrice" required placeholder="Enter AC Bus Price" />
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="nonAcPrice">Non AC Bus Price</label>
+                            <input type="number" step="1" class="form-control" id="nonAcPrice" name="nonAcPrice" required placeholder="Enter Non AC Bus Price" />
+                        </div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success btn-block" onclick="return confirm('Are you sure you want to update all pickup points prices?');">Update All Prices</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="col-sm-12">
+    <!-- Zero config.table start -->
+    <div class="card">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center" style="gap: 10px;">
+            <h5 class="m-0">Pickup Points</h5>
+            <div class="d-flex flex-wrap align-items-center" style="gap: 8px;">
+                <!-- Bulk Assign to Route -->
+                <div class="input-group input-group-sm" style="width: auto;">
+                    <select id="bulkRouteSelect" class="form-control form-control-sm" style="max-width: 200px;">
+                        <option value="">-- Assign Selected to Route --</option>
+                        @foreach (var r in travelRoutes)
+                        {
+                            <option value="@r.Id">@r.Name</option>
+                        }
+                    </select>
+                    <div class="input-group-append">
+                        <button id="bulkAssignButton" type="button" class="btn btn-sm btn-info" style="border: none;">Assign Route</button>
+                    </div>
+                </div>
+
+                <button id="deleteButton" class="btn btn-primary" style="background-color: red; border: none;">Delete Selected</button>
+                <a class="btn btn-primary" style="border: none;" asp-action="Create">Create New</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Filter by Travel Route -->
+            <div class="row mb-3">
+                <div class="col-md-4 col-sm-6">
+                    <label class="font-weight-bold" style="font-size: 13px;"><i class="fa fa-filter mr-1 text-primary"></i>Filter by Travel Route:</label>
+                    <select id="routeFilterSelect" class="form-control form-control-sm" style="border-radius: 6px;">
+                        <option value="">All Travel Routes</option>
+                        @foreach (var r in travelRoutes)
+                        {
+                            <option value="@r.Name">@r.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="dt-responsive table-responsive">
+                <table id="simpletable" class="table table-striped table-bordered nowrap">
+
+                    <thead>
+                        <tr>
+                            <th class="no-sort"><input style="width:30px; height: 40px; " type="checkbox" id="selectAll" /></th>
+                            <th class="no-sort">Actions</th>
+                            <th style="min-width: 220px;">Travel Routes</th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Area)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Location)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AcPrice)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NonAcPrice)
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="form-check">
+                                    <div class="" style="padding-left: inherit;">
+                                        <input data-id="@item.Id" class="check-input checkbox-item" style="width:30px; height: 40px; " type="checkbox">
+                                    </div>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-cog" aria-hidden="true"></i></button>
+                                    <div class="dropdown-menu dropdown-menu-right b-none contact-menu" x-placement="top-end" style="position: absolute; transform: translate3d(-77px, -95px, 0px); top: 0px; left: 0px; will-change: transform;">
+                                        <a class="dropdown-item text-primary" asp-action="Details" asp-route-id="@item.Id"><i class="icofont icofont-eye-alt"></i>View</a>
+                                        <a class="dropdown-item text-success" asp-action="Edit" asp-route-id="@item.Id"><i class="icofont icofont-edit"></i>Edit</a>
+                                        <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="icofont icofont-ui-delete"></i>Delete</a>
+                                    </div>
+                                </td>
+                                <td style="min-width: 220px;">
+                                    @{
+                                        var assignedRoutes = routePickupPoints.Where(x => x.PickupPointId == item.Id).ToList();
+                                        var currentRouteId = assignedRoutes.FirstOrDefault()?.TravelRouteId ?? 0;
+                                    }
+                                    <div class="d-flex flex-column" style="gap: 4px;">
+                                        <select class="form-control form-control-sm route-select" data-pickup-id="@item.Id" style="border-radius: 6px; font-weight: 500;">
+                                            <option value="0">-- Select Travel Route --</option>
+                                            @foreach (var r in travelRoutes)
+                                            {
+                                                var isSel = currentRouteId == r.Id;
+                                                <option value="@r.Id" selected="@(isSel ? "selected" : null)">
+                                                    @r.Name
+                                                </option>
+                                            }
+                                        </select>
+                                        @if (assignedRoutes.Any())
+                                        {
+                                            <div class="mt-1">
+                                                @foreach (var ar in assignedRoutes)
+                                                {
+                                                    <span class="badge badge-info" style="font-size: 11px; white-space: normal; text-align: left; display: inline-block; margin-bottom: 2px;">
+                                                        <i class="fa fa-bus mr-1"></i>@(ar.TravelRoute?.Name ?? "Route #" + ar.TravelRouteId)
+                                                    </span>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Area)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Location)
+                                </td>
+                                <td data-order="@item.Time.ToString("HH:mm:ss")">
+                                    @item.Time.ToLongTimeString()
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AcPrice)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.NonAcPrice)
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section styles {
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/DataTables-1.10.20/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/Buttons-1.6.1/css/buttons.dataTables.min.css" />
+}
+
+@section Scripts {
+    <script type="text/javascript" src="/lib/DataTables/DataTables-1.10.20/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.print.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var table = $('#simpletable').DataTable({
+                dom: 'lBfrtip',
+                buttons: [{
+                    extend: 'pdf',
+                    title: 'items',
+                    filename: "@DateTime.Now.ToFileTime()",
+                    exportOptions: {
+                        columns: [2, 3, 4, 5, 6, 7]
+                    }
+                }, {
+                    extend: 'excel',
+                    title: 'items',
+                    filename: "@DateTime.Now.ToFileTime()",
+                    exportOptions: {
+                        columns: [2, 3, 4, 5, 6, 7]
+                    }
+                }, {
+                    extend: 'csv',
+                    title: 'items',
+                    filename: "@DateTime.Now.ToFileTime()",
+                    exportOptions: {
+                        columns: [2, 3, 4, 5, 6, 7]
+                    }
+                },
+                {
+                    extend: 'print',
+                    title: 'items',
+                    filename: "@DateTime.Now.ToFileTime()",
+                    exportOptions: {
+                        columns: [2, 3, 4, 5, 6, 7]
+                    }
+                }],
+                "order": [],
+                "columnDefs": [{
+                    "targets": 'no-sort',
+                    "orderable": false,
+                }],
+
+            });
+
+            // Route Filter Dropdown
+            $('#routeFilterSelect').on('change', function () {
+                var val = $(this).val();
+                table.column(2).search(val ? val : '', true, false).draw();
+            });
+
+            // Inline Route Selection Change
+            $(document).on('change', '.route-select', function () {
+                var $sel = $(this);
+                var pickupId = parseInt($sel.data('pickup-id'));
+                var routeId = parseInt($sel.val()) || 0;
+
+                $sel.prop('disabled', true);
+                $.ajax({
+                    url: '/FossTech/PickupPoints/AssignRoute',
+                    type: 'POST',
+                    data: {
+                        pickupPointId: pickupId,
+                        travelRouteId: routeId
+                    },
+                    success: function (res) {
+                        $sel.prop('disabled', false);
+                        $sel.css({ 'border-color': '#28a745', 'background-color': '#e8f5e9' });
+                        setTimeout(function () {
+                            $sel.css({ 'border-color': '', 'background-color': '' });
+                        }, 1500);
+                    },
+                    error: function () {
+                        $sel.prop('disabled', false);
+                        alert('Error updating travel route. Please try again.');
+                    }
+                });
+            });
+
+            // Bulk Assign to Route
+            $('#bulkAssignButton').click(function () {
+                var selectedRouteId = parseInt($('#bulkRouteSelect').val());
+                if (!selectedRouteId) {
+                    alert('Please select a travel route from the dropdown.');
+                    return;
+                }
+
+                var selectedPids = [];
+                $('.checkbox-item:checked').each(function () {
+                    var pid = parseInt($(this).attr("data-id"));
+                    if (pid) selectedPids.push(pid);
+                });
+
+                if (selectedPids.length === 0) {
+                    alert('Please select at least one pickup point using the checkboxes.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/FossTech/PickupPoints/BulkAssignRoute',
+                    type: 'POST',
+                    data: {
+                        pickupPointIds: selectedPids,
+                        travelRouteId: selectedRouteId
+                    },
+                    success: function (res) {
+                        window.location.reload();
+                    },
+                    error: function () {
+                        alert('Error assigning routes. Please try again.');
+                    }
+                });
+            });
+
+            // Select or deselect all checkboxes when the "Select All" checkbox is clicked
+            $('#selectAll').change(function () {
+                $('.checkbox-item').prop('checked', $(this).prop('checked'));
+            });
+
+            var itemIds = [];
+
+            // Add click event handler to the delete button
+            $('#deleteButton').click(function () {
+                var selectedItems = $('.checkbox-item:checked');
+
+                selectedItems.each(function () {
+                    var leadId = parseInt($(this).attr("data-id"));
+                    itemIds.push(leadId);
+                });
+
+                // Send the selected item IDs to the server for deletion
+                $.ajax({
+                    url: '/FossTech/PickupPoints/DeleteSelected',
+                    type: 'POST', // Add this line if necessary
+                    data: { leadIds: itemIds },
+                    success: function (response) {
+
+                        if (response == "Success") {
+                            selectedItems.closest('tr').remove();
+                            itemIds = [];
+                            window.location.reload();
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        // Handle the error response
+                        console.log(error);
+                    }
+                });
+
+            });
+
+        });
+
+    </script>
+}

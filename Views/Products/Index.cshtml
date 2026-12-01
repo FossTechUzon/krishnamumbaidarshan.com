@@ -1,0 +1,52 @@
+@model IEnumerable<FossTech.Models.ProductModels.Product>
+
+@{ ViewData["Title"] = "Services"; }
+
+
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1" style="float:left"><a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a><span>/</span>Products</div>
+    </div>
+</div>
+
+
+
+@if (Model.Any())
+{
+    <div style="padding-bottom: 70px;padding-top: 70px;" id="content">
+        <div class="container">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-sm-4">
+                        <div class="thumb6">
+                            <div class="thumbnail clearfix">
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                    <figure>
+                                        <img src="@item.Image" alt="@item.Name" class="img-responsive">
+                                        <div class="over">
+                                            <div class="v2">@item.Seats / @item.Transmission / @item.Fuel</div>
+                                        </div>
+                                    </figure>
+                                    <div class="caption">
+                                        <div class="txt1">@item.Name</div>
+                                        <div class="txt3 clearfix">
+                                            <div class="left_side">
+                                                <div class="price">?@item.FinalPrice</div>
+
+                                                <div class="nums">per/Day</div>
+                                            </div>
+                                            <div class="right_side"><a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" class="btn-default btn1">Details</a></div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+}

@@ -1,0 +1,123 @@
+﻿@using FossTech.Models
+@model FossTech.Models.Coupon
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="col-sm-12">
+    <!-- Basic Form Inputs card start -->
+    <div class="card">
+        <div class="card-header">
+
+            <h1>Create</h1>
+            <h4>Coupon</h4>
+            <hr />
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Code" class="control-label"></label>
+                    <input asp-for="Code" class="form-control" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="CouponType" class="control-label"></label>
+                    <select asp-for="CouponType" asp-items="Html.GetEnumSelectList<Coupon.ECouponType>()" class="form-control"></select>
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Discount" class="control-label"></label>
+                    <input asp-for="Discount" class="form-control" />
+                    <span asp-validation-for="Discount" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MaxUses" class="control-label"></label>
+                    <input asp-for="MaxUses" class="form-control" />
+                    <span asp-validation-for="MaxUses" class="text-danger"></span>
+                </div>
+
+                <div id="routes" class="form-group" style="">
+                    <label asp-for="TravelRoutes" class="control-label"></label>
+                    <select multiple="multiple" data-style="btn-info" id="route-select" data-live-search="true" name="travelroutes" class="selectpicker form-control" asp-items="ViewBag.TravelRoutes"></select>
+                    <span asp-validation-for="TravelRoutes" class="text-danger"></span>
+                </div>
+
+               @* <div id="products" class="form-group" style="">
+                    <label asp-for="Products" class="control-label"></label>
+                    <select multiple="multiple" data-style="btn-info" id="product-select" data-live-search="true" name="products" class="selectpicker form-control" asp-items="ViewBag.Products"></select>
+                    <span asp-validation-for="Products" class="text-danger"></span>
+                </div>
+
+                <div id="categories" class="form-group" style="">
+                    <label asp-for="Categories" class="control-label"></label>
+                    <select multiple="multiple" data-style="btn-info" id="category-select" data-live-search="true" name="categories" class="selectpicker form-control" asp-items="ViewBag.Categories"></select>
+                    <span asp-validation-for="Categories" class="text-danger"></span>
+                </div>*@
+
+
+                <div class="form-group">
+                    <label asp-for="MinimumAmount" class="control-label"></label>
+                    <input asp-for="MinimumAmount" class="form-control" />
+                    <span asp-validation-for="MinimumAmount" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ExpiryDate" class="control-label"></label>
+                    <input asp-for="ExpiryDate" class="form-control" />
+                    <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                </div>
+
+                @*<div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" asp-for="AllowMutiple" class="" />
+                            <label asp-for="AllowMutiple" class="control-label"></label>
+                            <span asp-validation-for="AllowMutiple" class="text-danger"></span>
+                        </div>
+                    </div>*@
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" asp-for="IsActive" class="" />
+
+                        <label asp-for="IsActive" class="control-label"></label>
+                        <span asp-validation-for="IsActive" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div>
+    <a class=" btn btn-info" asp-action="Index">Back to List</a>
+</div>
+
+
+
+
+
+@section styles
+{
+    <link href="~/lib/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    @{
+
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
+}

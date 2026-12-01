@@ -1,0 +1,120 @@
+@using FossTech.Extensions
+@model FossTech.Models.ProductModels.Product
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+
+@{
+    ViewData["Title"] = Model.Name;
+    // Get the base URL
+    var baseUrl = $"{HttpContextAccessor.HttpContext.Request.Scheme}://{HttpContextAccessor.HttpContext.Request.Host}";
+
+    // Assuming you want the URL for the product with id=1 and name="mercedes"
+    var productId = Model.Id;
+    var productSlug = Model.Slug;
+
+    // Construct the full URL
+    var fullUrl = $"{baseUrl}/Products/{productId}/{productSlug}";
+
+    BusinessProfile bizz = ViewBag.businessprofile;
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1" style="float:left"><a asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Home</a><span>/</span><a asp-controller="Products" asp-action="Index">Product</a><span>/</span>@Model.Name</div>
+    </div>
+</div>
+
+<div style="padding-bottom: 70px;padding-top: 70px;" id="content">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="blog_content">
+
+
+                    <div class="post post-full">
+                        <h3 class="hch">@Model.Name</h3>
+
+                        <div class="clearfix"></div>
+                        <div class="post-header">
+                            <div class="post-slide">
+                                <div id="sl1">
+                                    <a class="sl1_prev" href="#"></a>
+                                    <a class="sl1_next" href="#"></a>
+                                    <div class="sl1_pagination"></div>
+                                    <div class="carousel-box">
+                                        <div class="inner">
+                                            <div class="carousel main">
+                                                <ul>
+
+                                                    <li>
+                                                        <div class="sl1">
+                                                            <div class="sl1_inner">
+                                                                <img src="@Model.Image" alt="@Model.Name" class="img-responsive">
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    @foreach (var item in Model.Images)
+                                                    {
+                                                        <li>
+                                                            <div class="sl1">
+                                                                <div class="sl1_inner">
+                                                                    <img src="@item.Img" alt="@Model.Name" class="img-responsive">
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    }
+
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-story">
+                            <div class="post-story-info margin-top">
+                                <div class="facilities-title">Facilities:</div>
+                                <div class="facilities-details">
+                                    <span class="option-booking">
+                                        <span class="facility-item">Mileage: <strong>@Model.Mileage</strong></span>
+                                        <span class="separator">/</span>
+                                        <span class="facility-item">Seats: <strong>@Model.Seats</strong></span>
+                                        <span class="separator">/</span>
+                                        <span class="facility-item">Transmission: <strong>@Model.Transmission</strong></span>
+                                        <span class="separator">/</span>
+                                        <span class="facility-item">Luggage: <strong>@Model.Luggage</strong></span>
+                                        <span class="separator">/</span>
+                                        <span class="facility-item">Fuel: <strong>@Model.Fuel</strong></span>
+                                    </span>
+                                </div>
+                            </div>
+
+
+                            <div style="margin-bottom: 20px;">
+                                <!-- Replace PHONE_NUMBER with the actual phone number -->
+                                <a target="_blank" href="https://api.whatsapp.com/send?phone=@bizz.WhatsAppForBusinessNumber&text=I%20am%20interested%20in%20your%20Car:%20[@fullUrl]" class="btn-default btn1">Book Now</a>
+                            </div>
+
+
+                            <div class="post-story-body clearfix">
+                                @Html.Raw(Model.Description)
+
+
+
+                            </div>
+                            <div class="post-story-tags clearfix">
+
+                                <div class="tags_wrapper"><b>Tags</b>: <a href="#">@Model.ProductTags</a> </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

@@ -1,0 +1,24 @@
+@{
+    ViewBag.Title = "Thank you";
+}
+
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1"><a asp-controller="Home" asp-action="Index">Home</a><span>/</span><a asp-controller="Checkout" asp-action="Index">Checkout</a><span>/</span>Thank You</div>
+    </div>
+</div>
+
+
+<div id="content">
+    <div class="container booking-success">
+        <div class="col-md-6 col-centered">
+            <div class="paddinger"></div>
+            <h3 class="text-center"><span>Thank you</span>,<br> Your booking is Complete!</h3>
+            <div class="text-center" style="margin-top: 20px;">
+                <a asp-controller="Home" style="width:  auto;" asp-action="Index" class="btn-default btn1">Go To Home</a>
+                <a asp-action="Index" asp-controller="Orders" style="width:  auto;" class="btn-default btn1">Go To Orders</a>
+            </div>
+            <div class="paddinger"></div>
+        </div>
+    </div>
+</div>

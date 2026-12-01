@@ -1,0 +1,267 @@
+@model FossTech.Areas.FossTech.ViewModels.Colors
+
+@{
+    ViewData["Title"] = "Color Combination Setup";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-palette text-primary mr-2"></i>Color Combination Setup</h1>
+        <a class="btn btn-secondary shadow-sm" asp-controller="Colors" asp-action="Reset" onclick="return confirm('Are you sure you want to reset all colors to default values?');">
+            <i class="fas fa-undo mr-1"></i> Reset to Default Colors
+        </a>
+    </div>
+
+    <!-- Quick Preset Selector Card -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-gradient-primary text-white">
+            <h6 class="m-0 font-weight-bold"><i class="fas fa-magic mr-2"></i>Quick Theme Color Presets</h6>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-3">Select a preset color combination to quickly configure your website look, or customize individual colors below:</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-primary btn-preset mr-2 mb-2" onclick="applyPreset('#f7971e', '#09425A', '#ffffff', '#ffbd30', '#ffffff', '#333333', '#0f1f2e', '#a8c0cc', '#ffffff')">
+                    <span class="color-dot" style="background:#09425A;"></span>
+                    <span class="color-dot" style="background:#f7971e;"></span> Classic Blue & Gold
+                </button>
+                <button type="button" class="btn btn-outline-dark btn-preset mr-2 mb-2" onclick="applyPreset('#e63946', '#1d3557', '#ffffff', '#e63946', '#f8f9fa', '#1d3557', '#1d3557', '#f1faee', '#ffffff')">
+                    <span class="color-dot" style="background:#1d3557;"></span>
+                    <span class="color-dot" style="background:#e63946;"></span> Navy & Red
+                </button>
+                <button type="button" class="btn btn-outline-success btn-preset mr-2 mb-2" onclick="applyPreset('#2a9d8f', '#264653', '#ffffff', '#e9c46a', '#f4f1de', '#264653', '#264653', '#e9c46a', '#ffffff')">
+                    <span class="color-dot" style="background:#264653;"></span>
+                    <span class="color-dot" style="background:#2a9d8f;"></span> Emerald & Amber
+                </button>
+                <button type="button" class="btn btn-outline-info btn-preset mr-2 mb-2" onclick="applyPreset('#7209b7', '#3f37c9', '#ffffff', '#4cc9f0', '#f8f9fa', '#2b2d42', '#1a1a2e', '#b8c0ff', '#ffffff')">
+                    <span class="color-dot" style="background:#3f37c9;"></span>
+                    <span class="color-dot" style="background:#7209b7;"></span> Royal Purple
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-preset mr-2 mb-2" onclick="applyPreset('#ffb703', '#111827', '#f9fafb', '#fb8500', '#1f2937', '#f3f4f6', '#111827', '#9ca3af', '#f9fafb')">
+                    <span class="color-dot" style="background:#111827;"></span>
+                    <span class="color-dot" style="background:#ffb703;"></span> Dark Modern
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Color Form -->
+    <form asp-action="Update" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row">
+
+            <!-- Primary Accent Colors -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card shadow h-100 border-left-primary">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-star mr-2"></i>Primary & Accent Color</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="PrimaryColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_PrimaryColor" value="@Model.PrimaryColor" oninput="syncColor('PrimaryColor', this.value)" />
+                                <input asp-for="PrimaryColor" class="form-control text-uppercase" id="PrimaryColor" oninput="syncPicker('PrimaryColor', this.value)" />
+                            </div>
+                            <small class="form-text text-muted">Main theme accent for buttons, badges, highlights & icons.</small>
+                            <span asp-validation-for="PrimaryColor" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header & Navigation Colors -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card shadow h-100 border-left-info">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-info"><i class="fas fa-heading mr-2"></i>Header & Navbar Colors</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="HeaderBgColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_HeaderBgColor" value="@Model.HeaderBgColor" oninput="syncColor('HeaderBgColor', this.value)" />
+                                <input asp-for="HeaderBgColor" class="form-control text-uppercase" id="HeaderBgColor" oninput="syncPicker('HeaderBgColor', this.value)" />
+                            </div>
+                            <span asp-validation-for="HeaderBgColor" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="HeaderTextColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_HeaderTextColor" value="@Model.HeaderTextColor" oninput="syncColor('HeaderTextColor', this.value)" />
+                                <input asp-for="HeaderTextColor" class="form-control text-uppercase" id="HeaderTextColor" oninput="syncPicker('HeaderTextColor', this.value)" />
+                            </div>
+                            <span asp-validation-for="HeaderTextColor" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="HeaderHoverColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_HeaderHoverColor" value="@Model.HeaderHoverColor" oninput="syncColor('HeaderHoverColor', this.value)" />
+                                <input asp-for="HeaderHoverColor" class="form-control text-uppercase" id="HeaderHoverColor" oninput="syncPicker('HeaderHoverColor', this.value)" />
+                            </div>
+                            <span asp-validation-for="HeaderHoverColor" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="MobileNavColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_MobileNavColor" value="@Model.MobileNavColor" oninput="syncColor('MobileNavColor', this.value)" />
+                                <input asp-for="MobileNavColor" class="form-control text-uppercase" id="MobileNavColor" oninput="syncPicker('MobileNavColor', this.value)" />
+                            </div>
+                            <small class="form-text text-muted">Dedicated color for mobile hamburger icon & border.</small>
+                            <span asp-validation-for="MobileNavColor" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Body Colors -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card shadow h-100 border-left-success">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-success"><i class="fas fa-desktop mr-2"></i>Page & Text Colors</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="PageBgColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_PageBgColor" value="@Model.PageBgColor" oninput="syncColor('PageBgColor', this.value)" />
+                                <input asp-for="PageBgColor" class="form-control text-uppercase" id="PageBgColor" oninput="syncPicker('PageBgColor', this.value)" />
+                            </div>
+                            <small class="form-text text-muted">Global background color for all pages.</small>
+                            <span asp-validation-for="PageBgColor" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PageTextColor" class="font-weight-bold"></label>
+                            <div class="input-group">
+                                <input type="color" class="form-control form-control-color input-picker" id="picker_PageTextColor" value="@Model.PageTextColor" oninput="syncColor('PageTextColor', this.value)" />
+                                <input asp-for="PageTextColor" class="form-control text-uppercase" id="PageTextColor" oninput="syncPicker('PageTextColor', this.value)" />
+                            </div>
+                            <small class="form-text text-muted">Global text color for all body text & paragraphs.</small>
+                            <span asp-validation-for="PageTextColor" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Colors -->
+            <div class="col-lg-12 mb-4">
+                <div class="card shadow border-left-warning">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-warning"><i class="fas fa-shoe-prints mr-2"></i>Footer Section Colors</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="FooterBgColor" class="font-weight-bold"></label>
+                                    <div class="input-group">
+                                        <input type="color" class="form-control form-control-color input-picker" id="picker_FooterBgColor" value="@Model.FooterBgColor" oninput="syncColor('FooterBgColor', this.value)" />
+                                        <input asp-for="FooterBgColor" class="form-control text-uppercase" id="FooterBgColor" oninput="syncPicker('FooterBgColor', this.value)" />
+                                    </div>
+                                    <span asp-validation-for="FooterBgColor" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="FooterTextColor" class="font-weight-bold"></label>
+                                    <div class="input-group">
+                                        <input type="color" class="form-control form-control-color input-picker" id="picker_FooterTextColor" value="@Model.FooterTextColor" oninput="syncColor('FooterTextColor', this.value)" />
+                                        <input asp-for="FooterTextColor" class="form-control text-uppercase" id="FooterTextColor" oninput="syncPicker('FooterTextColor', this.value)" />
+                                    </div>
+                                    <span asp-validation-for="FooterTextColor" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label asp-for="FooterHeadingColor" class="font-weight-bold"></label>
+                                    <div class="input-group">
+                                        <input type="color" class="form-control form-control-color input-picker" id="picker_FooterHeadingColor" value="@Model.FooterHeadingColor" oninput="syncColor('FooterHeadingColor', this.value)" />
+                                        <input asp-for="FooterHeadingColor" class="form-control text-uppercase" id="FooterHeadingColor" oninput="syncPicker('FooterHeadingColor', this.value)" />
+                                    </div>
+                                    <span asp-validation-for="FooterHeadingColor" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Submit Button Card -->
+        <div class="card shadow mb-4">
+            <div class="card-body text-right">
+                <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm">
+                    <i class="fas fa-save mr-2"></i> Save & Apply Colors
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .input-picker {
+        max-width: 50px;
+        height: 38px;
+        padding: 3px;
+        cursor: pointer;
+    }
+
+    .color-dot {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin-right: 4px;
+        vertical-align: middle;
+        border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    .btn-preset {
+        font-weight: 600;
+        font-size: 13px;
+    }
+</style>
+
+@section Scripts
+{
+    <script>
+        function syncColor(fieldId, hexVal) {
+            document.getElementById(fieldId).value = hexVal.toUpperCase();
+        }
+
+        function syncPicker(fieldId, hexVal) {
+            if (/^#[0-9A-F]{6}$/i.test(hexVal)) {
+                document.getElementById('picker_' + fieldId).value = hexVal;
+            }
+        }
+
+        function applyPreset(primary, headerBg, headerText, headerHover, pageBg, pageText, footerBg, footerText, footerHeading, mobileNav) {
+            setField('PrimaryColor', primary);
+            setField('HeaderBgColor', headerBg);
+            setField('HeaderTextColor', headerText);
+            setField('HeaderHoverColor', headerHover);
+            setField('MobileNavColor', mobileNav || headerText);
+            setField('PageBgColor', pageBg);
+            setField('PageTextColor', pageText);
+            setField('FooterBgColor', footerBg);
+            setField('FooterTextColor', footerText);
+            setField('FooterHeadingColor', footerHeading);
+        }
+
+        function setField(fieldId, hexVal) {
+            var input = document.getElementById(fieldId);
+            var picker = document.getElementById('picker_' + fieldId);
+            if (input) input.value = hexVal.toUpperCase();
+            if (picker) picker.value = hexVal;
+        }
+    </script>
+}
+

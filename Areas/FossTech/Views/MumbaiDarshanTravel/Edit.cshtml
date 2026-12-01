@@ -1,0 +1,163 @@
+@model FossTech.Models.MumbaiDarshanTravel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>CHALO MUMBAI  Travel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" style="border-radius: 10px;" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShortDescription" class="control-label"></label>
+                <textarea asp-for="ShortDescription" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="GalleryImages" />
+            <div class="form-group">
+                <label class="control-label">Current Main Image</label>
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div>
+                        <img src="@Model.Image" alt="@Model.Name" style="height:100px; margin-bottom:10px;" />
+                    </div>
+                }
+                <label class="control-label">Upload New Main Image (optional)</label>
+                <input type="file" name="image" class="form-control" accept="image/*" />
+            </div>
+            <div class="form-group">
+                <label class="control-label">Upload Additional Gallery Images (optional, multiple)</label>
+                <input type="file" name="galleryImages" class="form-control" accept="image/*" multiple />
+            </div>
+            <div class="form-group">
+                <label asp-for="BookNowUrl" class="control-label"></label>
+                <input asp-for="BookNowUrl" class="form-control" placeholder="e.g., /book-now or https://..." />
+                <span asp-validation-for="BookNowUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DetailedDescription" class="control-label"></label>
+                <textarea asp-for="DetailedDescription" class="form-control" rows="5" placeholder="Detailed description of the package..."></textarea>
+                <span asp-validation-for="DetailedDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BestTimeToVisit" class="control-label"></label>
+                <input asp-for="BestTimeToVisit" class="form-control" placeholder="e.g., October to March: Pleasant weather..." />
+                <span asp-validation-for="BestTimeToVisit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Duration" class="control-label"></label>
+                <input asp-for="Duration" class="form-control" placeholder="e.g., Full Day (10-12 Hours)" />
+                <span asp-validation-for="Duration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LocationName" class="control-label"></label>
+                <input asp-for="LocationName" class="form-control" placeholder="e.g., Apollo Bunder, Mumbai, Maharashtra" />
+                <span asp-validation-for="LocationName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Timings" class="control-label"></label>
+                <input asp-for="Timings" class="form-control" placeholder="e.g., Daily Departures at 8:00 AM" />
+                <span asp-validation-for="Timings" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EntryFee" class="control-label"></label>
+                <input asp-for="EntryFee" class="form-control" placeholder="e.g., Excluded from standard fare" />
+                <span asp-validation-for="EntryFee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MapEmbedUrl" class="control-label">Google Map Embed URL</label>
+                <input asp-for="MapEmbedUrl" class="form-control" placeholder="https://www.google.com/maps/embed?pb=..." />
+                <span asp-validation-for="MapEmbedUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VideoUrl" class="control-label">YouTube Video URL (Watch Video Link)</label>
+                <input asp-for="VideoUrl" class="form-control" placeholder="e.g., https://www.youtube.com/embed/HwybpF54jJg" />
+                <span asp-validation-for="VideoUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Highlights" class="control-label"></label>
+                <textarea asp-for="Highlights" class="form-control" rows="4" placeholder="Enter highlights, one per line..."></textarea>
+                <span asp-validation-for="Highlights" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TravelerTips" class="control-label"></label>
+                <textarea asp-for="TravelerTips" class="form-control" rows="4" placeholder="Enter tips for travelers, one per line..."></textarea>
+                <span asp-validation-for="TravelerTips" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ActivitiesJson" class="control-label">Activities (JSON Format)</label>
+                <textarea asp-for="ActivitiesJson" class="form-control" rows="4" placeholder='[{"Title":"Photography","Desc":"Capture stunning views...","Icon":"fa-camera"}]'></textarea>
+                <span asp-validation-for="ActivitiesJson" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ItineraryJson" class="control-label">Itinerary Timeline (JSON Format)</label>
+                <textarea asp-for="ItineraryJson" class="form-control" rows="6" placeholder='[{"Time":"08:00 AM - 08:30 AM","Title":"Morning Boarding","Desc":"...","Icon":"fas fa-hourglass-start"}]'></textarea>
+                <span asp-validation-for="ItineraryJson" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Rating" class="control-label"></label>
+                <input asp-for="Rating" class="form-control" type="number" step="0.1" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReviewsCount" class="control-label"></label>
+                <input asp-for="ReviewsCount" class="form-control" type="number" />
+                <span asp-validation-for="ReviewsCount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SortOrder" class="control-label"></label>
+                <input asp-for="SortOrder" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Status" /> @Html.DisplayNameFor(model => model.Status)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.GalleryImages))
+{
+    <hr />
+    <h4>Current Gallery Images</h4>
+    <div class="row mt-3">
+        @foreach (var img in Model.GalleryImages.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            <div class="col-md-3 mb-3 text-center">
+                <div class="card p-2" style="border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <img src="@img" class="card-img-top" style="height: 120px; object-fit: cover; border-radius: 8px;" />
+                    <div class="card-body p-2 text-center">
+                        <form asp-action="DeleteGalleryImage" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="imagePath" value="@img" />
+                            <button type="submit" class="btn btn-danger btn-sm btn-block mt-2" onclick="return confirm('Are you sure you want to delete this gallery image?');">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,199 @@
+﻿
+@model FossTech.Controllers.BuyNowController.APaymentOptions
+@{
+    ViewData["Title"] = "Payment Options";
+}
+<div class="container">
+    <div class="row mt-5 mb-5">
+        <div class="col-md-6 offset-md-2">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Payment Option</h4>
+                    <form class="form" asp-action="PaymentOptions" method="post">
+                        <input type="hidden" asp-for="AddressId" />
+                        <input type="hidden" asp-for="ProductId" />
+                        <input type="hidden" asp-for="Qty" />
+                        <input type="hidden" asp-for="CouponCode" />
+                        <input type="hidden" asp-for="VariantId" />
+                        <div class="form-check mt-2 mb-2">
+                            <label class="form-check-label">
+                                <input type="radio" value="payOnline" asp-for="PaymentOption" class="form-check-input"> Pay Online
+                            </label>
+                        </div>
+
+                        <div class="form-check mt-2 mb-2">
+                            <label class="form-check-label">
+                                <input type="radio" value="cashOnDelivery" asp-for="PaymentOption" class="form-check-input"> Cash On Delivery
+                            </label>
+                        </div>
+                        <div asp-validation-summary="All" class="text-danger text-danger mb-2 mt-2"></div>
+                        <div id="slectPaymentOption" class="text-danger mb-2 mt-2" style="display: none">
+                            Please Select Payment option.
+                        </div>
+                        <button id="confirmOrder" type="submit" class="btn btn-primary btn-block">Confirm Order</button>
+                    </form>
+                </div>
+                <div class="col-md-12 mt-5">
+                    <div class="coupon-accordion">
+                        <h3>Have a coupon? <span id="showcoupon" class="coupon">Click here to enter your code</span></h3>
+                        <div id="checkout-coupon" class="coupon-content" style="display: none;">
+                            <div class="coupon-info">
+                                <form asp-action="PaymentOptions" method="get" id="applyCouponForm">
+                                    <input type="hidden" asp-for="AddressId" />
+                                    <input type="hidden" asp-for="ProductId" />
+                                    <input type="hidden" asp-for="Qty" />
+                                    <input type="hidden" asp-for="VariantId" />
+                                    <p class="checkout-coupon">
+                                        <input type="text" asp-for="CouponCode" id="couponCode1" placeholder="Coupon code">
+                                        <button id="applyCoupon" value="Apply coupon" name="apply_coupon" class="button-apply-coupon" type="submit">Apply coupon</button>
+                                    </p>
+                                    <p class="" id="coponError"></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card" style="">
+                <div class="card-body m-auto">
+                    <h5 class="card-title text-center text-primary">Order Summary</h5>
+                    <hr />
+                    <table class="order-summary table table-responsive">
+                        <tr>
+                            <th>Items:</th>
+                            <td> <span class="float-right"><span style="font-family: Arial, sans-serif;">₹</span> @ViewBag.items</span></td>
+                        </tr>
+                        <tr>
+                            <th>Delivery:</th>
+                            <td><span class="float-right"><span style="font-family: Arial, sans-serif;">₹</span> @ViewBag.delivery</span></td>
+                        </tr>
+                        <tr>
+                            <th>Total:</th>
+                            <td><span class="float-right"><span style="font-family: Arial, sans-serif;">₹</span> @ViewBag.subtotal</span></td>
+                        </tr>
+                        <tr>
+                            <th class="@(ViewBag.coupon > 0 ? "text-success" : "")">Promotion Applied:</th>
+                            <td class="@(ViewBag.coupon > 0 ? "text-success" : "")"><span class="float-right"><span style="font-family: Arial, sans-serif;">₹</span> @ViewBag.coupon</span></td>
+                        </tr>
+
+                        <tr class="mt-4">
+                            <th><h5 class="text-primary">Order Total:</h5></th>
+                            <td><h5 class="text-primary"><span class=""><span style="font-family: Arial, sans-serif;">₹</span> @ViewBag.ordertotal</span></h5></td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        var options = {
+            "key": "@Html.DisplayFor(model => model.razorpayKey)", // Enter the Key ID generated from the Dashboard
+            "amount": "@Html.DisplayFor(model => model.amount)", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+            "currency": "@Html.DisplayFor(model => model.currency)",
+            "name": "@Html.DisplayFor(model => model.name)",
+
+            "order_id": "@Html.DisplayFor(model => model.orderId)",
+            "handler": function (response) {
+
+                console.log(response)
+
+                document.getElementById('rzp_paymentid').value = response.razorpay_payment_id;
+                document.getElementById('rzp_orderid').value = response.razorpay_order_id;
+                document.getElementById('rzp-paymentresponse').click();
+            },
+            "prefill": {
+                "name": "@Html.DisplayFor(model => model.name)",
+                "email": "@Html.DisplayFor(model => model.email)",
+                "contact": "@Model.contactNumber?.Replace("+", "")"
+            },
+
+            "theme": {
+                "color": "#F37254"
+            }
+        };
+        var rzp1 = new Razorpay(options);
+
+        document.getElementById('confirmOrder').onclick = function (e) {
+            if (!$("input[name='PaymentOption']").is(':checked')) {
+                $("#slectPaymentOption").show();
+                e.preventDefault();
+            }
+            else {
+                if ($('input[name=PaymentOption]:checked').val() == "payOnline") {
+                    rzp1.open();
+                    e.preventDefault();
+                } else {
+                    $("#confirmOrder").submit();
+                }
+            }
+        }
+        $("#applyCoupon").click((e) => {
+            var couponCode = $("#couponCode1").val();
+            if (couponCode == "") {
+                //$("#coponError").removeAttr('class');
+                //$("#coponError").attr('class', '');
+                //$('#coponError')[0].className = '';
+
+                $("#coponError").addClass("text-danger")
+                $("#coponError").text("Please enter Coupon Code.")
+            } else {
+                $("#coponError").text("loading...")
+                $.ajax({
+                    url: "/Products/CouponCheck",
+                    data: {
+                        CouponCode: couponCode.trim()
+                    },
+                    success: function (data) {
+                        if (data == true) {
+                            //alert("coupon code works.");
+                            $("#applyCouponForm").submit();
+                        }
+                        else {
+
+                            $("#coponError").addClass("text-danger")
+                            $("#coponError").text("Invalid coupon code.")
+                        }
+                    }
+                });
+            }
+            e.preventDefault();
+        })
+    </script>
+    <script>
+        /*--
+showcoupon toggle function
+--------------------------*/
+        $('#showcoupon').on('click', function () {
+            $('#checkout-coupon').slideToggle(500);
+        });
+    </script>
+
+}
+
+
+@using (Html.BeginForm("Complete", "BuyNow"))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.Hidden("rzp_paymentid")
+    @Html.Hidden("rzp_orderid")
+    @Html.Hidden("rzp_orderid")
+    <input type="hidden" name="productId" value="@Model.ProductId" />
+    <input type="hidden" name="qty" value="@Model.Qty" />
+    <input type="hidden" name="addressId" value="@Model.AddressId" />
+    <input type="hidden" name="variantId" value="@Model.VariantId" />
+    <button type="submit" id="rzp-paymentresponse" class="btn btn-primary" hidden>Submit</button>
+}
+
+

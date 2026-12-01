@@ -1,0 +1,593 @@
+@model FossTech.Models.Order
+@inject FossTech.Data.ApplicationDbContext _context
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment _env
+@{
+    Layout = null;
+    var logo = _context.Logos.FirstOrDefault();
+    string logoUrl = !string.IsNullOrEmpty(logo?.HeaderLogo) 
+        ? logo.HeaderLogo 
+        : "/img/Logos/3969adf5-c014-444d-9fc7-98bfaf42d003.png";
+
+    // Read logo file from disk and convert to Base64 so it ALWAYS renders in PDF and Canvas without CORS/network issues
+    string logoBase64 = null;
+    try
+    {
+        string relPath = logoUrl.TrimStart('~', '/').Replace('/', System.IO.Path.DirectorySeparatorChar);
+        string fullPath = System.IO.Path.Combine(_env.WebRootPath, relPath);
+        if (!System.IO.File.Exists(fullPath))
+        {
+            fullPath = System.IO.Path.Combine(_env.WebRootPath, "img", "Logos", "3969adf5-c014-444d-9fc7-98bfaf42d003.png");
+        }
+        if (System.IO.File.Exists(fullPath))
+        {
+            byte[] bytes = System.IO.File.ReadAllBytes(fullPath);
+            string ext = System.IO.Path.GetExtension(fullPath).ToLower().TrimStart('.');
+            if (ext == "jpg") ext = "jpeg";
+            logoBase64 = $"data:image/{ext};base64,{Convert.ToBase64String(bytes)}";
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("Error reading logo for ticket base64: " + ex.Message);
+    }
+    string finalLogoSrc = !string.IsNullOrEmpty(logoBase64) ? logoBase64 : Url.Content(logoUrl);
+
+    // Support query parameters for custom ticket generation / overrides
+    string qDate = Context.Request.Query["date"].ToString();
+    string qPickup = Context.Request.Query["pickup"].ToString();
+    string qName = Context.Request.Query["name"].ToString();
+    string qMobile = Context.Request.Query["mobile"].ToString();
+    string qSeats = Context.Request.Query["seats"].ToString();
+    string qPayment = Context.Request.Query["payment"].ToString();
+    string qAmount = Context.Request.Query["amount"].ToString();
+
+    // 1. Date (dd/MM/yyyy)
+    string displayDate = !string.IsNullOrWhiteSpace(qDate)
+        ? qDate
+        : (Model != null && Model.TravelDate != DateTime.MinValue 
+            ? Model.TravelDate.ToString("dd/MM/yyyy") 
+            : (Model != null && Model.CreatedAt != DateTime.MinValue ? Model.CreatedAt.ToString("dd/MM/yyyy") : "19/11/2026"));
+
+    // 2. Pickup (Location, Area)
+    string pickupDisplay;
+    if (!string.IsNullOrWhiteSpace(qPickup))
+    {
+        pickupDisplay = qPickup;
+    }
+    else if (Model != null && !string.IsNullOrWhiteSpace(Model.Location) && !string.IsNullOrWhiteSpace(Model.Area))
+    {
+        pickupDisplay = Model.Location.Contains(Model.Area, StringComparison.OrdinalIgnoreCase)
+            ? Model.Location
+            : $"{Model.Location}, {Model.Area}";
+    }
+    else if (Model != null && !string.IsNullOrWhiteSpace(Model.Location))
+    {
+        pickupDisplay = Model.Location;
+    }
+    else if (Model != null && !string.IsNullOrWhiteSpace(Model.Area))
+    {
+        pickupDisplay = Model.Area;
+    }
+    else
+    {
+        pickupDisplay = "Gurudev Hotel, Kalyan West";
+    }
+
+    // 3. Name
+    string displayName = !string.IsNullOrWhiteSpace(qName)
+        ? qName
+        : (!string.IsNullOrWhiteSpace(Model?.Address?.FullName) ? Model.Address.FullName : "ujwal Patil");
+
+    // 4. Mobile No.
+    string displayMobile = !string.IsNullOrWhiteSpace(qMobile)
+        ? qMobile
+        : (!string.IsNullOrWhiteSpace(Model?.Address?.MobileNumber) ? Model.Address.MobileNumber : "90048 14565 / 9579957251");
+
+    // 5. Seats & Bus Type (e.g. 4 Seat AC)
+    int seatsCount = (Model != null && Model.NumberOfPassengers > 0) ? Model.NumberOfPassengers : 4;
+    string busType = (Model != null && !string.IsNullOrWhiteSpace(Model.BusType)) ? Model.BusType : "AC";
+    string displaySeats = !string.IsNullOrWhiteSpace(qSeats)
+        ? qSeats
+        : $"{seatsCount} Seat {busType}";
+
+    // 6. Payment (Full Payment)
+    string displayPayment;
+    if (!string.IsNullOrWhiteSpace(qPayment))
+    {
+        displayPayment = qPayment.EndsWith("/-") ? qPayment : $"{qPayment}/-";
+    }
+    else if (!string.IsNullOrWhiteSpace(qAmount))
+    {
+        displayPayment = qAmount.EndsWith("/-") ? qAmount : $"{qAmount}/-";
+    }
+    else if (Model != null && Model.Amount > 0)
+    {
+        displayPayment = $"{Model.Amount:0}/-";
+    }
+    else
+    {
+        double pricePerSeat = busType.Equals("Non-AC", StringComparison.OrdinalIgnoreCase) 
+            ? ((Model != null && Model.NonAcPrice > 0) ? Model.NonAcPrice : 250) 
+            : ((Model != null && Model.AcPrice > 0) ? Model.AcPrice : 300);
+        double totalFare = pricePerSeat * seatsCount;
+        displayPayment = totalFare > 0 ? $"{totalFare:0}/-" : (busType.Equals("Non-AC", StringComparison.OrdinalIgnoreCase) ? "250/-" : "300/-");
+    }
+
+    int orderIdVal = Model?.Id ?? 0;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Ticket - @displayName - md.techuzon.com</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 24px 12px;
+            color: #1e293b;
+        }
+
+        .ticket-wrapper {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .ticket-box {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: #ffffff;
+            padding: 18px 16px 14px;
+            text-align: center;
+        }
+
+        .ticket-logo-wrapper {
+            background: #ffffff;
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            max-width: 250px;
+        }
+
+        .ticket-logo {
+            max-height: 65px;
+            max-width: 220px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .ticket-header h1 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .ticket-header p {
+            margin: 3px 0 0;
+            font-size: 12.5px;
+            color: #fecaca;
+        }
+
+        .ticket-body {
+            padding: 14px 18px 18px;
+        }
+
+        .ticket-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+            margin-top: 2px;
+        }
+
+        .ticket-info-table tr {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ticket-info-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .ticket-info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .ticket-info-table td {
+            padding: 7px 6px;
+            vertical-align: middle;
+        }
+
+        .cell-label {
+            width: 125px;
+            min-width: 115px;
+            color: #334155;
+            font-weight: 600;
+            white-space: nowrap;
+            padding-left: 8px !important;
+            font-size: 14px;
+        }
+
+        .cell-label i {
+            width: 18px;
+            color: #d32f2f;
+            margin-right: 5px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .cell-colon {
+            width: 14px;
+            text-align: center;
+            font-weight: 700;
+            color: #64748b;
+            font-size: 14px;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .cell-value {
+            color: #0f172a;
+            font-weight: 600;
+            text-align: left;
+            padding-left: 12px !important;
+            padding-right: 8px !important;
+            font-size: 14.5px;
+            word-break: break-word;
+        }
+
+        .val-payment {
+            color: #15803d;
+            font-weight: 700;
+            font-size: 15.5px;
+        }
+
+        .ticket-notice {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-top: 14px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ticket-notice i {
+            color: #f59e0b;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .ticket-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .ticket-footer .agency-name {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .ticket-footer a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+            padding-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-pdf {
+            background-color: #dc2626;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-pdf:hover {
+            background-color: #b91c1c;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-gallery {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-gallery:hover {
+            background-color: #0369a1;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-print {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .btn-print:hover {
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        @@media (max-width: 600px) {
+            .ticket-header h1 {
+                font-size: 18px;
+            }
+            .ticket-body {
+                padding: 16px 14px 20px;
+            }
+            .ticket-info-table td {
+                padding: 10px 4px;
+                font-size: 13.5px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @@media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .ticket-wrapper {
+                max-width: 100%;
+            }
+            .ticket-box {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+            }
+            .action-buttons {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-wrapper">
+        <div class="ticket-box">
+            <!-- Header -->
+            <div class="ticket-header">
+                <div class="ticket-logo-wrapper">
+                    <img src="@finalLogoSrc" alt="CHALO MUMBAI DARSHAN" class="ticket-logo" crossorigin="anonymous" />
+                </div>
+                <h1>Dev Tours and Travels - Chalo Mumbai Darshan</h1>
+                <p>Official Booking Ticket &bull; md.techuzon.com</p>
+            </div>
+
+            <!-- Ticket Body: EXACT 6 FIELDS ONLY -->
+            <div class="ticket-body">
+                <table class="ticket-info-table">
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-calendar-alt"></i> Date</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value">@displayDate</td>
+                    </tr>
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-map-marker-alt"></i> Pickup</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value">@pickupDisplay</td>
+                    </tr>
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-user"></i> Name</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value"><strong>@displayName</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-phone-alt"></i> Mobile No.</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value">@displayMobile</td>
+                    </tr>
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-bus"></i> Seats</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value"><strong>@displaySeats</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="cell-label"><i class="fas fa-money-bill-wave"></i> Payment</td>
+                        <td class="cell-colon">:</td>
+                        <td class="cell-value val-payment">@displayPayment</td>
+                    </tr>
+                </table>
+
+                <!-- Notice / Important Instructions -->
+                <div class="ticket-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Please arrive at the pickup point 15&ndash;20 minutes before departure time.</span>
+                </div>
+
+                <!-- Footer -->
+                <div class="ticket-footer">
+                    <div>Thank you for choosing <span class="agency-name">Dev Tours and Travels</span>!</div>
+                    <div style="margin-top: 4px; font-weight: 600; color: #1e293b;">
+                        <i class="fas fa-phone-alt text-danger" style="margin-right: 4px; font-size: 11px;"></i>
+                        <a href="tel:+918850680916" style="color: #1e293b; text-decoration: none;">+91 88506 80916</a> &nbsp;|&nbsp; 
+                        <a href="tel:+918097206807" style="color: #1e293b; text-decoration: none;">+91 80972 06807 (Alt)</a>
+                    </div>
+                    <div style="margin-top: 3px;">
+                        Website: <a href="https://md.techuzon.com" target="_blank">md.techuzon.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="downloadPdfBtn" type="button" class="btn btn-pdf">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+            <button id="saveToGalleryBtn" type="button" class="btn btn-gallery">
+                <i class="fas fa-image"></i> Save as Image
+            </button>
+            <button onclick="window.print()" type="button" class="btn btn-print">
+                <i class="fas fa-print"></i> Print Ticket
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadPdfTicket() {
+            var ticketBox = document.querySelector('.ticket-box');
+            var btn = document.getElementById('downloadPdfBtn');
+            var originalText = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+                btn.disabled = true;
+            }
+
+            var orderId = '@orderIdVal';
+            var fullName = '@displayName.Replace("'", "\\'")';
+            var travelDate = '@displayDate.Replace("/", "-")';
+            var safeFullName = fullName.replace(/[^a-zA-Z0-9]/g, '');
+            var safeTravelDate = travelDate.replace(/[^a-zA-Z0-9-]/g, '');
+            var fileName = `MumbaiDarshan-Ticket-${orderId > 0 ? orderId + '-' : ''}${safeFullName}-${safeTravelDate}.pdf`;
+
+            // Wait for all images inside ticketBox to load
+            var imgs = ticketBox.querySelectorAll('img');
+            var promises = Array.from(imgs).map(function (img) {
+                if (img.complete) return Promise.resolve();
+                return new Promise(function (resolve) {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                });
+            });
+
+            Promise.all(promises).then(function () {
+                if (typeof html2pdf !== 'undefined') {
+                    var opt = {
+                        margin: [8, 8, 8, 8],
+                        filename: fileName,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: {
+                            scale: 2,
+                            useCORS: true,
+                            allowTaint: true,
+                            logging: false,
+                            backgroundColor: '#ffffff',
+                            scrollX: 0,
+                            scrollY: 0
+                        },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                    };
+                    return html2pdf().set(opt).from(ticketBox).save();
+                } else {
+                    window.print();
+                    return Promise.resolve();
+                }
+            }).then(function () {
+                if (btn) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            }).catch(function (err) {
+                console.error("PDF generation failed:", err);
+                if (btn) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+                window.print();
+            });
+        }
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', downloadPdfTicket);
+
+        document.getElementById('saveToGalleryBtn').addEventListener('click', function () {
+            var ticketBox = document.querySelector('.ticket-box');
+            var btn = this;
+            var originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            btn.disabled = true;
+
+            var fullName = '@displayName.Replace("'", "\\'")';
+            var travelDate = '@displayDate.Replace("/", "-")';
+            var safeFullName = fullName.replace(/[^a-zA-Z0-9]/g, '');
+            var safeTravelDate = travelDate.replace(/[^a-zA-Z0-9-]/g, '');
+            var fileName = `MumbaiDarshan-Ticket-${safeFullName}-${safeTravelDate}.png`;
+
+            html2canvas(ticketBox, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' }).then(function (canvas) {
+                var link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(function (err) {
+                console.error("html2canvas error:", err);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                alert("Could not save ticket as image. You can use Print Ticket or Download PDF instead.");
+            });
+        });
+
+        // Auto download if opened with ?downloadPdf=true or ?autoDownload=1
+        window.addEventListener('load', function () {
+            var urlParams = new URLSearchParams(window.location.search);
+            var shouldAutoDownload = urlParams.get('downloadPdf') === 'true' || 
+                                     urlParams.get('autoDownload') === '1' || 
+                                     '@(ViewBag.AutoDownloadPdf ?? false)'.toLowerCase() === 'true';
+            if (shouldAutoDownload) {
+                setTimeout(downloadPdfTicket, 600);
+            }
+        });
+    </script>
+</body>
+</html>

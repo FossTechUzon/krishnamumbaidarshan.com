@@ -1,0 +1,996 @@
+@model FossTech.ViewModels.NavViewModel
+
+<style>
+    /* ============================================
+       HERITAGE MUMBAI LANDMARKS FOOTER (HIGH CONTRAST & VISIBILITY)
+       ============================================ */
+    .footer-heritage {
+        background-color: #fbf7f0 !important;
+        position: relative;
+        color: #1e293b !important;
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        overflow: hidden;
+        border-top: 2px solid #e5d8c5;
+    }
+
+    /* Top Section */
+    .footer-top-wrap {
+        padding: 55px 0 30px;
+    }
+
+    .footer-logo-img {
+        max-width: 190px;
+        height: auto;
+        display: block;
+        margin-bottom: 16px;
+    }
+
+    .footer-brand-title {
+        font-size: 24px !important;
+        font-weight: 800 !important;
+        color: #8e3b2e !important;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .footer-heritage .footer-brand-desc,
+    .footer-brand-desc {
+        color: #334155 !important;
+        font-size: 14.5px !important;
+        line-height: 1.75 !important;
+        margin-bottom: 0;
+        max-width: 500px;
+        font-weight: 500 !important;
+    }
+
+    /* Newsletter Box */
+    .footer-newsletter-card {
+        background: transparent;
+    }
+
+    .footer-heritage .footer-newsletter-title,
+    .footer-newsletter-title {
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        color: #0b1f2e !important;
+        margin-bottom: 14px;
+        letter-spacing: 0.3px;
+    }
+
+    .footer-newsletter-form {
+        display: flex;
+        gap: 0;
+        margin-bottom: 12px;
+        max-width: 440px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .footer-newsletter-input {
+        flex: 1;
+        padding: 13px 18px;
+        font-size: 14px !important;
+        border: 1.5px solid #cbd5e1;
+        border-right: none;
+        border-radius: 6px 0 0 6px;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-weight: 500 !important;
+        outline: none;
+        transition: border-color 0.2s ease;
+    }
+
+    .footer-newsletter-input:focus {
+        border-color: #8e3b2e;
+    }
+
+    .footer-newsletter-btn {
+        background: linear-gradient(135deg, #a84332 0%, #8e3b2e 100%) !important;
+        color: #ffffff !important;
+        border: none;
+        padding: 13px 26px;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        border-radius: 0 6px 6px 0;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-newsletter-btn:hover {
+        background: linear-gradient(135deg, #8e3b2e 0%, #6e271b 100%) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(142, 59, 46, 0.35);
+    }
+
+    .footer-heritage .footer-newsletter-sub,
+    .footer-newsletter-sub {
+        font-size: 13px !important;
+        color: #475569 !important;
+        line-height: 1.6 !important;
+        margin: 0;
+        max-width: 440px;
+        font-weight: 500 !important;
+    }
+
+    /* Divider Line */
+    .footer-inner-divider {
+        height: 1.5px;
+        background-color: #e5d8c5;
+        margin: 25px 0 40px;
+    }
+
+    /* Links Columns */
+    .footer-links-wrap {
+        padding-bottom: 12px;
+    }
+
+    .footer-heritage .footer-col-title,
+    .footer-col-title {
+        font-size: 17.5px !important;
+        font-weight: 800 !important;
+        color: #0b1f2e !important;
+        margin-bottom: 20px;
+        letter-spacing: 0.4px;
+        display: inline-block;
+        position: relative;
+        padding-bottom: 8px;
+    }
+
+    .footer-heritage .footer-col-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 32px;
+        height: 3px;
+        background: #8e3b2e;
+        border-radius: 2px;
+    }
+
+    .footer-nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-nav-list li {
+        margin-bottom: 11px;
+    }
+
+    .footer-heritage .footer-nav-list li a,
+    .footer-nav-list li a {
+        color: #334155 !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        transition: all 0.22s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .footer-heritage .footer-nav-list li a:hover,
+    .footer-nav-list li a:hover {
+        color: #8e3b2e !important;
+        transform: translateX(4px);
+    }
+
+    /* Contact Details */
+    .footer-contact-info {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 10px;
+    }
+
+    .footer-contact-info li {
+        margin-bottom: 12px;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: #334155 !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .footer-contact-info li i {
+        color: #8e3b2e !important;
+        font-size: 14px;
+        width: 20px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .footer-heritage .footer-contact-info li a,
+    .footer-contact-info li a {
+        color: #334155 !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+
+    .footer-heritage .footer-contact-info li a:hover,
+    .footer-contact-info li a:hover {
+        color: #8e3b2e !important;
+    }
+
+    /* Social Media Icons - Round Terracotta */
+    .footer-social-circle-list {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    .footer-social-circle-list a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: #ffffff !important;
+        color: #8e3b2e !important;
+        border: 1.5px solid #d8cbba !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        text-decoration: none !important;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .footer-social-circle-list a:hover {
+        background: #8e3b2e !important;
+        color: #ffffff !important;
+        border-color: #8e3b2e !important;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 14px rgba(142, 59, 46, 0.3);
+    }
+
+    /* Copyright Text Center */
+    .footer-heritage .footer-center-copyright,
+    .footer-center-copyright {
+        text-align: center;
+        padding: 22px 0 18px;
+        color: #475569 !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+    }
+
+    .footer-heritage .footer-center-copyright a,
+    .footer-center-copyright a {
+        color: #8e3b2e !important;
+        text-decoration: none !important;
+        font-weight: 700 !important;
+    }
+
+    /* ============================================
+       MUMBAI LANDMARKS SKYLINE PANORAMA
+       ============================================ */
+    .mumbai-skyline-wrapper {
+        position: relative;
+        width: 100%;
+        line-height: 0;
+        background-color: #fbf7f0;
+        overflow: hidden;
+        margin-top: 0;
+    }
+
+    .mumbai-skyline-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: 220px;
+        object-fit: cover;
+        object-position: bottom center;
+    }
+
+    .mumbai-skyline-base {
+        width: 100%;
+        height: 16px;
+        background-color: #8e3b2e;
+    }
+
+    /* Floating WhatsApp & Call Buttons */
+    .float {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        color: #25d366;
+        border-radius: 50px;
+        text-align: center;
+        z-index: 10000;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+    }
+    .float:hover {
+        transform: scale(1.08);
+    }
+
+    .float1 {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #8e3b2e;
+        color: #ffffff !important;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 10000;
+        box-shadow: 0 4px 16px rgba(142, 59, 46, 0.4);
+        text-decoration: none !important;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .float1:hover {
+        background: #752e23;
+        transform: scale(1.08);
+        color: #ffffff !important;
+    }
+
+    /* Mobile Bottom Navbar */
+    .mobile-bottom-navbar {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+        z-index: 10000;
+        padding: 6px 0;
+    }
+
+    .mobile-bottom-navbar .nav-items {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-bottom-navbar .nav-item { flex: 1; text-align: center; }
+
+    .mobile-bottom-navbar .nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        color: #2c1810;
+        padding: 6px 4px;
+        transition: all 0.25s ease;
+        border-radius: 6px;
+    }
+
+    .mobile-bottom-navbar .nav-link:hover,
+    .mobile-bottom-navbar .nav-link:active {
+        background-color: #fbf7f0;
+        color: #8e3b2e;
+    }
+
+    .mobile-bottom-navbar .nav-link i { font-size: 18px; margin-bottom: 3px; }
+    .mobile-bottom-navbar .nav-link span { font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .mobile-bottom-navbar .nav-link.whatsapp { color: #25d366; }
+    .mobile-bottom-navbar .nav-link.book-now { color: #8e3b2e; }
+    .mobile-bottom-navbar .nav-link.contact { color: #2c1810; }
+
+    @@media (max-width: 768px) {
+        .mobile-bottom-navbar { display: block; }
+        #main { padding-bottom: 65px; }
+        .float, .float1 { display: none; }
+
+        .footer-top-wrap {
+            padding: 35px 0 20px;
+        }
+
+        .mumbai-skyline-wrapper {
+            margin-top: -6px !important;
+        }
+
+        .mumbai-skyline-svg {
+            min-height: 0 !important;
+            height: auto !important;
+            max-height: 120px !important;
+        }
+
+        .footer-newsletter-form {
+            max-width: 100%;
+        }
+
+        .footer-links-wrap {
+            padding-bottom: 0 !important;
+        }
+
+        /* Stack footer columns vertically on mobile */
+        .footer-links-wrap .row > div {
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 22px !important;
+        }
+
+        .footer-links-wrap .row > div:last-child {
+            margin-bottom: 6px !important;
+        }
+
+        .footer-links-wrap .col-6 {
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+        }
+
+        .footer-col-title {
+            margin-bottom: 14px !important;
+        }
+    }
+
+    @@media (min-width: 769px) {
+        .mobile-bottom-navbar { display: none !important; }
+    }
+</style>
+
+<!-- ========== HERITAGE MUMBAI FOOTER ========== -->
+<footer class="footer-heritage">
+    <div class="container">
+        <!-- Top Section: Brand Info + Newsletter -->
+        <div class="footer-top-wrap">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-12 mb-4 mb-lg-0">
+                    <a asp-controller="Home" asp-action="Index">
+                        @if (!string.IsNullOrEmpty(Model.Logo?.HeaderLogo))
+                        {
+                            <img src="@Url.Content(Model.Logo.HeaderLogo)" alt="@Model.BusinessProfile?.BusinessName" class="footer-logo-img" />
+                        }
+                        else if (!string.IsNullOrEmpty(Model.Logo?.FooterLogo))
+                        {
+                            <img src="@Url.Content(Model.Logo.FooterLogo)" alt="@Model.BusinessProfile?.BusinessName" class="footer-logo-img" />
+                        }
+                        else
+                        {
+                            <h3 class="footer-brand-title"> CHALO MUMBAI </h3>
+                        }
+                    </a>
+                    <p class="footer-brand-desc">
+                         CHALO MUMBAI  is where heritage meets comfort. Experience the timeless charm of Mumbai with curated sightseeing bus tours that celebrate the city's rich history, iconic landmarks, and vibrant seaside spirit.
+                    </p>
+                </div>
+
+                <div class="col-lg-6 col-12">
+                    <div class="footer-newsletter-card ms-lg-auto" style="max-width: 440px;">
+                        <div class="footer-newsletter-title">Newsletter</div>
+                        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!');">
+                            <input type="email" class="footer-newsletter-input" placeholder="Enter email address" required />
+                            <button type="submit" class="footer-newsletter-btn">Submit</button>
+                        </form>
+                        <p class="footer-newsletter-sub">
+                            Stay connected with Mumbai tours & travel updates. Get special offers, festive discounts, and sightseeing stories from our city guides.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-inner-divider"></div>
+
+        <!-- Middle Section: 4 Link Columns -->
+        <div class="footer-links-wrap">
+            <div class="row">
+                <!-- Col 1: Quick Links -->
+                <div class="col-lg-3 col-md-6 col-6 mb-4 mb-lg-0">
+                    <div class="footer-col-title">Quick Links</div>
+                    <ul class="footer-nav-list">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a href="/TravelRoutes">Tour Packages</a></li>
+                        <li><a href="/OurStory">About Us</a></li>
+                        <li><a href="/Gallery">Gallery</a></li>
+                        <li><a href="/FAQs">FAQs</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 2: Pickup Points -->
+                <div class="col-lg-3 col-md-6 col-6 mb-4 mb-lg-0">
+                    <div class="footer-col-title">Pickup Points</div>
+                    <ul class="footer-nav-list">
+                        @if (Model.TravelRoutes != null && Model.TravelRoutes.Any())
+                        {
+                            @foreach (var item in Model.TravelRoutes.Take(6))
+                            {
+                                <li>
+                                    <a asp-controller="TravelRoutes" asp-action="Details"
+                                       asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                        @item.Name
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li><a href="/TravelRoutes">Dadar (Swami Narayan)</a></li>
+                            <li><a href="/TravelRoutes">Borivali (National Park)</a></li>
+                            <li><a href="/TravelRoutes">Andheri (Highway Hub)</a></li>
+                            <li><a href="/TravelRoutes">CST / Fort (GPO)</a></li>
+                            <li><a href="/TravelRoutes">Thane (Teen Hath Naka)</a></li>
+                            <li><a href="/TravelRoutes">Vashi (Old Toll Naka)</a></li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Col 3: Company Links / Top Places -->
+                <div class="col-lg-3 col-md-6 col-6 mb-4 mb-lg-0">
+                    <div class="footer-col-title">Company Links</div>
+                    <ul class="footer-nav-list">
+                        @if (Model.Pages != null && Model.Pages.Any())
+                        {
+                            @foreach (var item in Model.Pages.Take(6))
+                            {
+                                <li>
+                                    <a asp-controller="Page" asp-action="Details" asp-route-slug="@item.Slug">@item.Name</a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li><a href="/Page/terms-and-conditions">Terms & Conditions</a></li>
+                            <li><a href="/Page/privacy-policy">Privacy Policy</a></li>
+                            <li><a href="/FAQs">Help & Support</a></li>
+                            <li><a href="/Places">Explore Places</a></li>
+                            <li><a href="/Careers">Careers</a></li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Col 4: Connect With Us -->
+                <div class="col-lg-3 col-md-6 col-6 mb-4 mb-lg-0">
+                    <div class="footer-col-title">Connect With Us</div>
+                    <ul class="footer-contact-info">
+                        @if (!string.IsNullOrEmpty(Model.BusinessProfile?.EmailAddress))
+                        {
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:@Model.BusinessProfile.EmailAddress">@Model.BusinessProfile.EmailAddress</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>info@md.techuzon.com</span>
+                            </li>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.BusinessProfile?.RegisteredContactNumber))
+                        {
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <a href="tel:@Model.BusinessProfile.RegisteredContactNumber">@Model.BusinessProfile.RegisteredContactNumber</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+91 80972 06807</span>
+                            </li>
+                        }
+
+                        @{
+                            var altFooterPhone = !string.IsNullOrWhiteSpace(Model.BusinessProfile?.AlternateContactNumber)
+                                ? Model.BusinessProfile.AlternateContactNumber
+                                : (!string.IsNullOrWhiteSpace(Model.Contact?.AlternetPhone)
+                                    ? Model.Contact.AlternetPhone
+                                    : Model.BusinessProfile?.DisplayContact1);
+                        }
+                        @if (!string.IsNullOrEmpty(altFooterPhone))
+                        {
+                            <li>
+                                <i class="fas fa-mobile-alt"></i>
+                                <a href="tel:@altFooterPhone">@altFooterPhone <span style="font-size: 11px; opacity: 0.85;">(Alt)</span></a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Social Icons (Round Terracotta) -->
+                    @if (Model.BusinessProfile != null)
+                    {
+                        <div class="footer-social-circle-list">
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile.FacebookPageURL))
+                            {
+                                <a href="@Model.BusinessProfile.FacebookPageURL" target="_blank" rel="noopener noreferrer" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile.InstagramPageURL))
+                            {
+                                <a href="@Model.BusinessProfile.InstagramPageURL" target="_blank" rel="noopener noreferrer" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile.TwitterURL))
+                            {
+                                <a href="@Model.BusinessProfile.TwitterURL" target="_blank" rel="noopener noreferrer" title="Twitter / X">
+                                    <i class="fab fa-x-twitter"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile.YoutubeURL))
+                            {
+                                <a href="@Model.BusinessProfile.YoutubeURL" target="_blank" rel="noopener noreferrer" title="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.BusinessProfile.WhatsAppForBusinessNumber))
+                            {
+                                <a href="https://wa.me/@Model.BusinessProfile.WhatsAppForBusinessNumber" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+       
+    </div>
+
+    <!-- =======================================================
+         MUMBAI FAMOUS PLACES PANORAMIC SKYLINE VECTOR ILLUSTRATION
+         Featuring: Gateway of India, The Taj Mahal Palace, CST Terminus,
+         Rajabai Clock Tower, Bandra-Worli Sea Link, BMC Headquarters
+         ======================================================= -->
+    <div class="mumbai-skyline-wrapper">
+        <svg class="mumbai-skyline-svg" viewBox="0 25 1600 255" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+            <defs>
+                <!-- Sandstone gradient for Gateway of India -->
+                <linearGradient id="sandstoneGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e8bf83"/>
+                    <stop offset="100%" stop-color="#b68853"/>
+                </linearGradient>
+                <linearGradient id="tajRedGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d65745"/>
+                    <stop offset="100%" stop-color="#9a3224"/>
+                </linearGradient>
+                <linearGradient id="tajWallGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e6cca6"/>
+                    <stop offset="100%" stop-color="#caa475"/>
+                </linearGradient>
+                <linearGradient id="cstGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#df8e77"/>
+                    <stop offset="100%" stop-color="#b45a44"/>
+                </linearGradient>
+                <linearGradient id="clockTowerGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e9c88c"/>
+                    <stop offset="100%" stop-color="#b58d4a"/>
+                </linearGradient>
+                <linearGradient id="seaLinkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bf4e3b"/>
+                    <stop offset="100%" stop-color="#782417"/>
+                </linearGradient>
+                <linearGradient id="bmcGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#caa47a"/>
+                    <stop offset="100%" stop-color="#987046"/>
+                </linearGradient>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7ab7c7"/>
+                    <stop offset="100%" stop-color="#5a97a8"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Ground Base Baseline -->
+            <rect x="0" y="270" width="1600" height="10" fill="#8e3b2e" />
+
+            <!-- 1. GATEWAY OF INDIA (Left side: x: 30 to 260) -->
+            <g id="gateway-of-india">
+                <!-- Gateway Base -->
+                <rect x="30" y="220" width="220" height="50" fill="#9c7042" />
+                <rect x="25" y="210" width="230" height="10" fill="#b98a56" />
+
+                <!-- Left Tower -->
+                <rect x="30" y="110" width="48" height="100" fill="url(#sandstoneGrad)" stroke="#744e26" stroke-width="1.5" />
+                <rect x="26" y="100" width="56" height="10" fill="#b98a56" />
+                <!-- Left Minaret / Dome -->
+                <path d="M 40 100 Q 54 60 68 100 Z" fill="#9c7042" stroke="#744e26" stroke-width="1.5" />
+                <line x1="54" y1="60" x2="54" y2="48" stroke="#744e26" stroke-width="2" />
+                <circle cx="54" cy="46" r="3" fill="#e8bf83" />
+
+                <!-- Right Tower -->
+                <rect x="202" y="110" width="48" height="100" fill="url(#sandstoneGrad)" stroke="#744e26" stroke-width="1.5" />
+                <rect x="198" y="100" width="56" height="10" fill="#b98a56" />
+                <!-- Right Minaret / Dome -->
+                <path d="M 212 100 Q 226 60 240 100 Z" fill="#9c7042" stroke="#744e26" stroke-width="1.5" />
+                <line x1="226" y1="60" x2="226" y2="48" stroke="#744e26" stroke-width="2" />
+                <circle cx="226" cy="46" r="3" fill="#e8bf83" />
+
+                <!-- Central Structure -->
+                <rect x="78" y="125" width="124" height="85" fill="url(#sandstoneGrad)" stroke="#744e26" stroke-width="1.5" />
+                <!-- Top Decorative Frieze -->
+                <rect x="70" y="110" width="140" height="15" fill="#a47647" />
+                <path d="M 70 110 L 80 95 L 200 95 L 210 110 Z" fill="#cda36e" stroke="#744e26" stroke-width="1.5" />
+                <!-- 5 Mini Top Domes on Gateway -->
+                <path d="M 85 95 Q 92 80 100 95 Z" fill="#9c7042" />
+                <path d="M 110 95 Q 118 78 125 95 Z" fill="#9c7042" />
+                <path d="M 133 95 Q 140 75 147 95 Z" fill="#9c7042" />
+                <path d="M 155 95 Q 162 78 170 95 Z" fill="#9c7042" />
+                <path d="M 180 95 Q 188 80 195 95 Z" fill="#9c7042" />
+
+                <!-- Grand Central Arch -->
+                <path d="M 102 270 L 102 185 Q 140 135 178 185 L 178 270 Z" fill="#fbf7f0" stroke="#744e26" stroke-width="2.5" />
+                <!-- Side Arches -->
+                <path d="M 46 250 L 46 220 Q 54 205 62 220 L 62 250 Z" fill="#fbf7f0" stroke="#744e26" stroke-width="1.5" />
+                <path d="M 218 250 L 218 220 Q 226 205 234 220 L 234 250 Z" fill="#fbf7f0" stroke="#744e26" stroke-width="1.5" />
+
+                <!-- Architectural Details -->
+                <rect x="42" y="130" width="24" height="40" fill="#9c7042" rx="3" />
+                <rect x="214" y="130" width="24" height="40" fill="#9c7042" rx="3" />
+                <circle cx="140" cy="148" r="7" fill="#8e3b2e" />
+            </g>
+
+            <!-- 2. THE TAJ MAHAL PALACE HOTEL (x: 260 to 550) -->
+            <g id="taj-mahal-palace">
+                <!-- Wing Buildings Left and Right -->
+                <rect x="260" y="130" width="130" height="140" fill="url(#tajWallGrad)" stroke="#5c361c" stroke-width="1.5" />
+                <rect x="410" y="130" width="130" height="140" fill="url(#tajWallGrad)" stroke="#5c361c" stroke-width="1.5" />
+
+                <!-- Central Main Tower Body -->
+                <rect x="375" y="100" width="70" height="170" fill="url(#tajWallGrad)" stroke="#5c361c" stroke-width="1.5" />
+
+                <!-- Iconic Red Central Dome -->
+                <path d="M 370 100 Q 410 15 450 100 Z" fill="url(#tajRedGrad)" stroke="#4d160f" stroke-width="2" />
+                <!-- Dome Finial/Spire -->
+                <line x1="410" y1="18" x2="410" y2="4" stroke="#e8bf83" stroke-width="2.5" />
+                <circle cx="410" cy="3" r="3" fill="#e8bf83" />
+
+                <!-- Corner Domes (Side Onion Domes) -->
+                <path d="M 265 130 Q 280 90 295 130 Z" fill="url(#tajRedGrad)" stroke="#4d160f" stroke-width="1.5" />
+                <path d="M 505 130 Q 520 90 535 130 Z" fill="url(#tajRedGrad)" stroke="#4d160f" stroke-width="1.5" />
+
+                <!-- Intricate Windows Grid -->
+                @for (int row = 0; row < 5; row++)
+                {
+                    int yPos = 142 + (row * 24);
+                    <!-- Left Windows -->
+                    <rect x="272" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                    <rect x="296" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                    <rect x="320" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                    <rect x="344" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+
+                    <!-- Center Windows -->
+                    <rect x="384" y="@yPos" width="18" height="16" fill="#8e3b2e" rx="3"/>
+                    <rect x="418" y="@yPos" width="18" height="16" fill="#8e3b2e" rx="3"/>
+
+                    <!-- Right Windows -->
+                    <rect x="460" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                    <rect x="484" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                    <rect x="508" y="@yPos" width="14" height="15" fill="#8a5327" rx="2"/>
+                }
+
+                <!-- Ground Floor Arches -->
+                <path d="M 265 270 L 265 255 Q 275 245 285 255 L 285 270 Z" fill="#442211" />
+                <path d="M 295 270 L 295 255 Q 305 245 315 255 L 315 270 Z" fill="#442211" />
+                <path d="M 325 270 L 325 255 Q 335 245 345 255 L 345 270 Z" fill="#442211" />
+                <path d="M 380 270 L 380 250 Q 395 238 410 250 L 410 270 Z" fill="#442211" />
+                <path d="M 415 270 L 415 250 Q 430 238 445 250 L 445 270 Z" fill="#442211" />
+                <path d="M 480 270 L 480 255 Q 490 245 500 255 L 500 270 Z" fill="#442211" />
+                <path d="M 510 270 L 510 255 Q 520 245 530 255 L 530 270 Z" fill="#442211" />
+            </g>
+
+            <!-- 3. CHHATRAPATI SHIVAJI MAHARAJ TERMINUS (CST) (x: 550 to 860) -->
+            <g id="cst-terminus">
+                <!-- Wings Base Structure -->
+                <rect x="550" y="125" width="135" height="145" fill="url(#cstGrad)" stroke="#522018" stroke-width="1.5" />
+                <rect x="715" y="125" width="135" height="145" fill="url(#cstGrad)" stroke="#522018" stroke-width="1.5" />
+
+                <!-- CST Central Octagonal Dome Structure -->
+                <rect x="665" y="105" width="90" height="165" fill="url(#cstGrad)" stroke="#522018" stroke-width="1.5" />
+                <path d="M 660 105 L 685 65 L 735 65 L 760 105 Z" fill="#ab4f3c" stroke="#522018" stroke-width="1.5" />
+
+                <!-- The Grand Ribbed Central Dome -->
+                <path d="M 680 65 Q 710 18 740 65 Z" fill="#d97a66" stroke="#522018" stroke-width="2" />
+                <line x1="710" y1="20" x2="710" y2="8" stroke="#f6c268" stroke-width="2" />
+                <circle cx="710" cy="6" r="3.5" fill="#f6c268" />
+
+                <!-- High Gothic Spires / Corner Turrets -->
+                <polygon points="560,125 570,80 580,125" fill="#903828" stroke="#522018" stroke-width="1.2" />
+                <polygon points="640,125 650,85 660,125" fill="#903828" stroke="#522018" stroke-width="1.2" />
+                <polygon points="760,125 770,85 780,125" fill="#903828" stroke="#522018" stroke-width="1.2" />
+                <polygon points="830,125 840,80 850,125" fill="#903828" stroke="#522018" stroke-width="1.2" />
+
+                <!-- CST Central Clock -->
+                <circle cx="710" cy="135" r="14" fill="#ffffff" stroke="#441a12" stroke-width="2" />
+                <line x1="710" y1="135" x2="710" y2="126" stroke="#441a12" stroke-width="1.5" />
+                <line x1="710" y1="135" x2="717" y2="135" stroke="#441a12" stroke-width="1.5" />
+
+                <!-- CST Gothic Lancet Windows -->
+                @for (int col = 0; col < 4; col++)
+                {
+                    int xL = 565 + (col * 22);
+                    int xR = 730 + (col * 22);
+                    <path d="M @xL 155 L @xL 175 Q @(xL+6) 185 @(xL+12) 175 L @(xL+12) 155 Q @(xL+6) 145 @xL 155 Z" fill="#4d1b13" />
+                    <path d="M @xL 195 L @xL 215 Q @(xL+6) 225 @(xL+12) 215 L @(xL+12) 195 Q @(xL+6) 185 @xL 195 Z" fill="#4d1b13" />
+
+                    <path d="M @xR 155 L @xR 175 Q @(xR+6) 185 @(xR+12) 175 L @(xR+12) 155 Q @(xR+6) 145 @xR 155 Z" fill="#4d1b13" />
+                    <path d="M @xR 195 L @xR 215 Q @(xR+6) 225 @(xR+12) 215 L @(xR+12) 195 Q @(xR+6) 185 @xR 195 Z" fill="#4d1b13" />
+                }
+
+                <!-- CST Grand Entry Portals -->
+                <path d="M 678 270 L 678 245 Q 710 225 742 245 L 742 270 Z" fill="#300e08" />
+            </g>
+
+            <!-- 4. RAJABAI CLOCK TOWER (x: 870 to 950) -->
+            <g id="rajabai-tower">
+                <!-- Tower Main Column (Very Tall Venetian Gothic) -->
+                <rect x="880" y="110" width="58" height="160" fill="url(#clockTowerGrad)" stroke="#684615" stroke-width="1.5" />
+
+                <!-- Tower Middle Belfry -->
+                <rect x="874" y="60" width="70" height="50" fill="url(#clockTowerGrad)" stroke="#684615" stroke-width="1.5" />
+
+                <!-- Clock Dial -->
+                <circle cx="909" cy="85" r="16" fill="#ffffff" stroke="#52350c" stroke-width="2" />
+                <line x1="909" y1="85" x2="909" y2="74" stroke="#52350c" stroke-width="2" />
+                <line x1="909" y1="85" x2="918" y2="88" stroke="#52350c" stroke-width="2" />
+
+                <!-- Tower Spire / Pinnacle -->
+                <polygon points="874,60 909,8 944,60" fill="#a47a32" stroke="#52350c" stroke-width="1.8" />
+                <line x1="909" y1="8" x2="909" y2="0" stroke="#f6c268" stroke-width="2.5" />
+                <polygon points="909,0 906,5 912,5" fill="#f6c268" />
+
+                <!-- Corner Buttresses & Lancet Windows -->
+                <path d="M 890 140 L 890 180 Q 899 195 908 180 L 908 140 Q 899 130 890 140 Z" fill="#58380d" />
+                <path d="M 890 205 L 890 245 Q 899 260 908 245 L 908 205 Q 899 195 890 205 Z" fill="#58380d" />
+                <path d="M 915 140 L 915 180 Q 924 195 933 180 L 933 140 Q 924 130 915 140 Z" fill="#58380d" />
+                <path d="M 915 205 L 915 245 Q 924 260 933 245 L 933 205 Q 924 195 915 205 Z" fill="#58380d" />
+            </g>
+
+            <!-- 5. BANDRA-WORLI SEA LINK (x: 955 to 1230) -->
+            <g id="sea-link">
+                <!-- Ocean Water Base -->
+                <rect x="955" y="248" width="275" height="22" fill="url(#waterGrad)" />
+                <line x1="955" y1="248" x2="1230" y2="248" stroke="#467c8a" stroke-width="1.5" />
+
+                <!-- Bridge Deck -->
+                <rect x="955" y="228" width="275" height="12" fill="#8e3b2e" stroke="#521f18" stroke-width="1" />
+                <rect x="955" y="240" width="275" height="8" fill="#4d1b13" />
+
+                <!-- Bridge Piers in Water -->
+                <rect x="990" y="248" width="14" height="22" fill="#caa475" />
+                <rect x="1055" y="248" width="20" height="22" fill="#caa475" />
+                <rect x="1145" y="248" width="20" height="22" fill="#caa475" />
+                <rect x="1205" y="248" width="14" height="22" fill="#caa475" />
+
+                <!-- Main Cable-Stayed Pylon 1 (Diamond Shape Pylon) -->
+                <!-- Left Leg -->
+                <polygon points="1045,248 1052,248 1065,80 1060,80" fill="url(#seaLinkGrad)" stroke="#4d1b13" stroke-width="1.2" />
+                <!-- Right Leg -->
+                <polygon points="1075,248 1068,248 1065,80 1070,80" fill="url(#seaLinkGrad)" stroke="#4d1b13" stroke-width="1.2" />
+                <!-- Pylon Top Needle -->
+                <rect x="1062" y="60" width="6" height="25" fill="#a84332" />
+
+                <!-- Stay Cables Pylon 1 -->
+                @for (int c = 1; c <= 7; c++)
+                {
+                    int yTop = 85 + (c * 10);
+                    int xLeft = 1065 - (c * 14);
+                    int xRight = 1065 + (c * 14);
+                    <line x1="1065" y1="@yTop" x2="@xLeft" y2="228" stroke="#d58f82" stroke-width="1.2" />
+                    <line x1="1065" y1="@yTop" x2="@xRight" y2="228" stroke="#d58f82" stroke-width="1.2" />
+                }
+
+                <!-- Main Cable-Stayed Pylon 2 -->
+                <polygon points="1135,248 1142,248 1155,80 1150,80" fill="url(#seaLinkGrad)" stroke="#4d1b13" stroke-width="1.2" />
+                <polygon points="1165,248 1158,248 1155,80 1160,80" fill="url(#seaLinkGrad)" stroke="#4d1b13" stroke-width="1.2" />
+                <rect x="1152" y="60" width="6" height="25" fill="#a84332" />
+
+                <!-- Stay Cables Pylon 2 -->
+                @for (int c = 1; c <= 7; c++)
+                {
+                    int yTop = 85 + (c * 10);
+                    int xLeft = 1155 - (c * 14);
+                    int xRight = 1155 + (c * 14);
+                    <line x1="1155" y1="@yTop" x2="@xLeft" y2="228" stroke="#d58f82" stroke-width="1.2" />
+                    <line x1="1155" y1="@yTop" x2="@xRight" y2="228" stroke="#d58f82" stroke-width="1.2" />
+                }
+            </g>
+
+            <!-- 6. BMC MUNICIPAL CORPORATION BUILDING (x: 1230 to 1570) -->
+            <g id="bmc-building">
+                <!-- Main Building Wings -->
+                <rect x="1235" y="115" width="310" height="155" fill="url(#bmcGrad)" stroke="#482d13" stroke-width="1.5" />
+
+                <!-- Central Gothic Facade Tower -->
+                <rect x="1340" y="80" width="100" height="190" fill="url(#bmcGrad)" stroke="#482d13" stroke-width="1.5" />
+
+                <!-- Massive Central Gothic Dome -->
+                <path d="M 1345 80 Q 1390 10 1435 80 Z" fill="#8d6537" stroke="#482d13" stroke-width="2" />
+                <circle cx="1390" cy="12" r="5" fill="#f5c76c" />
+                <line x1="1390" y1="7" x2="1390" y2="0" stroke="#f5c76c" stroke-width="2.5" />
+
+                <!-- Side Domes -->
+                <path d="M 1245 115 Q 1265 65 1285 115 Z" fill="#8d6537" stroke="#482d13" stroke-width="1.5" />
+                <path d="M 1495 115 Q 1515 65 1535 115 Z" fill="#8d6537" stroke="#482d13" stroke-width="1.5" />
+
+                <!-- BMC Detailed Windows & Arches -->
+                @for (int r = 0; r < 4; r++)
+                {
+                    int yW = 130 + (r * 26);
+                    <!-- Left Section Windows -->
+                    <rect x="1250" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+                    <rect x="1275" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+                    <rect x="1300" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+
+                    <!-- Center Section Windows -->
+                    <rect x="1355" y="@yW" width="18" height="20" fill="#7a3424" rx="3" />
+                    <rect x="1380" y="@yW" width="18" height="20" fill="#7a3424" rx="3" />
+                    <rect x="1405" y="@yW" width="18" height="20" fill="#7a3424" rx="3" />
+
+                    <!-- Right Section Windows -->
+                    <rect x="1460" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+                    <rect x="1485" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+                    <rect x="1510" y="@yW" width="16" height="18" fill="#4d2c11" rx="2" />
+                }
+
+                <!-- BMC Entrance Arches -->
+                <path d="M 1360 270 L 1360 248 Q 1390 230 1420 248 L 1420 270 Z" fill="#2d1607" />
+            </g>
+        </svg>
+
+        <div class="mumbai-skyline-base"></div>
+    </div>
+
+    <!-- Copyright Line -->
+    <div class="footer-center-copyright">
+        &copy; @DateTime.Now.Year @(Model.BusinessProfile?.Copyright ?? "CHALO MUMBAI  "). All Rights Reserved. &nbsp;|&nbsp; Designed & Developed by <a href="https://fosstechuzon.com/" target="_blank" rel="noopener noreferrer">FossTechUzon</a>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+@if (!string.IsNullOrEmpty(Model.BusinessProfile?.WhatsAppForBusinessNumber))
+{
+    <a href="https://api.whatsapp.com/send?phone=@Model.BusinessProfile.WhatsAppForBusinessNumber&text=Hello%2C%20I%20want%20to%20know%20more%20about%20Mumbai%20Darshan" class="float" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+        <img style="height: 48px; width: 48px;" src="~/whatsapp1.png" alt="WhatsApp" />
+    </a>
+}
+
+<!-- Phone Floating Button -->
+@if (!string.IsNullOrEmpty(Model.BusinessProfile?.RegisteredContactNumber))
+{
+    <a href="tel:@Model.BusinessProfile.RegisteredContactNumber" class="float1" title="Call Us">
+        <i class="fa fa-phone"></i>
+    </a>
+}
+
+<!-- Mobile Bottom Navbar -->
+<nav class="mobile-bottom-navbar">
+    <ul class="nav-items">
+        <li class="nav-item">
+            <a asp-controller="BookNow" asp-action="Index" asp-fragment="booking-form-section" class="nav-link book-now">
+                <i class="fa fa-calendar-check"></i>
+                <span>Book Now</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a asp-controller="Home" asp-action="Contact" class="nav-link contact">
+                <i class="fa fa-phone"></i>
+                <span>Contact</span>
+            </a>
+        </li>
+        @if (!string.IsNullOrEmpty(Model.BusinessProfile?.WhatsAppForBusinessNumber))
+        {
+            <li class="nav-item">
+                <a href="https://api.whatsapp.com/send?phone=@Model.BusinessProfile.WhatsAppForBusinessNumber&text=Hello%20I%20would%20like%20to%20know%20more%20about%20your%20services"
+                   class="nav-link whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </li>
+        }
+    </ul>
+</nav>

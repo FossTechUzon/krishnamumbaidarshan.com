@@ -1,0 +1,225 @@
+@using System.Globalization
+@model FossTech.Models.Order
+@inject FossTech.Data.ApplicationDbContext _context
+@{
+	string logoUrl = "https://md.techuzon.com/img/Logos/3969adf5-c014-444d-9fc7-98bfaf42d003.png";
+	try
+	{
+		var dbLogo = _context?.Logos?.FirstOrDefault();
+		if (dbLogo != null && !string.IsNullOrWhiteSpace(dbLogo.HeaderLogo))
+		{
+			string raw = dbLogo.HeaderLogo.Trim();
+			if (raw.StartsWith("http", System.StringComparison.OrdinalIgnoreCase))
+			{
+				logoUrl = raw;
+			}
+			else
+			{
+				logoUrl = "https://md.techuzon.com" + (raw.StartsWith("/") ? raw : "/" + raw);
+			}
+		}
+	}
+	catch { }
+}
+
+<!doctype html>
+<html>
+
+<head>
+	<meta name="viewport" content="width=device-width" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Booking Confirmation</title>
+	<style>
+		img {
+			border: none;
+			-ms-interpolation-mode: bicubic;
+			max-width: 100%;
+		}
+
+		body {
+			background-color: #f6f6f6;
+			font-family: sans-serif;
+			-webkit-font-smoothing: antialiased;
+			font-size: 14px;
+			line-height: 1.4;
+			margin: 0;
+			padding: 0;
+			-ms-text-size-adjust: 100%;
+			-webkit-text-size-adjust: 100%;
+		}
+
+		table {
+			border-collapse: separate;
+			mso-table-lspace: 0pt;
+			mso-table-rspace: 0pt;
+			width: 100%;
+		}
+
+			table td {
+				font-family: sans-serif;
+				font-size: 14px;
+				vertical-align: top;
+			}
+
+		.body {
+			background-color: #f6f6f6;
+			width: 100%;
+		}
+
+		.container {
+			display: block;
+			margin: 0 auto !important;
+			/* makes it centered */
+			max-width: 580px;
+			padding: 10px;
+			width: 580px;
+		}
+
+		.content {
+			box-sizing: border-box;
+			display: block;
+			margin: 0 auto;
+			max-width: 580px;
+			padding: 10px;
+		}
+
+
+		.main {
+			background: #ffffff;
+			border-radius: 3px;
+			width: 100%;
+		}
+
+		.wrapper {
+			box-sizing: border-box;
+			padding: 20px;
+		}
+
+		.content-block {
+			padding-bottom: 10px;
+			padding-top: 10px;
+		}
+
+		.footer {
+			clear: both;
+			margin-top: 10px;
+			text-align: center;
+			width: 100%;
+		}
+
+			.footer td,
+			.footer p,
+			.footer span,
+			.footer a {
+				color: #999999;
+				font-size: 12px;
+				text-align: center;
+			}
+		/* -------------------------------------
+						  TYPOGRAPHY
+					  ------------------------------------- */
+
+		h1,
+			h2,
+			h3,
+			h4 {
+			color: #000000;
+			font-family: sans-serif;
+			font-weight: 400;
+			line-height: 1.4;
+			margin: 0;
+			margin-bottom: 30px;
+		}
+
+		h1 {
+			font-size: 28px;
+			font-weight: 600;
+			text-align: center;
+			text-transform: capitalize;
+			color: #01726a;
+		}
+
+		p,
+			ul,
+			ol {
+			font-family: sans-serif;
+			font-size: 14px;
+			font-weight: normal;
+			margin: 0;
+			margin-bottom: 15px;
+		}
+
+			p li,
+			ul li,
+			ol li {
+				list-style-position: inside;
+				margin-left: 5px;
+			}
+
+		a {
+			color: #3498db;
+			text-decoration: underline;
+		}
+	</style>
+</head>
+
+<body class="">
+	<div class="container">
+		<div class="content">
+			<div class="main">
+				<div class="wrapper">
+					<div style="text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0;">
+						<a href="https://md.techuzon.com" target="_blank" style="text-decoration: none; display: inline-block;">
+							<img src="@logoUrl" alt="CHALO MUMBAI DARSHAN" style="max-height: 70px; max-width: 260px; height: auto; width: auto; display: block; margin: 0 auto 12px auto; border: 0;" />
+						</a>
+						<h1 style="margin: 0; color: #01726a; font-size: 24px; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 0.5px;">Booking Confirmation</h1>
+						<p style="margin: 6px 0 0 0; color: #64748b; font-size: 13px; text-align: center;">Chalo Mumbai Darshan &bull; Booking #@Model?.Id</p>
+					</div>
+					<p>Dear @Model?.Address?.FullName,</p>
+					<p>Thank you for choosing <strong>CHALO MUMBAI DARSHAN</strong>! Your booking details are below.</p>
+
+					<hr />
+					<ul style="line-height:1.8">
+						<li><strong>Booking ID:</strong> @Model?.Id</li>
+						<li><strong>Payment Id:</strong> @Model?.PaymentId</li>
+						<li><strong>Transaction Id:</strong> @Model?.TransactionId</li>
+						<li><strong>Payment Status:</strong> @Model?.PaymentStatus</li>
+						<li><strong>Passenger Name:</strong> @Model?.Address?.FullName</li>
+						<li><strong>Email:</strong> @Model?.Address?.Email</li>
+						<li><strong>Mobile:</strong> @Model?.Address?.MobileNumber</li>
+						<li><strong>Tour Date:</strong> @Model?.TravelDate.ToString("dd-MMM-yyyy")</li>
+						<li><strong>Number of Seats:</strong> @Model?.NumberOfPassengers</li>
+						<li><strong>Pickup Location:</strong> @Model?.Location - @Model?.Area</li>
+						<li><strong>Reporting Time:</strong> @Model?.Time</li>
+						@if (!string.IsNullOrEmpty(Model?.LunchName) && Model?.LunchName != "No Meal")
+						{
+							<li><strong>Meal Option:</strong> @Model.LunchName</li>
+						}
+						@if (Model?.PaymentStatus == "Pending")
+						{
+							<li><strong>Amount to be Paid:</strong> ₹@Model.Amount.ToString("N2", CultureInfo.InvariantCulture)</li>
+						}
+						else
+						{
+							<li><strong>Total Amount Paid:</strong> ₹@Model.Amount.ToString("N2", CultureInfo.InvariantCulture)</li>
+						}
+					</ul>
+
+					<hr />
+					<p>Please arrive at the pickup point 15 minutes before the reporting time.</p>
+					<p>If you have any questions, contact us at <a href="mailto:info@md.techuzon.com" style="color: #01726a; font-weight: bold; text-decoration: underline;">info@md.techuzon.com</a> or call <a href="tel:+918850680916" style="color: #01726a; font-weight: bold; text-decoration: none;">+91 88506 80916</a>.</p>
+					<p>Safe travels and happy sightseeing!</p>
+					<p>
+						Warm regards,<br />
+						<strong>Team CHALO MUMBAI DARSHAN</strong><br />
+						<a href="https://md.techuzon.com" style="color: #01726a; font-weight: bold; text-decoration: underline;">md.techuzon.com</a><br />
+						<span style="color: #64748b; font-size: 13px;">Helpline: <a href="tel:+918850680916" style="color: #01726a; text-decoration: none; font-weight: bold;">+91 88506 80916</a></span>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+
+</html> 

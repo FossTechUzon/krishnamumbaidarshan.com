@@ -1,0 +1,308 @@
+@model FossTech.Models.WebSetting
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h1>Web Settings</h1>
+        </div>
+        <div class="card-body">
+            <form asp-action="Index">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                    <div class="form-group col-md-4 form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Slider" /> @Html.DisplayNameFor(model => model.Slider)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="BannerTitle" class="control-label"></label>
+                        <input asp-for="BannerTitle" class="form-control" />
+                        <span asp-validation-for="BannerTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="BannerSubTitle" class="control-label"></label>
+                        <input asp-for="BannerSubTitle" class="form-control" />
+                        <span asp-validation-for="BannerSubTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-6 form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Counter" /> @Html.DisplayNameFor(model => model.Counter)
+                        </label>
+                    </div>
+            </div>
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check d-flex align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Features" /> @Html.DisplayNameFor(model => model.Features)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FeatureTitle" class="control-label"></label>
+                        <input asp-for="FeatureTitle" class="form-control" />
+                        <span asp-validation-for="FeatureTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FeatureSubTitle" class="control-label"></label>
+                        <input asp-for="FeatureSubTitle" class="form-control" />
+                        <span asp-validation-for="FeatureSubTitle" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check d-flex align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Steps" /> @Html.DisplayNameFor(model => model.Steps)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="StepsTitle" class="control-label"></label>
+                        <input asp-for="StepsTitle" class="form-control" />
+                        <span asp-validation-for="StepsTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="StepsSubTitle" class="control-label"></label>
+                        <input asp-for="StepsSubTitle" class="form-control" />
+                        <span asp-validation-for="StepsSubTitle" class="text-danger"></span>
+                    </div>
+                </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check d-flex align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="AboutUs" /> @Html.DisplayNameFor(model => model.AboutUs)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="AboutTitle" class="control-label"></label>
+                        <input asp-for="AboutTitle" class="form-control" />
+                        <span asp-validation-for="AboutTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="AboutSubTitle" class="control-label"></label>
+                        <input asp-for="AboutSubTitle" class="form-control" />
+                        <span asp-validation-for="AboutSubTitle" class="text-danger"></span>
+                    </div>
+
+            </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Categories" /> @Html.DisplayNameFor(model => model.Categories)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="CategoryTitle" class="control-label"></label>
+                        <input asp-for="CategoryTitle" class="form-control" />
+                        <span asp-validation-for="CategoryTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="ProductSubTitle" class="control-label"></label>
+                        <input asp-for="CategorySubTitle" class="form-control" />
+                        <span asp-validation-for="CategorySubTitle" class="text-danger"></span>
+                    </div>
+            </div>
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Products" /> @Html.DisplayNameFor(model => model.Products)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="ProductTitle" class="control-label"></label>
+                        <input asp-for="ProductTitle" class="form-control" />
+                        <span asp-validation-for="ProductTitle" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-12 col-md-4">
+                            <label asp-for="ProductSubTitle" class="control-label"></label>
+                            <input asp-for="ProductSubTitle" class="form-control" />
+                            <span asp-validation-for="ProductSubTitle" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Place" /> @Html.DisplayNameFor(model => model.Place)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="PlaceTitle" class="control-label"></label>
+                        <input asp-for="PlaceTitle" class="form-control" />
+                        <span asp-validation-for="PlaceTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="PlaceSubTitle" class="control-label"></label>
+                        <input asp-for="PlaceSubTitle" class="form-control" />
+                        <span asp-validation-for="PlaceSubTitle" class="text-danger"></span>
+                    </div>
+                  
+                </div>
+
+              
+
+
+            <div class="row">
+                    <div class="form-group col-12 col-md-3 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Service" /> @Html.DisplayNameFor(model => model.Service)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-3">
+                        <label asp-for="ServiceTitle" class="control-label"></label>
+                        <input asp-for="ServiceTitle" class="form-control" />
+                        <span asp-validation-for="ServiceTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-3">
+                        <label asp-for="ServiceSubTitle" class="control-label"></label>
+                        <input asp-for="ServiceSubTitle" class="form-control" />
+                        <span asp-validation-for="ServiceSubTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-3">
+                        <label asp-for="ServiceContent" class="control-label"></label>
+                        <input asp-for="ServiceContent" class="form-control" />
+                        <span asp-validation-for="ServiceContent" class="text-danger"></span>
+                    </div>
+            </div>
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Gallery" /> @Html.DisplayNameFor(model => model.Gallery)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="GalleryTitle" class="control-label"></label>
+                        <input asp-for="GalleryTitle" class="form-control" />
+                        <span asp-validation-for="GalleryTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="GallerySubTitle" class="control-label"></label>
+                        <input asp-for="GallerySubTitle" class="form-control" />
+                        <span asp-validation-for="GallerySubTitle" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="FeatureSection" /> @Html.DisplayNameFor(model => model.FeatureSection)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FeatureSectionTitle" class="control-label"></label>
+                        <input asp-for="FeatureSectionTitle" class="form-control" />
+                        <span asp-validation-for="FeatureSectionTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FeatureSectionSubTitle" class="control-label"></label>
+                        <input asp-for="FeatureSectionSubTitle" class="form-control" />
+                        <span asp-validation-for="FeatureSectionSubTitle" class="text-danger"></span>
+                    </div>
+                </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Team" /> @Html.DisplayNameFor(model => model.Team)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="TeamTitle" class="control-label"></label>
+                        <input asp-for="TeamTitle" class="form-control" />
+                        <span asp-validation-for="TeamTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="TeamSubTitle" class="control-label"></label>
+                        <input asp-for="TeamSubTitle" class="form-control" />
+                        <span asp-validation-for="TeamSubTitle" class="text-danger"></span>
+                    </div>
+            </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="FAQs" /> @Html.DisplayNameFor(model => model.FAQs)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FAQsTitle" class="control-label"></label>
+                        <input asp-for="FAQsTitle" class="form-control" />
+                        <span asp-validation-for="FAQsTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="FAQsSubTitle" class="control-label"></label>
+                        <input asp-for="FAQsSubTitle" class="form-control" />
+                        <span asp-validation-for="FAQsSubTitle" class="text-danger"></span>
+                    </div>
+            </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Blog" /> @Html.DisplayNameFor(model => model.Blog)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="BlogTitle" class="control-label"></label>
+                        <input asp-for="BlogTitle" class="form-control" />
+                        <span asp-validation-for="BlogTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="BlogSubTitle" class="control-label"></label>
+                        <input asp-for="BlogSubTitle" class="form-control" />
+                        <span asp-validation-for="BlogSubTitle" class="text-danger"></span>
+                    </div>
+            </div>
+            <div class="row">
+                    <div class="form-group col-12 col-md-4 form-check align-items-center">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="Testimonial" /> @Html.DisplayNameFor(model => model.Testimonial)
+                        </label>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="TestimonialTitle" class="control-label"></label>
+                        <input asp-for="TestimonialTitle" class="form-control" />
+                        <span asp-validation-for="TestimonialTitle" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-12 col-md-4">
+                        <label asp-for="TestimonialSubTitle" class="control-label"></label>
+                        <input asp-for="TestimonialSubTitle" class="form-control" />
+                        <span asp-validation-for="TestimonialSubTitle" class="text-danger"></span>
+                    </div>
+            </div>
+
+            <hr class="my-3" />
+            <div class="row">
+                <div class="col-12">
+                    <h6 class="text-muted mb-3">
+                        <i class="fab fa-youtube text-danger me-1"></i> Video Section Settings
+                    </h6>
+                </div>
+                <div class="form-group col-12 col-md-6">
+                    <label asp-for="VideoSectionTitle" class="control-label"></label>
+                    <input asp-for="VideoSectionTitle" class="form-control"
+                           placeholder="e.g. Experience Mumbai Like Never Before" />
+                    <span asp-validation-for="VideoSectionTitle" class="text-danger"></span>
+                    <small class="text-muted">Yeh title home page par video section ke upar dikhega.</small>
+                </div>
+                <div class="form-group col-12 col-md-6">
+                    <label asp-for="GalleryVideoId" class="control-label"></label>
+                    <input asp-for="GalleryVideoId" class="form-control"
+                           placeholder="e.g. dQw4w9WgXcQ (YouTube Video ID)" />
+                    <span asp-validation-for="GalleryVideoId" class="text-danger"></span>
+                    <small class="text-muted">Featured gallery video ka YouTube ID dalein.</small>
+                </div>
+            </div>
+
+                <div class="form-group mt-3">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                    
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

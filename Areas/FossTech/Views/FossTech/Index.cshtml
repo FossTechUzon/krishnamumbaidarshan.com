@@ -1,0 +1,428 @@
+@model FossTech.Areas.FossTech.ViewModels.AdminViewModel
+
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "_Layout";
+    string currentFilter = Model.CurrentFilter ?? "7days";
+}
+
+
+@section Styles {
+<style>
+    .card-body i {
+        color: #fff;
+    }
+
+    .col-5th {
+        flex: 0 0 19%;
+        max-width: 19%;
+        margin-right: 1.25%;
+        margin-bottom: 20px;
+    }
+
+    .col-5th:nth-child(5n) {
+        margin-right: 0 !important;
+    }
+
+    @@media (max-width: 1200px) {
+        .col-5th {
+            flex: 0 0 25%;
+            max-width: 25%;
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .col-5th {
+            flex: 0 0 33.33%;
+            max-width: 33.33%;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .col-5th {
+            flex: 0 0 50%;
+            max-width: 50%;
+            margin-right: 0 !important;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .col-5th {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100% !important;
+    }
+
+    .recent-bookings-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .recent-bookings-table th, 
+    .recent-bookings-table td {
+        white-space: nowrap !important;
+        vertical-align: middle !important;
+        padding: 10px 14px !important;
+    }
+
+    .recent-bookings-table thead th {
+        background-color: #f8f9fc !important;
+        color: #4e73df !important;
+        font-weight: 700 !important;
+        border-bottom: 2px solid #e3e6f0 !important;
+        white-space: nowrap !important;
+    }
+
+    .recent-bookings-table tbody tr:hover {
+        background-color: #f1f5f9 !important;
+    }
+</style>
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+</div>
+
+<div class="row d-flex flex-wrap">
+    <div class="col-5th mb-4">
+        <a>
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Unique Visitors
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.UniqueVisitors</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-5th mb-4">
+        <a>
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Visitors
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalVisitors</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-user-friends fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Enquiries -->
+    <div class="col-5th mb-4">
+        <a asp-area="Fosstech" asp-controller="ContactMessages" asp-action="Index">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Enquiries
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Enquiry</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope-open-text fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Bookings -->
+    <div class="col-5th mb-4">
+        <a asp-area="Fosstech" asp-controller="Orders" asp-action="Index">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Bookings
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Orders</div>
+                            <div class="text-xs font-weight-bold text-primary mt-1">
+                                Today: @Model.TodayBookingsCount (₹@Model.TodayTotalAmount.ToString("F0"))
+                            </div>
+                        </div>
+                        <div>
+                            <i class="fas fa-book fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="col-5th mb-4">
+        <a asp-area="Fosstech" asp-controller="Testimonials" asp-action="Index">
+            <div class="card border-left-secondary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">
+                                Blogs
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.Blog</div>
+                        </div>
+                        <div>
+                            <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-wrap justify-content-between align-items-center" style="gap: 10px;">
+                <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+                    <h6 class="m-0 font-weight-bold text-primary">Recent Bookings</h6>
+                    <span class="badge badge-primary px-2 py-1" style="font-size: 11px;">@Model.FilteredBookingsCount Bookings</span>
+                    @if (currentFilter == "today")
+                    {
+                        <span class="badge badge-success px-2 py-1" style="font-size: 11px;"><i class="fas fa-filter mr-1"></i> Today</span>
+                    }
+                    else if (currentFilter == "7days")
+                    {
+                        <span class="badge badge-info px-2 py-1" style="font-size: 11px;"><i class="fas fa-filter mr-1"></i> Last 7 Days</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-secondary px-2 py-1" style="font-size: 11px;"><i class="fas fa-filter mr-1"></i> All Time</span>
+                    }
+                </div>
+                <div class="btn-group">
+                    <a href="@Url.Action("Index", new { filter = "today" })" class="btn btn-sm @(currentFilter == "today" ? "btn-primary active font-weight-bold shadow-sm" : "btn-outline-primary")">Today</a>
+                    <a href="@Url.Action("Index", new { filter = "7days" })" class="btn btn-sm @(currentFilter == "7days" ? "btn-primary active font-weight-bold shadow-sm" : "btn-outline-primary")">Last 7 Days</a>
+                    <a href="@Url.Action("Index", new { filter = "all" })" class="btn btn-sm @(currentFilter == "all" ? "btn-primary active font-weight-bold shadow-sm" : "btn-outline-primary")">All</a>
+                </div>
+            </div>
+
+            <!-- TOP COMPACT SUMMARY CARDS -->
+            <div class="px-3 pt-3 pb-2 border-bottom" style="background-color: #f8fafc;">
+                <div class="row">
+                    <!-- Today's Total Amount & Bookings Highlight -->
+                    <div class="col-lg-6 col-md-12 mb-2 mb-lg-0">
+                        <div class="p-2 px-3 rounded shadow-sm border d-flex align-items-center justify-content-between flex-wrap" style="background: linear-gradient(135deg, #eef2ff 0%, #f8faff 100%); border-left: 4px solid #4f46e5 !important; gap: 8px;">
+                            <div>
+                                <div class="text-xs font-weight-bold text-uppercase" style="color: #4338ca; font-size: 11px; letter-spacing: 0.3px;">
+                                    <i class="fas fa-calendar-day mr-1"></i> Today's Total Booking & Collection (@DateTime.Now.ToString("dd MMM yyyy"))
+                                </div>
+                                <div class="d-flex align-items-baseline mt-1 flex-wrap" style="gap: 8px;">
+                                    <span class="font-weight-bold text-gray-800" style="font-size: 18px;">
+                                        ₹@Model.TodayTotalAmount.ToString("F2")
+                                    </span>
+                                    <span class="font-weight-bold text-success" style="font-size: 11px;">
+                                        <i class="fas fa-check-circle"></i> ₹@Model.TodaySuccessAmount.ToString("F2") Paid
+                                    </span>
+                                    @if (Model.TodayTotalAmount > Model.TodaySuccessAmount)
+                                    {
+                                        <span class="font-weight-bold text-warning" style="font-size: 11px;">
+                                            <i class="fas fa-clock"></i> ₹@((Model.TodayTotalAmount - Model.TodaySuccessAmount).ToString("F2")) Pending
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="badge badge-primary px-2 py-1" style="font-size: 11px; font-weight: 700;">
+                                    <i class="fas fa-ticket-alt mr-1"></i> @Model.TodayBookingsCount Bookings Today
+                                </span>
+                                <div class="text-muted font-weight-bold mt-1" style="font-size: 11px;">
+                                    @Model.TodayPassengersCount Seats &bull; <span class="text-success">@Model.TodaySuccessCount Paid</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Filter / Table View Summary Highlight -->
+                    <div class="col-lg-6 col-md-12">
+                        <div class="p-2 px-3 rounded shadow-sm border d-flex align-items-center justify-content-between flex-wrap" style="background: linear-gradient(135deg, #f0fdf4 0%, #f9fefb 100%); border-left: 4px solid #16a34a !important; gap: 8px;">
+                            <div>
+                                <div class="text-xs font-weight-bold text-success text-uppercase" style="font-size: 11px; letter-spacing: 0.3px;">
+                                    <i class="fas fa-list mr-1"></i> @(currentFilter == "today" ? "Today's Table Summary" : (currentFilter == "7days" ? "Last 7 Days Summary" : "All Bookings Summary"))
+                                </div>
+                                <div class="d-flex align-items-baseline mt-1 flex-wrap" style="gap: 8px;">
+                                    <span class="font-weight-bold text-gray-800" style="font-size: 18px;">
+                                        ₹@Model.FilteredTotalAmount.ToString("F2")
+                                    </span>
+                                    <span class="font-weight-bold text-success" style="font-size: 11px;">
+                                        <i class="fas fa-check-circle"></i> ₹@Model.FilteredSuccessAmount.ToString("F2") Paid
+                                    </span>
+                                    @if (Model.FilteredTotalAmount > Model.FilteredSuccessAmount)
+                                    {
+                                        <span class="font-weight-bold text-warning" style="font-size: 11px;">
+                                            <i class="fas fa-clock"></i> ₹@((Model.FilteredTotalAmount - Model.FilteredSuccessAmount).ToString("F2")) Pending
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="badge badge-success px-2 py-1" style="font-size: 11px; font-weight: 700;">
+                                    <i class="fas fa-users mr-1"></i> @Model.FilteredBookingsCount Total Bookings
+                                </span>
+                                <div class="text-muted font-weight-bold mt-1" style="font-size: 11px;">
+                                    @Model.FilteredPassengersCount Seats &bull; <span class="text-success">@Model.FilteredSuccessCount Paid</span>
+                                    @if (Model.FilteredPendingCount > 0)
+                                    {
+                                        <span class="text-warning">(@Model.FilteredPendingCount Pending)</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section with horizontal scroll -->
+            <div class="card-body p-0 table-responsive" style="max-height: 550px; overflow: auto;">
+                @if (Model.RecentBookings != null && Model.RecentBookings.Any())
+                {
+                    <table class="table table-striped table-bordered table-hover mb-0 recent-bookings-table">
+                        <thead class="thead-light">
+                            <tr style="font-size:13px;">
+                                <th style="min-width: 140px;">Booking Date</th>
+                                <th style="min-width: 130px;">Travel Date</th>
+                                <th style="min-width: 160px;">Full Name</th>
+                                <th style="min-width: 140px;">Mobile Number</th>
+                                <th style="min-width: 180px;">Email</th>
+                                <th style="min-width: 270px;">Location - Area - Time</th>
+                                <th style="min-width: 90px;">Bus Type</th>
+                                <th class="text-center" style="min-width: 100px;">Passengers</th>
+                                <th style="min-width: 110px;">Amount</th>
+                                <th style="min-width: 130px;">Payment Status</th>
+                                <th style="min-width: 110px;">Status</th>
+                                <th style="text-align:center; min-width: 130px;">PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in Model.RecentBookings)
+                            {
+                                <tr style="font-size:12.5px;">
+                                    <td style="white-space: nowrap;">@booking.CreatedAt.ToString("dd MMM yyyy")</td>
+                                    <td style="white-space: nowrap;"><strong class="text-dark">@booking.TravelDate.ToString("dd-MMM-yyyy")</strong></td>
+                                    <td style="white-space: nowrap;"><strong>@booking.Address?.FullName</strong></td>
+                                    <td style="white-space: nowrap;">
+                                        @if (!string.IsNullOrEmpty(booking.Address?.MobileNumber))
+                                        {
+                                            <a href="tel:@booking.Address.MobileNumber" class="text-primary font-weight-bold" style="text-decoration:none;">
+                                                <i class="fas fa-phone-alt text-muted mr-1" style="font-size: 10px;"></i>@booking.Address.MobileNumber
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        @if (!string.IsNullOrEmpty(booking.Address?.Email))
+                                        {
+                                            <a href="mailto:@booking.Address.Email" class="text-dark" style="text-decoration:none;">
+                                                <i class="fas fa-envelope text-muted mr-1" style="font-size: 10px;"></i>@booking.Address.Email
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td style="white-space: nowrap;">@booking.Location - @booking.Area - @booking.Time.ToShortTimeString()</td>
+                                    <td style="white-space: nowrap;"><span class="badge badge-light border">@booking.BusType</span></td>
+                                    <td class="text-center font-weight-bold" style="white-space: nowrap;">@booking.NumberOfPassengers</td>
+                                    <td class="font-weight-bold text-dark" style="white-space: nowrap;">₹@booking.Amount.ToString("F2")</td>
+                                    <td style="white-space: nowrap;">
+                                        @if ((booking.PaymentStatus ?? "").Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || (booking.PaymentStatus ?? "").Equals("Paid", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="text-success font-weight-bold">@booking.PaymentStatus</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-warning font-weight-bold">@booking.PaymentStatus</span>
+                                        }
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        @if ((booking.Status ?? "").Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || (booking.Status ?? "").Equals("Paid", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge badge-success px-2 py-1">@booking.Status</span>
+                                        }
+                                        else if ((booking.Status ?? "").Equals("Pending", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge badge-warning px-2 py-1">@booking.Status</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-primary px-2 py-1">@booking.Status</span>
+                                        }
+                                    </td>
+                                    <td style="text-align:center; vertical-align:middle; white-space:nowrap;">
+                                        <a href="/BookNow/ThankYouTicket/@booking.Id?downloadPdf=true" target="_blank" class="btn btn-sm btn-danger text-white shadow-sm" style="font-weight:600; font-size:11px; padding:4px 10px; border-radius:4px; display:inline-flex; align-items:center; gap:5px;" title="Download Booking Ticket PDF">
+                                            <i class="fas fa-file-pdf"></i> Download PDF
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot style="background-color: #f8f9fc; border-top: 2px solid #d1d3e2;">
+                            <tr style="font-size: 12px; font-weight: 700; white-space: nowrap;">
+                                <td colspan="7" class="text-right text-uppercase" style="letter-spacing: 0.5px;">
+                                    Total (@(currentFilter == "today" ? "Today" : (currentFilter == "7days" ? "Last 7 Days" : "All"))):
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-info px-2 py-1" style="font-size: 12px;">@Model.FilteredPassengersCount Seats</span>
+                                </td>
+                                <td style="color: #16a34a; font-size: 13px; font-weight: 800;">
+                                    ₹@Model.FilteredTotalAmount.ToString("F2")
+                                </td>
+                                <td style="color: #15803d; font-size: 11px;">
+                                    ₹@Model.FilteredSuccessAmount.ToString("F2") (SUCCESS)
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-success px-2 py-1" style="font-size: 11px;">@Model.FilteredSuccessCount Paid</span>
+                                    @if (Model.FilteredPendingCount > 0)
+                                    {
+                                        <span class="badge badge-warning px-2 py-1" style="font-size: 11px;">@Model.FilteredPendingCount Pending</span>
+                                    }
+                                </td>
+                                <td class="text-center font-weight-bold text-muted">
+                                    @Model.FilteredBookingsCount Rows
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                }
+                else
+                {
+                    <div class="p-4 text-center text-muted">
+                        <i class="fas fa-inbox fa-3x mb-3 text-gray-300"></i>
+                        <p class="mb-0">No bookings found for the selected filter (@(currentFilter == "today" ? "Today" : (currentFilter == "7days" ? "Last 7 Days" : "All"))).</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

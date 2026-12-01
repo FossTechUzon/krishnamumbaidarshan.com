@@ -1,0 +1,723 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@inject FossTech.Data.ApplicationDbContext DbContext
+@{
+    var dbSetting = DbContext.WebSettings.FirstOrDefault();
+    var section = Configuration.GetSection("WebsiteSettings");
+    var primaryColor = !string.IsNullOrWhiteSpace(dbSetting?.PrimaryColor) ? dbSetting.PrimaryColor : (section.GetValue<string>("PrimaryColor") ?? "#f7971e");
+    var headerBg = !string.IsNullOrWhiteSpace(dbSetting?.HeaderBgColor) ? dbSetting.HeaderBgColor : (section.GetValue<string>("HeaderBgColor") ?? "#09425A");
+    var headerText = !string.IsNullOrWhiteSpace(dbSetting?.HeaderTextColor) ? dbSetting.HeaderTextColor : (section.GetValue<string>("HeaderTextColor") ?? "#ffffff");
+    var headerHover = !string.IsNullOrWhiteSpace(dbSetting?.HeaderHoverColor) ? dbSetting.HeaderHoverColor : (section.GetValue<string>("HeaderHoverColor") ?? "#ffbd30");
+    var mobileNavColor = !string.IsNullOrWhiteSpace(dbSetting?.MobileNavColor) ? dbSetting.MobileNavColor : (section.GetValue<string>("MobileNavColor") ?? headerText);
+    var pageBg = !string.IsNullOrWhiteSpace(dbSetting?.PageBgColor) ? dbSetting.PageBgColor : (section.GetValue<string>("PageBgColor") ?? "#ffffff");
+    var pageText = !string.IsNullOrWhiteSpace(dbSetting?.PageTextColor) ? dbSetting.PageTextColor : (section.GetValue<string>("PageTextColor") ?? "#333333");
+    var footerBg = !string.IsNullOrWhiteSpace(dbSetting?.FooterBgColor) ? dbSetting.FooterBgColor : (section.GetValue<string>("FooterBgColor") ?? "#0f1f2e");
+    var footerText = !string.IsNullOrWhiteSpace(dbSetting?.FooterTextColor) ? dbSetting.FooterTextColor : (section.GetValue<string>("FooterTextColor") ?? "#a8c0cc");
+    var footerHeading = !string.IsNullOrWhiteSpace(dbSetting?.FooterHeadingColor) ? dbSetting.FooterHeadingColor : (section.GetValue<string>("FooterHeadingColor") ?? "#ffffff");
+    
+    var headingFont = !string.IsNullOrWhiteSpace(dbSetting?.HeadingFont) ? dbSetting.HeadingFont : (section.GetValue<string>("HeadingFont") ?? "Montserrat");
+    var navFont = !string.IsNullOrWhiteSpace(dbSetting?.NavFont) ? dbSetting.NavFont : (section.GetValue<string>("NavFont") ?? "Montserrat");
+    var buttonFont = !string.IsNullOrWhiteSpace(dbSetting?.ButtonFont) ? dbSetting.ButtonFont : (section.GetValue<string>("ButtonFont") ?? "Montserrat");
+    var footerFont = !string.IsNullOrWhiteSpace(dbSetting?.FooterFont) ? dbSetting.FooterFont : (section.GetValue<string>("FooterFont") ?? "Montserrat");
+    var bodyFont = !string.IsNullOrWhiteSpace(dbSetting?.BodyFont) ? dbSetting.BodyFont : (section.GetValue<string>("BodyFont") ?? section.GetValue<string>("PrimaryFont") ?? "Montserrat");
+    var customFontName = !string.IsNullOrWhiteSpace(dbSetting?.CustomFontName) ? dbSetting.CustomFontName : (section.GetValue<string>("CustomFontName") ?? "");
+
+    var fontsList = new System.Collections.Generic.HashSet<string> { headingFont, navFont, buttonFont, footerFont, bodyFont };
+    if (!string.IsNullOrWhiteSpace(customFontName))
+    {
+        fontsList.Add(customFontName.Trim());
+    }
+    var fontQuery = string.Join("&", fontsList.Where(f => !string.IsNullOrWhiteSpace(f)).Select(f => "family=" + System.Net.WebUtility.UrlEncode(f.Trim()).Replace("%20", "+") + ":ital,wght@0,300..900;1,300..900"));
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	@await RenderSectionAsync("MetaTags", false)
+
+	@await Component.InvokeAsync("Seo")
+	@await Component.InvokeAsync("Favicon")
+
+	<link href="~/css/bootstrap.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/font-awesome.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/animate.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/select2.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/jquery-ui-1.10.0.custom.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/style.css" rel="stylesheet" asp-append-version="true">
+	<link href="~/css/auth.css" rel="stylesheet" asp-append-version="true">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" asp-append-version="true">
+
+	<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap-grid.min.css" integrity="sha512-dOjUSaLkr6G2pwQ7ry9juX+iXw5602zg1kg8yH+guR3uSEidGyCnOEQnGlr7xwu/8WE+pVm1ZNqaIs5ETTIJQg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="~/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/lib/owlcarousel/assets/owl.theme.default.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+	
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" asp-append-version="true">
+	<script src="https://kit.fontawesome.com/f3efde081d.js" crossorigin="anonymous" asp-append-version="true"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" asp-append-version="true">
+	
+	<!-- Dynamic Google Fonts Loading -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?@Html.Raw(fontQuery)&display=swap" rel="stylesheet">
+	<style id="dynamic-typography-styles">
+		/* General Body & Text Typography */
+		body, p, span, li, label, input, textarea, select, td, th, dt, dd, small, strong, b, em, time, mark, blockquote, figure, figcaption, article, section, main, .body-font, .text-muted, .lead, .card-text, .faq-answer, .about-description, .hiw-step-text, .testimonial-review, .popular-tour-subtitle, .tour-card-desc, .feature-desc, .mat-subtitle-text, .faq-section-subtitle, .blog-carousel-subtitle, .vid-sub, .orbit-sub, .faq-card-desc {
+			font-family: '@bodyFont', sans-serif !important;
+		}
+		/* Headings & Section Titles Typography */
+		h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .heading-font, .section-title, .section-subtitle, .hero-title, .title-accent, .card-title, .card-header, .accordion-header, .accordion-button, .faq-question, .banner-title, .banner-subtitle, .page-title, .sub-title, .TitleDesign, .custom-section-title, .hiw-title, .blog-carousel-heading {
+			font-family: '@headingFont', sans-serif !important;
+		}
+		/* Navigation Bar Typography */
+		.main-nav, .main-nav *, .navbar, .navbar *, .navbar-brand, .nav-link, .dropdown-menu, .dropdown-item, .breadcrumbs1_wrapper, .breadcrumbs1_wrapper * {
+			font-family: '@navFont', sans-serif !important;
+		}
+		/* Buttons & Action Callouts Typography */
+		.btn, button, input[type="submit"], input[type="button"], .btn-primary, .btn-secondary, .btn-info, .btn-success, .btn-warning, .btn-danger, .btn-theme, .btn-hero-book, .btn-booking-submit, .btn-tour-book, .btn-tour-view, .callback-submit-btn, #callbackFloatBtn, .badge, .pill, .section-label, .orbit-pill, .vid-pill {
+			font-family: '@buttonFont', sans-serif !important;
+		}
+		/* Footer Section Typography */
+		.footer-main, .footer-main *:not(i):not([class*="fa-"]), .footer-bottom, .footer-bottom *:not(i):not([class*="fa-"]), .footer-col-title, .footer-contact-list, .footer-nav-list, .footer-copyright {
+			font-family: '@footerFont', sans-serif !important;
+		}
+		/* Ensure FontAwesome icons do not get broken by global font overrides */
+		.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, [class^="fa-"], [class*=" fa-"] {
+			font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', 'FontAwesome', sans-serif !important;
+		}
+	</style>
+
+	<!-- Dynamic Theme Color Combination Styles -->
+	<style id="dynamic-color-combinations">
+		:root {
+			--theme-primary: @primaryColor;
+			--theme-header-bg: @headerBg;
+			--theme-header-text: @headerText;
+			--theme-header-hover: @headerHover;
+			--theme-mobile-nav: @mobileNavColor;
+			--theme-page-bg: @pageBg;
+			--theme-page-text: @pageText;
+			--theme-footer-bg: @footerBg;
+			--theme-footer-text: @footerText;
+			--theme-footer-heading: @footerHeading;
+		}
+
+		/* Entire Page Background & Text */
+		body, #main, .main-wrapper, .bg-white-dynamic {
+			background-color: var(--theme-page-bg) !important;
+			color: var(--theme-page-text) !important;
+		}
+
+		/* Global Body Copy, Paragraphs, Spans, Lists, Cards, FAQ Text */
+		p, span:not(.badge):not(.btn):not(.fa):not([class*="fa-"]):not(.nav-link), li:not(.nav-item), label, td, th, dt, dd, small, div.text-secondary, .about-description, .hiw-step-text, .testimonial-review, .popular-tour-subtitle, .tour-card-desc, .feature-desc, .mat-subtitle-text, .faq-section-subtitle, .blog-carousel-subtitle, .vid-sub, .orbit-sub, .faq-card-desc, .panel-collapse .panel-body, .panel-collapse .panel-body p {
+			color: var(--theme-page-text) !important;
+		}
+
+		/* Header & Navigation */
+		.navbar-wrapper.scrolled {
+			background: var(--theme-header-bg) !important;
+		}
+		.main-nav .nav-link {
+			color: var(--theme-header-text) !important;
+		}
+		.main-nav .nav-link:hover {
+			color: var(--theme-header-hover) !important;
+		}
+		.main-nav .nav-link::after {
+			background: var(--theme-header-hover) !important;
+		}
+		.navbar-toggler {
+			color: var(--theme-mobile-nav) !important;
+			border-color: var(--theme-mobile-nav) !important;
+		}
+		.navbar-toggler:hover,
+		.navbar-toggler:focus,
+		.navbar-toggler[aria-expanded="true"] {
+			color: var(--theme-header-hover) !important;
+			border-color: var(--theme-header-hover) !important;
+		}
+		.breadcrumbs1_wrapper {
+			background: var(--theme-header-bg) !important;
+		}
+		.breadcrumbs1_wrapper::before {
+			background: var(--theme-header-hover) !important;
+		}
+
+		/* Footer Section */
+		.footer-main, .footer-main .footer-content, .footer-main .footer-bottom {
+			background-color: var(--theme-footer-bg) !important;
+			color: var(--theme-footer-text) !important;
+		}
+		.footer-main *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.footer-col-title):not(.footer-social-label):not(i):not([class*="fa-"]) {
+			color: var(--theme-footer-text) !important;
+		}
+		.footer-main .footer-bottom {
+			background-color: var(--theme-footer-bg) !important;
+			filter: brightness(0.85);
+		}
+		.footer-main .footer-wave svg path {
+			fill: var(--theme-page-bg) !important;
+		}
+		.footer-main .footer-brand-desc, .footer-main .footer-contact-list li a, .footer-main .footer-nav-list li a, .footer-main .footer-copyright, .footer-main .footer-bottom-links a, .footer-main .footer-dev-credit {
+			color: var(--theme-footer-text) !important;
+		}
+		.footer-main .footer-col-title, .footer-main .footer-social-label {
+			color: var(--theme-footer-heading) !important;
+			border-bottom-color: var(--theme-primary) !important;
+		}
+		.footer-main .footer-contact-list li a i, .footer-main .footer-nav-list li a::before, .footer-main .footer-contact-btn {
+			color: var(--theme-primary) !important;
+			border-color: var(--theme-primary);
+		}
+		.footer-main .footer-social-icons a {
+			color: var(--theme-primary) !important;
+			border-color: var(--theme-primary) !important;
+		}
+		.footer-main .footer-social-icons a:hover, .footer-main .footer-contact-btn:hover {
+			background-color: var(--theme-primary) !important;
+			color: #ffffff !important;
+		}
+
+		/* Primary Accent Highlights, Form Submits & Action Buttons */
+		.btn-primary,
+		.btn-theme,
+		.btn-hero-book,
+		.btn-hero-check-availability,
+		#heroCheckAvailabilityBtn,
+		.btn-tour-book,
+		.btn-booking-submit,
+		.btn-inquiry-submit,
+		.btn-submit,
+		.premium-btn,
+		.btn-route-fill,
+		.callback-submit-btn,
+		#callbackFloatBtn,
+		.callback-modal-icon-wrap,
+		button[type="submit"]:not(.btn-watch-video):not(.faq-view-more-btn):not(.btn-about-knowmore):not(.btn-view-all-custom):not(.btn-explore-view-all):not(.mat-discover-btn):not(.mat-viewmore-btn):not(.orbit-view-btn),
+		input[type="submit"],
+		.btn-custom-orange,
+		.faq-btn-expert,
+		.faq-left-icon-wrapper,
+		.faq-feature-icon-box {
+			background: var(--theme-primary) !important;
+			background-color: var(--theme-primary) !important;
+			border-color: var(--theme-primary) !important;
+			color: #ffffff !important;
+		}
+
+		/* Hover States */
+		.btn-primary:hover,
+		.btn-theme:hover,
+		.btn-hero-book:hover,
+		.btn-hero-check-availability:hover,
+		#heroCheckAvailabilityBtn:hover,
+		.btn-tour-book:hover,
+		.btn-booking-submit:hover,
+		.btn-inquiry-submit:hover,
+		.btn-submit:hover,
+		.premium-btn:hover,
+		.btn-route-fill:hover,
+		.callback-submit-btn:hover,
+		#callbackFloatBtn:hover,
+		button[type="submit"]:hover,
+		input[type="submit"]:hover,
+		.faq-btn-expert:hover {
+			filter: brightness(0.88);
+			box-shadow: 0 8px 24px rgba(0,0,0,0.22) !important;
+		}
+
+		/* Secondary / Outline Buttons using primary theme color */
+		.btn-tour-view,
+		.btn-route-outline,
+		.btn-outline-primary {
+			border-color: var(--theme-primary) !important;
+			color: var(--theme-primary) !important;
+		}
+		.btn-tour-view:hover,
+		.btn-route-outline:hover,
+		.btn-outline-primary:hover {
+			background: var(--theme-primary) !important;
+			color: #ffffff !important;
+		}
+
+		/* Text Highlights, Titles & Accent Spans */
+		.bch-gold,
+		.hero-title-orange,
+		.title-accent,
+		.text-primary,
+		.accent-text,
+		.hiw-step-number,
+		.hiw-card-icon,
+		.popular-tour-badge,
+		.tour-badge,
+		.faq-phone-icon,
+		.faq-chevron,
+		.read-more-link,
+		.blog-meta-info,
+		.TitleDesign .bch-gold {
+			color: var(--theme-primary) !important;
+		}
+		.hero-slider-section .owl-dots .owl-dot.active span,
+		.hero-slider-section .owl-nav button.owl-prev:hover,
+		.hero-slider-section .owl-nav button.owl-next:hover,
+		.wave-counter-card:hover .wave-counter-icon-circle {
+			background: var(--theme-primary) !important;
+			border-color: var(--theme-primary) !important;
+		}
+
+		/* Global Responsive Inner-Page Banner (.Wirthcarm) for all devices */
+		/* Base desktop: always display block, full width */
+		.Wirthcarm {
+			width: 100% !important;
+			text-align: center;
+		}
+		.Wirthcarm img {
+			width: 100% !important;
+			max-width: 100% !important;
+			height: auto !important;
+			display: block !important;
+			border-radius: 0 !important;
+			box-shadow: none !important;
+		}
+		/* Tablet */
+		@@media (max-width: 991.98px) {
+			.Wirthcarm {
+				padding: 0 !important;
+				background: transparent !important;
+				border-radius: 0 !important;
+				width: 100% !important;
+			}
+		}
+		/* Mobile */
+		@@media (max-width: 768px) {
+			.Wirthcarm {
+				padding: 0 !important;
+				background: transparent !important;
+				border-radius: 0 !important;
+				width: 100% !important;
+			}
+			.Wirthcarm img {
+				width: 100% !important;
+				max-width: 100% !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				display: block !important;
+			}
+		}
+	</style>
+
+
+
+	@await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="front @(ViewBag.Title == "Home" ? "is-home" : "is-inner")">
+	<div id="main">
+		@await Component.InvokeAsync("Navigation")
+		@RenderBody()
+
+		<!-- ========== GET A CALLBACK – Floating Button & Modal ========== -->
+		@if (ViewBag.HideCallbackWidget == null || !(bool)ViewBag.HideCallbackWidget)
+		{
+			<!-- Sticky Floating Button -->
+			@* <button id="callbackFloatBtn" aria-label="Get a Callback" title="Request a Callback">
+				<span class="callback-icon"><i class="fas fa-phone-alt"></i></span>
+				<span class="callback-label ">Get a Callback</span>
+			</button> *@
+
+			<!-- Callback Modal Overlay -->
+			<div id="callbackModalOverlay" class="callback-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callbackModalTitle">
+				<div class="callback-modal-box">
+					<button class="callback-modal-close" id="callbackModalClose" aria-label="Close">&times;</button>
+					<div class="callback-modal-header">
+						<div class="callback-modal-icon-wrap">
+							<i class="fas fa-headset"></i>
+						</div>
+						<h2 id="callbackModalTitle">Request a Call Back</h2>
+						<p>Our team will contact you as soon as possible.</p>
+					</div>
+					<form id="callbackForm" novalidate>
+						@Html.AntiForgeryToken()
+						<div class="callback-form-group">
+							<label for="cb_Name"><i class="fas fa-user"></i> Full Name <span class="text-danger">*</span></label>
+							<input type="text" id="cb_Name" name="Name" class="callback-input" placeholder="Your full name" required />
+							<span class="callback-error" id="err_Name"></span>
+						</div>
+						<div class="callback-form-group">
+							<label for="cb_Phone"><i class="fas fa-mobile-alt"></i> Phone Number <span class="text-danger">*</span></label>
+							<input type="tel" id="cb_Phone" name="PhoneNumber" class="callback-input" placeholder="10-digit mobile number" maxlength="15" required />
+							<span class="callback-error" id="err_Phone"></span>
+						</div>
+						<div class="callback-form-group">
+							<label for="cb_Time"><i class="fas fa-clock"></i> Preferred Callback Time</label>
+							<select id="cb_Time" name="PreferredTime" class="callback-input">
+								<option value="">Anytime</option>
+								<option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+								<option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+								<option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+							</select>
+						</div>
+						<div class="callback-form-group">
+							<label for="cb_Notes"><i class="fas fa-comment-dots"></i> Message (Optional)</label>
+							<textarea id="cb_Notes" name="Notes" class="callback-input" rows="2" placeholder="Tell us how we can help…"></textarea>
+						</div>
+						<button type="submit" class="callback-submit-btn" id="callbackSubmitBtn">
+							<i class="fas fa-paper-plane mr-1"></i> Request Callback
+						</button>
+					</form>
+					<div id="callbackSuccess" class="callback-success-msg" style="display:none;">
+						<div class="callback-success-icon"><i class="fas fa-check-circle"></i></div>
+						<h3>Thank You!</h3>
+						<p>We've received your request and will call you back shortly.</p>
+					</div>
+				</div>
+			</div>
+
+			<style>
+				/* ===== Floating Callback Button ===== */
+				#callbackFloatBtn {
+					position: fixed;
+					bottom: 32px;
+					right: 28px;
+					z-index: 9990;
+					background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+					color: #fff;
+					border: none;
+					border-radius: 50px;
+					padding: 14px 24px 14px 18px;
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					font-size: 15px;
+					font-weight: 700;
+					cursor: pointer;
+					box-shadow: 0 6px 24px rgba(247,151,30,0.45);
+					transition: transform 0.22s cubic-bezier(.4,2,.6,1), box-shadow 0.22s ease;
+					letter-spacing: 0.3px;
+				}
+				#callbackFloatBtn:hover {
+					transform: translateY(-4px) scale(1.04);
+					box-shadow: 0 12px 32px rgba(247,151,30,0.55);
+				}
+				#callbackFloatBtn:active { transform: scale(0.97); }
+				.callback-icon {
+					background: rgba(255,255,255,0.22);
+					border-radius: 50%;
+					width: 36px; height: 36px;
+					display: flex; align-items: center; justify-content: center;
+					font-size: 17px;
+					animation: phonePulse 1.8s infinite;
+				}
+				@@keyframes phonePulse {
+					0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+					50% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+				}
+
+				/* ===== Modal Overlay ===== */
+				.callback-modal-overlay {
+					display: none;
+					position: fixed;
+					inset: 0;
+					z-index: 9999;
+					background: rgba(10, 20, 40, 0.55);
+					backdrop-filter: blur(4px);
+					align-items: center;
+					justify-content: center;
+					animation: fadeInOverlay 0.25s ease;
+				}
+				.callback-modal-overlay.active { display: flex; }
+				@@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+				.callback-modal-box {
+					background: #fff;
+					border-radius: 20px;
+					padding: 36px 32px 32px;
+					max-width: 460px;
+					width: 94%;
+					position: relative;
+					box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+					animation: slideUp 0.3s cubic-bezier(.4,2,.6,1);
+				}
+				@@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+				.callback-modal-close {
+					position: absolute;
+					top: 14px; right: 18px;
+					background: none;
+					border: none;
+					font-size: 26px;
+					color: #aaa;
+					cursor: pointer;
+					line-height: 1;
+					transition: color 0.2s;
+				}
+				.callback-modal-close:hover { color: #f7971e; }
+
+				.callback-modal-header { text-align: center; margin-bottom: 24px; }
+				.callback-modal-icon-wrap {
+					width: 64px; height: 64px;
+					background: linear-gradient(135deg, #f7971e, #ffd200);
+					border-radius: 50%;
+					display: flex; align-items: center; justify-content: center;
+					font-size: 28px; color: #fff;
+					margin: 0 auto 14px;
+					box-shadow: 0 6px 20px rgba(247,151,30,0.35);
+				}
+				.callback-modal-header h2 {
+					font-size: 22px;
+					font-weight: 800;
+					color: #1a1a2e;
+					margin-bottom: 4px;
+				}
+				.callback-modal-header p {
+					color: #777;
+					font-size: 14px;
+					margin: 0;
+				}
+
+				/* ===== Form Styles ===== */
+				.callback-form-group { margin-bottom: 16px; }
+				.callback-form-group label {
+					display: block;
+					font-size: 13px;
+					font-weight: 600;
+					color: #444;
+					margin-bottom: 6px;
+				}
+				.callback-form-group label i { margin-right: 5px; color: #f7971e; }
+				.callback-input {
+					width: 100%;
+					padding: 11px 14px;
+					border: 2px solid #e8e8e8;
+					border-radius: 10px;
+					font-size: 14px;
+					color: #333;
+					background: #fafafa;
+					transition: border-color 0.2s, box-shadow 0.2s;
+					outline: none;
+					box-sizing: border-box;
+				}
+				.callback-input:focus {
+					border-color: #f7971e;
+					box-shadow: 0 0 0 3px rgba(247,151,30,0.12);
+					background: #fff;
+				}
+				.callback-error { display: block; color: #e74c3c; font-size: 12px; margin-top: 4px; }
+
+				.callback-submit-btn {
+					width: 100%;
+					padding: 14px;
+					background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+					color: #fff;
+					border: none;
+					border-radius: 10px;
+					font-size: 15px;
+					font-weight: 700;
+					cursor: pointer;
+					margin-top: 6px;
+					transition: opacity 0.2s, transform 0.15s;
+					box-shadow: 0 4px 16px rgba(247,151,30,0.3);
+					letter-spacing: 0.3px;
+				}
+				.callback-submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+				.callback-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+				/* ===== Success State ===== */
+				.callback-success-msg {
+					text-align: center;
+					padding: 10px 0 4px;
+				}
+				.callback-success-icon {
+					font-size: 54px;
+					color: #27ae60;
+					margin-bottom: 12px;
+					animation: popIn 0.4s cubic-bezier(.4,2,.6,1);
+				}
+				@@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+				.callback-success-msg h3 { font-size: 20px; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; }
+				.callback-success-msg p { color: #666; font-size: 14px; }
+
+				@@media (max-width: 480px) {
+					#callbackFloatBtn .callback-label { display: none; }
+					#callbackFloatBtn { border-radius: 50%; padding: 16px; }
+					.callback-modal-box { padding: 28px 18px 24px; }
+				}
+			</style>
+
+			<script>
+				(function () {
+					var btn = document.getElementById('callbackFloatBtn');
+					var overlay = document.getElementById('callbackModalOverlay');
+					var closeBtn = document.getElementById('callbackModalClose');
+					var form = document.getElementById('callbackForm');
+					var successDiv = document.getElementById('callbackSuccess');
+					var submitBtn = document.getElementById('callbackSubmitBtn');
+
+					function openModal() {
+						overlay.classList.add('active');
+						document.body.style.overflow = 'hidden';
+					}
+					function closeModal() {
+						overlay.classList.remove('active');
+						document.body.style.overflow = '';
+					}
+
+					btn.addEventListener('click', openModal);
+					closeBtn.addEventListener('click', closeModal);
+					overlay.addEventListener('click', function (e) {
+						if (e.target === overlay) closeModal();
+					});
+					document.addEventListener('keydown', function (e) {
+						if (e.key === 'Escape') closeModal();
+					});
+
+					form.addEventListener('submit', function (e) {
+						e.preventDefault();
+						var name = document.getElementById('cb_Name').value.trim();
+						var phone = document.getElementById('cb_Phone').value.trim();
+						var valid = true;
+
+						document.getElementById('err_Name').textContent = '';
+						document.getElementById('err_Phone').textContent = '';
+
+						if (!name) { document.getElementById('err_Name').textContent = 'Please enter your name.'; valid = false; }
+						if (!phone || !/^\d{10,15}$/.test(phone)) { document.getElementById('err_Phone').textContent = 'Enter a valid phone number (10–15 digits).'; valid = false; }
+						if (!valid) return;
+
+						submitBtn.disabled = true;
+						submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Sending…';
+
+						var token = form.querySelector('input[name="__RequestVerificationToken"]').value;
+						var data = new FormData(form);
+
+						fetch('/CallbackRequests/Submit', {
+							method: 'POST',
+							headers: { 'RequestVerificationToken': token },
+							body: data
+						})
+						.then(function (r) { return r.json(); })
+						.then(function (res) {
+							if (res.success) {
+								form.style.display = 'none';
+								successDiv.style.display = 'block';
+								setTimeout(closeModal, 3200);
+							} else {
+								submitBtn.disabled = false;
+								submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-1"></i> Request Callback';
+								alert(res.message || 'Something went wrong. Please try again.');
+							}
+						})
+						.catch(function () {
+							submitBtn.disabled = false;
+							submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-1"></i> Request Callback';
+							alert('Network error. Please try again.');
+						});
+					});
+
+					// Reset form on close
+					overlay.addEventListener('transitionend', function () {
+						if (!overlay.classList.contains('active')) {
+							form.reset();
+							form.style.display = '';
+							successDiv.style.display = 'none';
+							submitBtn.disabled = false;
+							submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-1"></i> Request Callback';
+						}
+					});
+				})();
+			</script>
+		}
+		<!-- ========== END GET A CALLBACK ========== -->
+
+		@await Component.InvokeAsync("Footer")
+	</div>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+	@* <script src="https://cdn.jsdelivr.net/npm/@@srexi/purecounterjs/dist/purecounter_vanilla.js"></script> *@
+	@* <script> *@
+	@* 	new PureCounter(); *@
+	@* </script> *@
+
+	<script src="~/js/jquery-ui.js" asp-append-version="true"></script>
+	<script src="~/js/jquery-migrate-1.2.1.min.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.easing.1.3.js" asp-append-version="true"></script>
+	<script src="~/js/superfish.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.superslides.js" asp-append-version="true"></script>
+	@* Removed duplicate bootstrap.min.js - using CDN version below *@
+	<script src="~/js/select2.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.parallax-1.1.3.resize.js" asp-append-version="true"></script>
+	<script src="~/js/SmoothScroll.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.appear.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.caroufredsel.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.touchSwipe.min.js" asp-append-version="true"></script>
+	<script src="~/js/jquery.ui.totop.js" asp-append-version="true"></script>
+
+	<!-- Add jQuery Validate -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+	<!-- Owl Carousel (only include once) -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+	<!-- Optional Popper and Bootstrap CDN (if needed) - Bootstrap 4 requires Popper -->
+	<script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@@4.5.2/dist/js/bootstrap.min.js"></script>
+
+	<script>
+		$(document).ready(function () {
+			if ($(".hero-slider").length) {
+				$(".hero-slider").owlCarousel({
+					items: 1, // Set the number of items to show (1 for a banner)
+					loop: true, // Enable loop
+					margin: 0, // Set the margin between items
+					nav: true, // Show navigation arrows
+					autoplay: true, // Enable autoplay
+					autoplayTimeout: 6000, // Set autoplay timeout in milliseconds
+					autoplayHoverPause: true // Pause autoplay on hover
+				});
+			}
+
+			if ($(".vendor-carousel").length) {
+				$(".vendor-carousel").owlCarousel({
+					loop: true,
+					margin: 45,
+					dots: false,
+					autoplay: true,
+					smartSpeed: 1000,
+					responsive: {
+						0: { items: 2 },
+						576: { items: 4 },
+						768: { items: 6 },
+						992: { items: 8 }
+					}
+				});
+			}
+
+			// Fix navbar toggle - ensure Bootstrap collapse works properly
+			// Remove any duplicate event handlers that might cause auto-close
+			$('.navbar-toggler').off('click.bs.collapse.data-api');
+		});
+	</script>
+
+
+	<script src="~/js/script.js" asp-append-version="true"></script>
+	@if (TempData["_alert.type"] != null)
+	{
+		<script src="~/lib/notify/notify.min.js" asp-append-version="true"></script>
+		<script>
+			$(document).ready(function () {
+				$.notify('@TempData["_alert.title"]', '@TempData["_alert.type"]');
+			});
+		</script>
+	}
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
+

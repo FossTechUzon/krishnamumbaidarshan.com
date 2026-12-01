@@ -1,0 +1,211 @@
+
+<ul style="background-color: #233d81;" class="navbar-nav  sidebar sidebar-dark accordion" id="accordionSidebar">
+
+    <!-- Sidebar - Brand -->
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-area="FossTech" asp-controller="FossTech" asp-action="Index">
+        <div class="sidebar-brand-icon">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="sidebar-brand-text mx-3">Admin Panel</div>
+    </a>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0">
+
+    <!-- Nav Item - Dashboard -->
+    <li class="nav-item active">
+        <a class="nav-link" asp-area="FossTech" asp-controller="FossTech" asp-action="Index">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider">
+
+    <!-- Heading -->
+    <div class="sidebar-heading">
+        Interface
+    </div>
+
+    <!-- Nav Item - Pages Collapse Menu -->
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+           aria-expanded="true" aria-controls="collapseTwo">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>Manage Customers</span>
+        </a>
+        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="CareerEnquiries" asp-action="Index">Career Enquiries</a> *@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="ContactMessages" asp-action="Index">Enquiries</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="CallbackRequests" asp-action="Index">
+                    <i class="fas fa-phone-alt mr-1" style="color:#f7971e;"></i> Callback Requests
+                </a>
+                @*<a class="collapse-item" asp-area="FossTech" asp-controller="Reviews">Product Reviews</a>*@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Testimonials" asp-action="Index">Testimonials</a>
+                @*<a class="collapse-item" asp-area="FossTech" asp-controller="Subscribers" asp-action="Index">Newsletter Subscribers</a>*@
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="Quotes" asp-action="Index">Quotes</a> *@
+            </div>
+        </div>
+    </li>
+
+
+    <!-- Nav Item - Utilities Collapse Menu -->
+@*    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+           aria-expanded="true" aria-controls="collapseUtilities">
+            <i class="fas fa-fw fa-wrench"></i>
+            <span>Manage Inventory</span>
+        </a>
+        <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+             data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Orders" asp-action="Index">Total Orders</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="AbandonedCart" asp-action="Index">Abandoned Carts</a>*@
+                @*<a class="collapse-item" asp-area="FossTech" asp-controller="Invoices" asp-action="Index">Invoices</a>*@
+                @*<a class="collapse-item" asp-area="FossTech" asp-controller="PincodeBasedShippings" asp-action="Index">Pincode Based Shipping</a>*@
+            @*</div>
+        </div>
+    </li>*@
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsecoins"
+           aria-expanded="true" aria-controls="collapseUtilities">
+            <i class="fas fa-fw fa-wrench"></i>
+            <span>Manage Profile</span>
+        </a>
+        <div id="collapsecoins" class="collapse" aria-labelledby="headingUtilities"
+             data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="BusinessProfile" asp-action="Index">Business Profile</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="MultipleAddresses" asp-action="Index">Multiple Addresses</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="AboutUs" asp-action="Index">About</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Teams" asp-action="Index">Our Team</a>
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="Vendors" asp-action="Index">Our Vendors</a> *@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Logoes" asp-action="Index">Logo & Favicon Images</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Images" asp-action="Index">Image Gallery</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="SliderImages" asp-action="Index">Slider/Banner Images</a>
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="Packages" asp-action="Index">Packages</a> *@
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="Careers" asp-action="Index">Careers</a> *@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Features" asp-action="Index">Features</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="FeaturesEctions" asp-action="Index">Features Sections</a>
+
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Steps" asp-action="Index">Steps</a>
+            </div>
+        </div>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsecontent"
+           aria-expanded="true" aria-controls="collapseUtilities">
+            <i class="fas fa-fw fa-wrench"></i>
+            <span>Manage Content</span>
+        </a>
+        <div id="collapsecontent" class="collapse" aria-labelledby="headingUtilities"
+             data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Places" asp-action="Index">Places </a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="HaltingPoints" asp-action="Index">
+                    <i class="fas fa-map-pin mr-1" style="color:#f25c05;"></i> Halting Points
+                </a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Products" asp-action="Index">Catalogues </a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Categories" asp-action="Index">Category</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="TravelRoutes" asp-action="Index">Travel Routes</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="PickupPoints" asp-action="Index">Pickup Points</a>
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="mumbaiDarshanTravel" asp-action="Index">CHALO MUMBAI  Travel</a> *@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="TopSellingTours" asp-action="Index">Top Celling Tower</a>
+
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Meals" asp-action="Index">Meals</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Breakfasts" asp-action="Index">Breakfast</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Coupons" asp-action="Index">Coupons</a>
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="ProdutFaqs" asp-action="Index">Catalogue FAQ's</a> *@
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Posts" asp-action="Index">Blog</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Pages" asp-action="Index">Custom Pages</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="FAQs" asp-action="Index">FAQ's</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Counters" asp-action="Index">Counter</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Videos" asp-action="Index">
+                    <i class="fas fa-video mr-1" style="color:#f7971e;"></i> Videos
+                </a>
+                @* <a class="collapse-item" asp-area="FossTech" asp-controller="ExternalLinks" asp-action="Index">External Links</a> *@
+            </div>
+        </div>
+    </li>
+    <!-- Divider -->
+    <hr class="sidebar-divider">
+
+    <!-- Heading -->
+    <div class="sidebar-heading">
+        Addons
+    </div>
+
+    <!-- Nav Item - Pages Collapse Menu -->
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+           aria-expanded="true" aria-controls="collapsePages">
+            <i class="fas fa-fw fa-folder"></i>
+            <span>SEO Functions</span>
+        </a>
+        <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Seos" asp-action="Index">SEO Setting</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="SEO" asp-action="Index">Sitemap</a>
+            </div>
+        </div>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages1"
+           aria-expanded="true" aria-controls="collapsePages">
+            <i class="fas fa-fw fa-folder"></i>
+            <span>Settings</span>
+        </a>
+        <div id="collapsePages1" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Colors" asp-action="Index"><i class="fas fa-palette text-primary mr-1"></i> Color Combination</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Fonts" asp-action="Index"><i class="fas fa-font text-info mr-1"></i> Font Typography Setup</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Menus" asp-action="Index">Navigation Menu System</a>
+                <a class="collapse-item" asp-area="FossTech" asp-action="Index" asp-controller="Users">My Account</a>
+                <a class="collapse-item" asp-area="FossTech" asp-action="Index" asp-controller="WebSettings">Web Settings</a>
+                <a class="collapse-item" asp-area="FossTech" asp-action="Now" asp-controller="BackUp">BackUp Database</a>
+            </div>
+        </div>
+
+    </li>
+
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages2"
+           aria-expanded="true" aria-controls="collapsePages">
+            <i class="fas fa-fw fa-folder"></i>
+            <span>Miscellaneous Settings</span>
+        </a>
+        <div id="collapsePages2" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Colors" asp-action="Index"><i class="fas fa-palette text-primary mr-1"></i> Color Combination</a>
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Menus" asp-action="Index"> Navigation Tab</a>
+
+                <a class="collapse-item" asp-area="FossTech" asp-controller="Taxes" asp-action="Index">Tax Details</a>
+                <a class="collapse-item" asp-area="FossTech" asp-action="Index" asp-controller="Users">Users</a>
+            </div>
+        </div>
+    </li>
+
+    <!-- Nav Item - Tables -->
+    @* <li class="nav-item">
+    <a class="nav-link" href="tables.html">
+    <i class="fas fa-fw fa-table"></i>
+    <span>Tables</span></a>
+    </li>*@
+
+    <!-- Divider -->
+    <hr class="sidebar-divider d-none d-md-block">
+
+    <!-- Sidebar Toggler (Sidebar) -->
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
+
+    <!-- Sidebar Message -->
+
+
+</ul>

@@ -1,0 +1,87 @@
+﻿@model FossTech.Models.Deal
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h1>Add Deal</h1>
+            <hr />
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group">
+                    <label asp-for="ProductId" class="control-label"></label>
+                    <select asp-for="ProductId" data-style="btn-info" data-live-search="true" class="selectpicker form-control" asp-items="ViewBag.ProductId"></select>
+                    <span asp-validation-for="ProductId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label name="Price" class="control-label">Regular Price</label>
+                    <input id="regular_price" disabled class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Price" class="control-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Date" class="control-label"></label>
+                    <input asp-for="Date" class="form-control" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+    @section styles
+{
+        <link href="~/lib/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
+    }
+    @section Scripts {
+
+    <script>
+        var productId = $('#ProductId').val()
+        if (productId) {
+            $.ajax({
+                type: 'GET',
+                url: `/api/products1/${productId}`,
+                dataType: 'json'
+            }).done(function (res) {
+                //console.log(res.basePrice)
+                $('#regular_price').val(res.basePrice)
+            }).fail(function (err) {
+                alert(err)
+            });
+        }
+    
+
+        $('#ProductId').on('change', function () {
+            //console.log(this.value)
+            $.ajax({
+                type: 'GET',
+                url: `/api/products1/${this.value}`,
+                dataType: 'json'
+            }).done(function (res) {
+                console.log(res.basePrice)
+                $('#regular_price').val(res.basePrice)
+            }).fail(function (err) {
+                alert(err)
+            });
+        });
+    </script>
+
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+        <script src="~/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
+    }
+</div>

@@ -1,0 +1,411 @@
+@model IEnumerable<FossTech.Models.Order>
+
+@{
+	ViewData["Title"] = "Orders & Bookings";
+	int totalOrders = Model?.Count() ?? 0;
+	double totalAmount = Model?.Sum(o => o.Amount) ?? 0;
+	var successOrders = Model?.Where(o => (o.PaymentStatus ?? "").Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || (o.PaymentStatus ?? "").Equals("Paid", StringComparison.OrdinalIgnoreCase)).ToList() ?? new List<FossTech.Models.Order>();
+	double successAmount = successOrders.Sum(o => o.Amount);
+	int totalPassengers = Model?.Sum(o => o.NumberOfPassengers) ?? 0;
+
+	string selectedTravelDate = Context.Request.Query["travelDate"].ToString();
+	string selectedBookingDate = Context.Request.Query["bookingDate"].ToString();
+	string selectedStatus = Context.Request.Query["status"].ToString();
+	string selectedBusType = Context.Request.Query["busType"].ToString();
+	string selectedTravelPoint = Context.Request.Query["travelPoint"].ToString();
+	string selectedPickUpPoint = Context.Request.Query["pickUpPoint"].ToString();
+}
+
+<div class="col-sm-12">
+	<!-- TOP STATS CARDS -->
+	<div class="row mb-3">
+		<div class="col-xl-3 col-md-6 mb-2">
+			<div class="card shadow-sm border-left-primary h-100 py-2">
+				<div class="card-body py-2">
+					<div class="d-flex align-items-center justify-content-between">
+						<div>
+							<div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Orders</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">@totalOrders</div>
+						</div>
+						<div><i class="fas fa-receipt fa-2x text-gray-300"></i></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 mb-2">
+			<div class="card shadow-sm border-left-success h-100 py-2">
+				<div class="card-body py-2">
+					<div class="d-flex align-items-center justify-content-between">
+						<div>
+							<div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Amount</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">₹@totalAmount.ToString("F2")</div>
+						</div>
+						<div><i class="fas fa-rupee-sign fa-2x text-gray-300"></i></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 mb-2">
+			<div class="card shadow-sm border-left-info h-100 py-2">
+				<div class="card-body py-2">
+					<div class="d-flex align-items-center justify-content-between">
+						<div>
+							<div class="text-xs font-weight-bold text-info text-uppercase mb-1">Paid / Success</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">₹@successAmount.ToString("F2")</div>
+							<div class="text-xs text-muted">(@successOrders.Count Orders)</div>
+						</div>
+						<div><i class="fas fa-check-circle fa-2x text-gray-300"></i></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 mb-2">
+			<div class="card shadow-sm border-left-warning h-100 py-2">
+				<div class="card-body py-2">
+					<div class="d-flex align-items-center justify-content-between">
+						<div>
+							<div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Total Passengers</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">@totalPassengers Seats</div>
+						</div>
+						<div><i class="fas fa-users fa-2x text-gray-300"></i></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- MAIN CARD -->
+	<div class="card shadow mb-4">
+		<div class="card-header py-3 d-flex flex-wrap align-items-center justify-content-between">
+			<h5 class="m-0 font-weight-bold text-primary">
+				<i class="fas fa-clipboard-list mr-2"></i>Orders List (@totalOrders)
+			</h5>
+			<div class="text-muted small">
+				Showing filtered booking records
+			</div>
+		</div>
+
+		<div class="card-body">
+			<!-- Filter Section -->
+			<div class="bg-light p-3 rounded mb-3 border">
+				<div class="d-flex align-items-center mb-2">
+					<i class="fas fa-filter text-primary mr-2"></i>
+					<strong class="text-dark small text-uppercase">Filter Orders</strong>
+				</div>
+				<form method="get">
+					<div class="form-row">
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="travelDate">Travel Date:</label>
+							<input type="date" id="travelDate" name="travelDate" class="form-control form-control-sm" value="@selectedTravelDate" />
+						</div>
+
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="bookingDate">Booking Date:</label>
+							<input type="date" id="bookingDate" name="bookingDate" class="form-control form-control-sm" value="@selectedBookingDate" />
+						</div>
+
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="status">Status:</label>
+							<select id="status" name="status" class="form-control form-control-sm" asp-items="@(new SelectList(ViewBag.StatusList, selectedStatus))">
+								<option value="">All Statuses</option>
+							</select>
+						</div>
+
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="busType">Bus Type:</label>
+							<select id="busType" name="busType" class="form-control form-control-sm" asp-items="@(new SelectList(ViewBag.BusTypeList, selectedBusType))">
+								<option value="">All Bus Types</option>
+							</select>
+						</div>
+
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="travelPoint">Travel Route:</label>
+							<select id="travelPoint" name="travelPoint" class="form-control form-control-sm" asp-items="@(new SelectList(ViewBag.TravelPointList, selectedTravelPoint))">
+								<option value="">All Routes</option>
+							</select>
+						</div>
+
+						<div class="col-lg-2 col-md-4 col-sm-6 mb-2">
+							<label class="small text-muted font-weight-bold mb-1" for="pickUpPoint">Pickup Point:</label>
+							<select id="pickUpPoint" name="pickUpPoint" class="form-control form-control-sm" asp-items="@(new SelectList(ViewBag.PickUpPointList, selectedPickUpPoint))">
+								<option value="">All Pickup Points</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="d-flex align-items-center mt-2" style="gap: 8px;">
+						<button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm font-weight-bold">
+							<i class="fas fa-search mr-1"></i> Apply Filter
+						</button>
+						<a href="/Fosstech/Orders" class="btn btn-outline-secondary btn-sm px-3">
+							<i class="fas fa-undo mr-1"></i> Reset
+						</a>
+					</div>
+				</form>
+			</div>
+
+			<!-- Bulk Actions Form -->
+			<form asp-action="BulkDelete" method="post" id="bulkDeleteForm">
+				@Html.AntiForgeryToken()
+				<div class="mb-3 d-flex align-items-center justify-content-between flex-wrap" style="gap: 10px;">
+					<div class="d-flex align-items-center" style="gap: 12px;">
+						<label class="mb-0 font-weight-bold small text-dark cursor-pointer">
+							<input type="checkbox" id="selectAll" /> Select All
+						</label>
+						<button type="submit" class="btn btn-danger btn-sm shadow-sm" onclick="return confirm('Are you sure you want to delete selected orders?')">
+							<i class="fas fa-trash-alt mr-1"></i> Delete Selected
+						</button>
+					</div>
+					<div class="small text-muted">
+						<i class="fas fa-info-circle mr-1"></i> Click on <strong>PDF</strong> to download passenger booking ticket
+					</div>
+				</div>
+
+				<div class="table-responsive">
+					<table id="simpletable" class="table table-striped table-bordered table-hover nowrap w-100">
+						<thead class="thead-light">
+							<tr style="font-size: 13px;">
+								<th class="no-sort text-center" style="width: 36px; min-width: 36px;"><input type="checkbox" id="selectAllHeader" /></th>
+								<th style="min-width: 140px;">Payment ID</th>
+								<th style="min-width: 170px;">Transaction ID</th>
+								<th style="min-width: 110px;">Amount</th>
+								<th style="min-width: 110px;">Status</th>
+								<th style="min-width: 80px;">Bus</th>
+								<th class="text-center" style="min-width: 80px;">Seats</th>
+								<th style="min-width: 160px;">Passenger Name</th>
+								<th style="min-width: 170px;">Booking Date</th>
+								<th style="min-width: 130px;">Travel Date</th>
+
+								<!-- END COLUMNS: Mobile, Email, Route, Pickup -->
+								<th style="min-width: 140px;">Mobile Number</th>
+								<th style="min-width: 180px;">Email</th>
+								<th style="min-width: 160px;">Route</th>
+								<th style="min-width: 250px;">Pickup (Location / Area / Time)</th>
+								<th class="no-sort text-center" style="min-width: 90px;">PDF</th>
+								<th class="no-sort text-center" style="min-width: 80px;">Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var item in Model)
+							{
+								<tr style="font-size: 12.5px;">
+									<td class="text-center">
+										<input type="checkbox" name="ids" value="@item.Id" class="row-check" />
+									</td>
+									<td>
+										<code style="font-size: 11px; color: #334155; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; border: 1px solid #e2e8f0; white-space: nowrap;">
+											@(string.IsNullOrEmpty(item.PaymentId) ? "-" : item.PaymentId)
+										</code>
+									</td>
+									<td>
+										<code style="font-size: 11px; color: #334155; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; border: 1px solid #e2e8f0; white-space: nowrap;">
+											@(string.IsNullOrEmpty(item.TransactionId) ? "-" : item.TransactionId)
+										</code>
+									</td>
+									<td style="font-weight: 800; color: #16a34a; font-size: 13px; white-space: nowrap;">
+										₹@item.Amount.ToString("F2")
+									</td>
+									<td style="white-space: nowrap;">
+										@if ((item.PaymentStatus ?? "").Equals("SUCCESS", StringComparison.OrdinalIgnoreCase) || (item.PaymentStatus ?? "").Equals("Paid", StringComparison.OrdinalIgnoreCase))
+										{
+											<span class="badge badge-success px-2 py-1"><i class="fas fa-check-circle mr-1"></i>SUCCESS</span>
+										}
+										else if ((item.PaymentStatus ?? "").Equals("Pending", StringComparison.OrdinalIgnoreCase))
+										{
+											<span class="badge badge-warning px-2 py-1"><i class="fas fa-clock mr-1"></i>Pending</span>
+										}
+										else
+										{
+											<span class="badge badge-danger px-2 py-1"><i class="fas fa-times-circle mr-1"></i>@(item.PaymentStatus ?? "Failed")</span>
+										}
+									</td>
+									<td><span class="badge badge-light border">@item.BusType</span></td>
+									<td class="text-center font-weight-bold">
+										<span class="badge badge-info px-2 py-1" style="font-size: 12px;">@item.NumberOfPassengers</span>
+									</td>
+									<td style="white-space: nowrap;"><strong>@(item.Address?.FullName ?? "-")</strong></td>
+									<td class="text-muted" style="font-size: 12px; white-space: nowrap;">@item.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</td>
+									<td style="white-space: nowrap;"><strong class="text-dark">@item.TravelDate.ToString("dd-MMM-yyyy")</strong></td>
+
+									<!-- END COLUMNS: Mobile, Email, Route, Pickup -->
+									<td style="white-space: nowrap;">
+										@if (!string.IsNullOrEmpty(item.Address?.MobileNumber))
+										{
+											<a href="tel:@item.Address.MobileNumber" class="text-primary font-weight-bold" style="text-decoration: none;">
+												<i class="fas fa-phone-alt text-muted mr-1" style="font-size: 10px;"></i>@item.Address.MobileNumber
+											</a>
+										}
+										else
+										{
+											<span class="text-muted">-</span>
+										}
+									</td>
+									<td style="white-space: nowrap;">
+										@if (!string.IsNullOrEmpty(item.Address?.Email))
+										{
+											<a href="mailto:@item.Address.Email" class="text-dark" style="font-size: 11.5px; text-decoration: none;" title="@item.Address.Email">
+												<i class="fas fa-envelope text-muted mr-1" style="font-size: 10px;"></i>@item.Address.Email
+											</a>
+										}
+										else
+										{
+											<span class="text-muted">-</span>
+										}
+									</td>
+									<td style="white-space: nowrap;">
+										<span class="badge badge-light border font-weight-bold" style="font-size: 12px; color: #1e293b;">@item.Name</span>
+									</td>
+									<td style="white-space: nowrap;">
+										<div style="line-height: 1.35;">
+											<strong>@item.Location</strong>
+											<div class="text-muted" style="font-size: 11px;">@item.Area &bull; @item.Time.ToShortTimeString()</div>
+										</div>
+									</td>
+									<td class="text-center" style="vertical-align: middle; white-space: nowrap;">
+										<a href="/BookNow/ThankYouTicket/@item.Id?downloadPdf=true" target="_blank" class="btn btn-sm btn-danger text-white shadow-sm" style="font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px;" title="Download Booking Ticket PDF">
+											<i class="fas fa-file-pdf"></i> PDF
+										</a>
+									</td>
+									<td class="text-center" style="vertical-align: middle; white-space: nowrap;">
+										<div class="dropdown">
+											<button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-toggle="dropdown" style="padding: 3px 8px;">
+												<i class="fa fa-cog"></i>
+											</button>
+											<div class="dropdown-menu dropdown-menu-right shadow">
+												<a class="dropdown-item text-primary" asp-action="Details" asp-route-id="@item.Id"><i class="fas fa-eye mr-2"></i> View Details</a>
+												<a class="dropdown-item text-danger" href="/BookNow/ThankYouTicket/@item.Id?downloadPdf=true" target="_blank"><i class="fas fa-file-pdf mr-2"></i> Download PDF</a>
+												<a class="dropdown-item text-success" asp-action="Edit" asp-route-id="@item.Id"><i class="fas fa-edit mr-2"></i> Edit Order</a>
+												<div class="dropdown-divider"></div>
+												<a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="fas fa-trash-alt mr-2"></i> Delete</a>
+											</div>
+										</div>
+									</td>
+								</tr>
+							}
+						</tbody>
+						<tfoot style="background-color: #f8fafc; font-weight: 700; border-top: 2px solid #cbd5e1;">
+							<tr style="font-size: 12px; white-space: nowrap;">
+								<td colspan="3" class="text-right text-uppercase" style="letter-spacing: 0.5px;">Total:</td>
+								<td style="color: #16a34a; font-size: 13px; font-weight: 800;">₹@totalAmount.ToString("F2")</td>
+								<td><span class="badge badge-success">₹@successAmount.ToString("F2") Paid</span></td>
+								<td></td>
+								<td class="text-center"><span class="badge badge-info px-2 py-1">@totalPassengers Seats</span></td>
+								<td><strong>@totalOrders Orders</strong></td>
+								<td colspan="8"></td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section styles {
+	<link rel="stylesheet" type="text/css" href="/lib/DataTables/DataTables-1.10.20/css/jquery.dataTables.min.css" />
+	<link rel="stylesheet" type="text/css" href="/lib/DataTables/Buttons-1.6.1/css/buttons.dataTables.min.css" />
+	<style>
+		.cursor-pointer { cursor: pointer; }
+		.table-responsive {
+			overflow-x: auto !important;
+			-webkit-overflow-scrolling: touch;
+			width: 100% !important;
+		}
+		#simpletable {
+			width: 100% !important;
+			border-collapse: collapse !important;
+		}
+		#simpletable th, 
+		#simpletable td { 
+			vertical-align: middle !important; 
+			white-space: nowrap !important;
+			padding: 10px 14px !important;
+		}
+		#simpletable thead th {
+			background-color: #f8f9fc !important;
+			color: #4e73df !important;
+			font-weight: 700 !important;
+			border-bottom: 2px solid #e3e6f0 !important;
+			white-space: nowrap !important;
+		}
+		#simpletable tbody tr:hover { 
+			background-color: #f1f5f9 !important; 
+		}
+		div.dataTables_wrapper div.dataTables_filter input { 
+			border-radius: 4px; 
+			padding: 4px 8px; 
+			border: 1px solid #cbd5e1; 
+		}
+	</style>
+}
+
+@section Scripts {
+	<script type="text/javascript" src="/lib/DataTables/DataTables-1.10.20/js/jquery.dataTables.min.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/vfs_fonts.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+	<script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.print.min.js"></script>
+
+	<script type="text/javascript">
+		$(document).ready(function() {
+			var table = $('#simpletable').DataTable({
+				"autoWidth": false,
+				"lengthMenu": [ [ 25, 50, 100, 250, -1], [ 25, 50, 100, 250, "All"] ],
+				"pageLength": 50,
+				dom: 'lBfrtip',
+				buttons: [
+					{
+						extend: 'excel',
+						title: 'Orders_Export',
+						className: 'btn btn-sm btn-outline-success',
+						exportOptions: {
+							columns: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ]
+						}
+					}, 
+					{
+						extend: 'csv',
+						title: 'Orders_Export',
+						className: 'btn btn-sm btn-outline-info',
+						exportOptions: {
+							columns: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ]
+						}
+					},
+					{
+						extend: 'print',
+						title: 'Orders',
+						className: 'btn btn-sm btn-outline-primary',
+						exportOptions: {
+							columns: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ]
+						}
+					}
+				],
+				"order": [],
+				"columnDefs": [ {
+					"targets"  : 'no-sort',
+					"orderable": false,
+				}],
+				"language": {
+					"search": "_INPUT_",
+					"searchPlaceholder": "Search orders..."
+				}
+			});
+
+			$('#selectAll, #selectAllHeader').on('change', function(){
+				const checked = $(this).is(':checked');
+				$('#selectAll, #selectAllHeader').prop('checked', checked);
+				$('.row-check').prop('checked', checked);
+			});
+
+			$(document).on('change', '.row-check', function(){
+				if (!$(this).is(':checked')) {
+					$('#selectAll, #selectAllHeader').prop('checked', false);
+				}
+			});
+		});
+	</script>
+}

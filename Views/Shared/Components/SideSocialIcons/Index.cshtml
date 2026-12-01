@@ -1,0 +1,14 @@
+﻿@model FossTech.Models.BusinessProfile
+
+    <!--Start Sticky Icon--> 
+<div class="sticky-icon">
+     @if (@Model.InstagramPageURL != null) {
+    <a href="@Model.InstagramPageURL" class="Instagram"><i class="fab fa-instagram"></i> Instagram </a>
+    } @if (@Model.FacebookPageURL != null) {
+    <a href="@Model.FacebookPageURL" class="Facebook"><i class="fab fa-facebook-f"> </i> Facebook </a>
+    } @if (@Model.TwitterURL != null) {
+    <a href="@Model.TwitterURL" class="Twitter"><i class="fab fa-twitter"> </i> Twitter </a>
+    } @if (@Model.LinkedInURL != null) {
+    <a href="@Model.LinkedInURL" class="Facebook"><i style="color:#2C80D3 !important;" class="fab fa-linkedin-in"> </i> Linkedin </a> 
+    }   
+ </div>

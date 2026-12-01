@@ -1,0 +1,16 @@
+@model FossTech.Models.Page
+@{
+    ViewData["Title"] = @Model.Name;
+}
+<div class="breadcrumbs1_wrapper">
+    <div class="container">
+        <div class="breadcrumbs1" style="float:left"><a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a><span>/</span>@Model.Name</div>
+    </div>
+</div>
+
+
+<div id="why1">
+    <div class="container">
+        @Html.Raw(Model.Content)
+    </div>
+</div>

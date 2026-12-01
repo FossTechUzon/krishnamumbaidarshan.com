@@ -1,0 +1,56 @@
+@model FossTech.Models.Video
+
+@{
+    ViewData["Title"] = Model.Title + " - Video";
+}
+
+<section class="py-5" style="background:#f9fbff; min-height:60vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 col-12">
+
+                <!-- Back Button -->
+                <div class="mb-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Videos
+                    </a>
+                </div>
+
+                <!-- Embedded YouTube Player -->
+                @if (!string.IsNullOrEmpty(Model.Code))
+                {
+                    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:14px; box-shadow:0 12px 40px rgba(9,66,90,0.18); margin-bottom:24px; background:#000;">
+                        <iframe src="https://www.youtube.com/embed/@Model.Code?rel=0"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen
+                                style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:14px;">
+                        </iframe>
+                    </div>
+                }
+
+                <!-- Video Info Card -->
+                <div style="background:#fff; border-radius:14px; padding:24px 28px; box-shadow:0 4px 20px rgba(9,66,90,0.07); border:1px solid rgba(9,66,90,0.06);">
+                    <h2 style="font-size:1.4rem; font-weight:800; color:#09425A; margin-bottom:10px;">
+                        @Model.Title
+                    </h2>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <p style="font-size:0.95rem; color:#555; line-height:1.65; margin-bottom:14px;">@Model.Description</p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Code))
+                    {
+                        <a href="https://www.youtube.com/watch?v=@Model.Code"
+                           target="_blank"
+                           class="btn btn-sm btn-outline-danger">
+                            <i class="fab fa-youtube me-1"></i> YouTube par dekhein
+                        </a>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,180 @@
+﻿@model FossTech.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Details";
+}
+@* <div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h5>Cart Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <h3>User Details</h3>
+                    <div>
+                        <hr />
+                        <dl class="row">
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.FirstName)
+                            </dt>
+                            <dd class="col-sm-10">
+                                @Html.DisplayFor(model => model.FirstName)
+                            </dd>
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.LastName)
+                            </dt>
+                            <dd class="col-sm-10">
+                                @Html.DisplayFor(model => model.LastName)
+                            </dd>
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.Email)
+                            </dt>
+                            <dd class="col-sm-10">
+                                @Html.DisplayFor(model => model.Email)
+                            </dd>
+                            <dt class="col-sm-2">
+                                @Html.DisplayNameFor(model => model.PhoneNumber)
+                            </dt>
+                            <dd class="col-sm-10">
+                                @Html.DisplayFor(model => model.PhoneNumber)
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <h3>Cart Details</h3>
+                    <div class="woocommerce">
+                        @if (Model.Cart.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="product-thumbnail">Product Image</th>
+                                            <th class="Date">Created Date</th>
+                                            <th class="Date">Updated Date</th>
+                                            <th class="product-price"> <span class="nobr">Product Name</span></th>
+                                            <th class="product-price"> <span class="nobr"> Unit Price </span></th>
+                                            <th class="product-stock-status"> <span class="nobr"> Quantity</span></th>
+                                            <th class="product-add-to-cart">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            double subTotal = 0;
+                                        }
+                                        @foreach (var item in Model.Cart)
+                                        {
+                                            var deal = item.Product.Deals.FirstOrDefault(x => x.Date.ToString() == DateTime.Today.AddDays(1).ToString());
+
+                                        <tr>
+
+                                            <td>
+                                                @if (item.Product.Image != null)
+                                                {
+                                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Product.Id"><img width="200" src="@item.Product.Image" alt="@item.Product.Name" /></a>
+                                                }
+
+                                            </td>
+                                            <td>
+                                                @item.CreatedAt
+                                            </td>
+                                            <td>
+                                                @item.LastModified
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Product.Id">@item.Product.Name </a>
+                                                @if (item.VariantId != null)
+                                                {
+                                                    <br />
+
+                                                    @foreach (var op in item.Variant.VariantOptions)
+                                                    {
+                                                        <span>@op.Option.Name : @op.OptionValue.Text</span> <br />
+
+                                                    }
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (deal != null)
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @deal.Price
+                                                }
+                                                else if (item.Variant != null)
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @item.Variant.FinalPrice
+                                                }
+                                                else
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @item.Product.FinalPrice
+                                                }
+                                            </td>
+                                            <td>
+                                                @item.Qty
+                                            </td>
+                                            <td>
+                                                @if (deal != null)
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @(deal.Price * item.Qty)
+                                                }
+                                                else if (item.Variant != null)
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @(item.Variant.FinalPrice * item.Qty)
+                                                }
+                                                else
+                                                {
+                                                    <span style="font-family: Arial, sans-serif;">₹</span> @(item.Product.FinalPrice * item.Qty)
+                                                }
+                                            </td>
+                                        </tr>
+                                            if (item.Product.FinalPrice != null)
+                                            {
+                                                if (deal != null)
+                                                {
+                                                    subTotal += (double)deal.Price * item.Qty;
+                                                }
+                                                else if (item.Variant != null)
+                                                {
+                                                    subTotal += (double)item.Variant.FinalPrice * item.Qty;
+                                                }
+                                                else
+                                                {
+                                                    subTotal += (double)item.Product.FinalPrice * item.Qty;
+                                                }
+
+                                            }
+                                        }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="5"></td>
+                                            <td><b>Subtotal</b></td>
+                                            <td><b><span style="font-family: Arial, sans-serif;">₹</span> @subTotal</b></td>
+                                        </tr>
+                                    
+                                    </tfoot>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="cart-empty woocommerce-info">Cart is currently empty.</p>
+
+                        }
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div> *@

@@ -1,0 +1,156 @@
+@{
+	Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Ticket - Chalo Mumbai Darshan</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 20px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .ticket-container {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px 20px;
+            max-width: 520px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .ticket-header {
+            text-align: center;
+            border-bottom: 2px solid #fee2e2;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        .ticket-header h1 {
+            color: #d32f2f;
+            margin: 0 0 3px 0;
+            font-size: 19px;
+            font-weight: 700;
+        }
+        .ticket-header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 12.5px;
+        }
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+        }
+        .ticket-table tr {
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .ticket-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .ticket-table tr:last-child {
+            border-bottom: none;
+        }
+        .ticket-table td {
+            padding: 7px 6px;
+            font-size: 14.5px;
+            vertical-align: middle;
+        }
+        .label {
+            width: 125px;
+            min-width: 115px;
+            font-weight: 600;
+            color: #334155;
+            padding-left: 8px !important;
+        }
+        .colon {
+            width: 14px;
+            font-weight: 700;
+            color: #64748b;
+            text-align: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .value {
+            color: #0f172a;
+            font-weight: 600;
+            text-align: left;
+            padding-left: 12px !important;
+            padding-right: 8px !important;
+            word-break: break-word;
+        }
+        .val-payment { color: #15803d; font-weight: 700; font-size: 15.5px; }
+        .footer-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-top: 14px;
+            font-size: 12px;
+            color: #92400e;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-container">
+        <div class="ticket-header">
+            <h1>Dev Tours and Travels - Chalo Mumbai Darshan</h1>
+            <p>Official Booking Ticket &bull; md.techuzon.com</p>
+        </div>
+
+        <table class="ticket-table">
+            <tr>
+                <td class="label">Date</td>
+                <td class="colon">:</td>
+                <td class="value">{{JourneyDate}}</td>
+            </tr>
+            <tr>
+                <td class="label">Pickup</td>
+                <td class="colon">:</td>
+                <td class="value">{{PickupLocation}}</td>
+            </tr>
+            <tr>
+                <td class="label">Name</td>
+                <td class="colon">:</td>
+                <td class="value">{{PassengerName}}</td>
+            </tr>
+            <tr>
+                <td class="label">Mobile No.</td>
+                <td class="colon">:</td>
+                <td class="value">{{PassengerPhone}}</td>
+            </tr>
+            <tr>
+                <td class="label">Seats</td>
+                <td class="colon">:</td>
+                <td class="value">{{Seats}}</td>
+            </tr>
+            <tr>
+                <td class="label">Payment</td>
+                <td class="colon">:</td>
+                <td class="value val-payment">{{Payment}}</td>
+            </tr>
+        </table>
+
+        <div class="footer-note">
+            Please arrive at the pickup point 15&ndash;20 minutes before departure time.
+        </div>
+
+        <div class="footer">
+            <strong>Dev Tours and Travels - Chalo Mumbai Darshan</strong><br />
+            <span style="font-weight: 600; color: #1e293b;">+91 88506 80916 &nbsp;|&nbsp; +91 80972 06807 (Alt)</span><br />
+            Website: <strong>md.techuzon.com</strong>
+        </div>
+    </div>
+</body>
+</html>

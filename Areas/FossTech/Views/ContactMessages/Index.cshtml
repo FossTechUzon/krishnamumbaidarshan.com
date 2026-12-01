@@ -1,0 +1,272 @@
+﻿@model IEnumerable<FossTech.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="col-sm-12">
+    <!-- Zero config.table start -->
+    <div class="card">
+        <div class="card-header">
+            <h5>Contact Messages</h5>
+            <div class="float-right">
+                <button type="button" class="btn btn-danger" id="deleteAllBtn"><i class="fa fa-trash"></i> Delete All</button>
+                <button type="button" class="btn btn-danger" id="deleteSelectedBtn" style="display:none;"><i class="fa fa-trash"></i> Delete Selected</button>
+                <a class="btn btn-primary" asp-action="Create">Create New</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="dt-responsive table-responsive">
+                <table id="simpletable" class="table table-striped table-bordered nowrap">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">
+                                <input type="checkbox" id="selectAll" title="Select All">
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Email)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PhoneNumber)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Company)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Message)
+                            </th>
+                            <th class="no-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="row-checkbox" value="@item.Id">
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Email)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PhoneNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Company)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Message)
+                                </td>
+                                <td class="dropdown">
+                                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-cog" aria-hidden="true"></i></button>
+                                    <div class="dropdown-menu dropdown-menu-right b-none contact-menu" x-placement="top-end" style="position: absolute; transform: translate3d(-77px, -95px, 0px); top: 0px; left: 0px; will-change: transform;">
+                                        <a class="dropdown-item text-primary" asp-action="Details" asp-route-id="@item.Id"><i class="icofont icofont-eye-alt"></i>View</a>
+                                        <a class="dropdown-item text-success" asp-action="Edit" asp-route-id="@item.Id"><i class="icofont icofont-edit"></i>Edit</a>
+                                        <a class="dropdown-item text-danger delete-single" href="#" data-id="@item.Id"><i class="icofont icofont-ui-delete"></i>Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section styles {
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/DataTables-1.10.20/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="/lib/DataTables/Buttons-1.6.1/css/buttons.dataTables.min.css" />
+}
+
+@section Scripts {
+    <script type="text/javascript" src="/lib/DataTables/DataTables-1.10.20/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="/lib/DataTables/Buttons-1.6.1/js/buttons.print.min.js"></script>
+
+    <script type="text/javascript">
+        var dataTable;
+        
+        $(document).ready(function() {
+            dataTable = $('#simpletable').DataTable({
+                dom: 'lBfrtip',
+                buttons: [{
+                        extend: 'pdf',
+                        title: 'SNSAcademy',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 1, 2, 3, 4, 5]
+                        }
+                    }, {
+                        extend: 'excel',
+                        title: 'SNSAcademy',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 1, 2, 3, 4, 5]
+                        }
+                    }, {
+                        extend: 'csv',
+                        title: 'SNSAcademy',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 1, 2, 3, 4, 5]
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        title: 'SNSAcademy',
+                        filename: "@DateTime.Now.ToFileTime()",
+                        exportOptions: {
+                            columns: [ 1, 2, 3, 4, 5]
+                        }
+                    }],
+                "order": [],
+                "columnDefs": [ {
+                    "targets"  : 'no-sort',
+                    "orderable": false,
+                }],
+
+            });
+
+            // Select All functionality using event delegation
+            $(document).on('change', '#selectAll', function() {
+                var isChecked = $(this).is(':checked');
+                $('input.row-checkbox').prop('checked', isChecked);
+                toggleDeleteButton();
+            });
+
+            // Individual checkbox functionality using event delegation
+            $(document).on('change', 'input.row-checkbox', function() {
+                toggleDeleteButton();
+                var totalCheckboxes = $('input.row-checkbox').length;
+                var checkedCheckboxes = $('input.row-checkbox:checked').length;
+                
+                if (totalCheckboxes === checkedCheckboxes && checkedCheckboxes > 0) {
+                    $('#selectAll').prop('checked', true);
+                } else {
+                    $('#selectAll').prop('checked', false);
+                }
+            });
+
+            // Delete single item
+            $(document).on('click', '.delete-single', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                if (confirm('Are you sure you want to delete this message?')) {
+                    window.location.href = '@Url.Action("Delete", "ContactMessages")/' + id;
+                }
+            });
+
+            // Delete ALL items
+            $(document).on('click', '#deleteAllBtn', function() {
+                if (confirm('⚠️ Are you absolutely sure you want to DELETE ALL 229 PAGES of messages? This cannot be undone!')) {
+                    if (confirm('Click OK again to confirm. This will delete ALL contact messages from the database.')) {
+                        // Create form data for delete all
+                        var formData = new FormData();
+                        formData.append('deleteAll', 'true');
+                        
+                        // Send request to delete all items
+                        $.ajax({
+                            url: '@Url.Action("DeleteAll", "ContactMessages")',
+                            type: 'POST',
+                            data: formData,
+                            processData: false,
+                            contentType: false,
+                            cache: false,
+                            success: function(response) {
+                                console.log('Response:', response);
+                                if (response.success) {
+                                    alert('✅ All messages deleted successfully! Total deleted: ' + response.deletedCount);
+                                    location.reload();
+                                } else {
+                                    alert('Error: ' + (response.message || 'Error deleting all messages.'));
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error:', xhr, status, error);
+                                console.error('Response:', xhr.responseText);
+                                alert('Error deleting all messages. Please try again.');
+                            }
+                        });
+                    }
+                }
+            });
+
+            // Delete selected items
+            $(document).on('click', '#deleteSelectedBtn', function() {
+                var selectedIds = [];
+                $('input.row-checkbox:checked').each(function() {
+                    var val = $(this).val();
+                    if (val) {
+                        selectedIds.push(parseInt(val));
+                    }
+                });
+
+                console.log('Selected IDs:', selectedIds);
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one message to delete.');
+                    return;
+                }
+
+                if (confirm('Are you sure you want to delete ' + selectedIds.length + ' selected message(s)?')) {
+                    // Create form data for better handling of large payloads
+                    var formData = new FormData();
+                    for (var i = 0; i < selectedIds.length; i++) {
+                        formData.append('ids', selectedIds[i]);
+                    }
+                    
+                    // Send request to delete multiple items
+                    $.ajax({
+                        url: '@Url.Action("DeleteMultiple", "ContactMessages")',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        cache: false,
+                        success: function(response) {
+                            console.log('Response:', response);
+                            if (response.success) {
+                                alert('Messages deleted successfully!');
+                                location.reload();
+                            } else {
+                                alert('Error: ' + (response.message || 'Error deleting messages.'));
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error:', xhr, status, error);
+                            console.error('Response:', xhr.responseText);
+                            alert('Error deleting messages. Please try again.');
+                        }
+                    });
+                }
+            });
+
+            // Toggle delete button visibility
+            function toggleDeleteButton() {
+                var checkedCount = $('input.row-checkbox:checked').length;
+                if (checkedCount > 0) {
+                    $('#deleteSelectedBtn').show();
+                } else {
+                    $('#deleteSelectedBtn').hide();
+                }
+            }
+
+        });
+
+    </script>
+}       
