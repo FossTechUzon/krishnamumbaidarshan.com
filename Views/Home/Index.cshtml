@@ -50,6 +50,93 @@
                 }
             </div>
 
+            <!-- Animated Wavy Cutout -->
+            <div class="hero-wave-container" aria-hidden="true">
+                <svg class="hero-wave hero-wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+                    <path d="M0,56 C240,104 480,16 720,56 C960,96 1200,16 1440,56 C1680,96 1920,16 2160,56 C2400,96 2640,16 2880,56 L2880,120 L0,120 Z"></path>
+                </svg>
+                <svg class="hero-wave hero-wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+                    <path d="M0,72 C240,24 480,108 720,72 C960,36 1200,108 1440,72 C1680,36 1920,108 2160,72 C2400,36 2640,108 2880,72 L2880,120 L0,120 Z"></path>
+                </svg>
+            </div>
+            <style>
+                .hero-slider-section {
+                    overflow: hidden;
+                    padding-bottom: 0 !important;
+                    margin-bottom: 0 !important;
+                }
+                .hero-slider-section .hero-slider,
+                .hero-slider-section .owl-stage-outer {
+                    margin-bottom: 0 !important;
+                    padding-bottom: 0 !important;
+                }
+                .hero-wave-container {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 75px;
+                    overflow: hidden;
+                    z-index: 10;
+                    pointer-events: none;
+                    line-height: 0;
+                }
+                .hero-wave {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 200%;
+                    height: 100%;
+                    display: block;
+                }
+                .hero-wave-back {
+                    fill: #0b3d54;
+                    animation: heroWaveDrift 18s ease-in-out infinite alternate;
+                }
+                .hero-wave-front {
+                    fill: #ffffff;
+                    animation: heroWaveDriftReverse 12s ease-in-out infinite alternate;
+                }
+                @@keyframes heroWaveDrift {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-25%); }
+                }
+                @@keyframes heroWaveDriftReverse {
+                    0% { transform: translateX(-25%); }
+                    100% { transform: translateX(0); }
+                }
+                @@media (max-width: 767.98px) {
+                    .hero-slider-section {
+                        min-height: 0 !important;
+                        height: auto !important;
+                        margin-top: 64px !important;
+                    }
+                    .hero-slider-section .hero-slide-item {
+                        min-height: 0 !important;
+                        height: 175px !important;
+                        padding: 0 !important;
+                        background-size: 100% 100% !important;
+                        background-position: center !important;
+                    }
+                    .hero-slider-section .hero-booking-overflow-wrapper {
+                        display: none !important;
+                    }
+                    .hero-slider-section .owl-dots {
+                        display: none !important;
+                    }
+                    .hero-wave-container {
+                        position: relative !important;
+                        height: 36px;
+                        margin-top: -36px !important;
+                        bottom: auto !important;
+                    }
+                    .journey-counter-section {
+                        padding-top: 28px !important;
+                        margin-top: 0 !important;
+                    }
+                }
+            </style>
+
             @* <!-- OVERFLOW BOOKING FORM SECTION (OVERLAPS HERO CAROUSEL) -->
             <div class="hero-booking-overflow-wrapper">
                 <div class="container">
@@ -105,6 +192,1323 @@
         </div>
     }
 }
+
+<!-- Journey Counter Section -->
+<section class="journey-counter-section">
+    <!-- Left Decorative Skyline -->
+    <div class="counter-bg-left" aria-hidden="true">
+        <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="85" cy="58" r="36" fill="url(#sunGradL)" opacity="0.45"/>
+            <path d="M0,140 L0,95 L14,95 L14,70 L20,52 L26,70 L26,140 Z" fill="#8ca6c4" opacity="0.45"/>
+            <path d="M28,140 L28,82 L44,82 L44,64 L52,64 L52,82 L60,82 L60,140 Z" fill="#6f8eb2" opacity="0.4"/>
+            <path d="M62,140 L62,88 L88,88 L88,140 Z" fill="#8ca6c4" opacity="0.35"/>
+            <path d="M92,140 L92,76 L112,76 L112,140 Z" fill="#6f8eb2" opacity="0.35"/>
+            <path d="M116,140 L116,98 L142,98 L142,140 Z" fill="#8ca6c4" opacity="0.3"/>
+            <defs>
+                <linearGradient id="sunGradL" x1="85" y1="22" x2="85" y2="94" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f7b267"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Right Decorative Sea-Link & Skyline -->
+    <div class="counter-bg-right" aria-hidden="true">
+        <svg viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="155" cy="52" r="36" fill="url(#sunGradR)" opacity="0.45"/>
+            <path d="M30,132 Q120,115 260,122" stroke="#7d99b8" stroke-width="4" opacity="0.45"/>
+            <path d="M128,125 L136,42 L144,125" stroke="#6f8eb2" stroke-width="5" opacity="0.45"/>
+            <path d="M168,123 L175,48 L182,123" stroke="#6f8eb2" stroke-width="5" opacity="0.45"/>
+            <path d="M136,44 L90,126 M136,44 L108,125 M136,44 L120,125 M175,50 L205,123 M175,50 L225,123" stroke="#8ca6c4" stroke-width="1.5" opacity="0.4"/>
+            <path d="M210,140 L210,85 L228,85 L228,140 Z" fill="#6f8eb2" opacity="0.35"/>
+            <path d="M232,140 L232,68 L252,68 L252,140 Z" fill="#8ca6c4" opacity="0.4"/>
+            <defs>
+                <linearGradient id="sunGradR" x1="155" y1="16" x2="155" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f7b267"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="journey-track-wrapper">
+            <!-- Wavy Dashed Route Line (Desktop) -->
+            <svg class="journey-dashed-svg d-none d-md-block" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 30,45 Q 115,15 200,45 T 370,45 T 540,45 T 710,45 T 880,45 L 950,45"
+                      fill="none" stroke="#dcd6cc" stroke-width="2.5" stroke-dasharray="7,7" />
+            </svg>
+
+            <div class="journey-milestones">
+                <!-- Milestone 1 -->
+                <div class="journey-item">
+                    <div class="journey-number" data-target="200" data-suffix="">200</div>
+                    <div class="journey-dot-wrap">
+                        <span class="journey-dot"></span>
+                    </div>
+                    <div class="journey-label">Mumbai <span class="journey-label-script">Darshan</span></div>
+                </div>
+
+                <div class="journey-pin d-none d-md-flex" aria-hidden="true">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="journey-item">
+                    <div class="journey-number" data-target="500" data-suffix="k">500k</div>
+                    <div class="journey-dot-wrap">
+                        <span class="journey-dot"></span>
+                    </div>
+                    <div class="journey-label">NO. OF CLIENT</div>
+                </div>
+
+                <div class="journey-pin d-none d-md-flex" aria-hidden="true">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="journey-item">
+                    <div class="journey-number" data-target="5" data-suffix="k">5k</div>
+                    <div class="journey-dot-wrap">
+                        <span class="journey-dot"></span>
+                    </div>
+                    <div class="journey-label">FOREIGNER TOUR</div>
+                </div>
+
+                <div class="journey-pin d-none d-md-flex" aria-hidden="true">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="journey-item">
+                    <div class="journey-number" data-target="15" data-suffix="k">15k</div>
+                    <div class="journey-dot-wrap">
+                        <span class="journey-dot"></span>
+                    </div>
+                    <div class="journey-label">ALL INDIA TOUR</div>
+                </div>
+
+                <div class="journey-pin d-none d-md-flex" aria-hidden="true">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+
+                <!-- Bus Icon at Route End -->
+                <div class="journey-bus d-none d-md-flex" aria-hidden="true">
+                    <i class="fas fa-bus"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Steps To Book Your Bus Section -->
+<section class="booking-steps-section">
+    <div class="container">
+        <div class="steps-header text-center">
+            <div class="steps-eyebrow">SIMPLE STEPS</div>
+            <div class="steps-title-row">
+                <span class="steps-line steps-line-left"></span>
+                <h2 class="steps-title">STEPS TO BOOK <span>YOUR BUS</span></h2>
+                <span class="steps-line steps-line-right"></span>
+            </div>
+            <div class="steps-subtitle">Quick &bull; Easy &bull; Secure</div>
+        </div>
+
+        <div class="steps-cards-grid">
+            <!-- Step 01 -->
+            <div class="step-card step-card-orange">
+                <span class="step-badge">01</span>
+                <div class="step-icon-circle">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="step-card-title">Select Pickup Point</div>
+                <div class="step-arrow d-none d-lg-flex" aria-hidden="true">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="step-card step-card-blue">
+                <span class="step-badge">02</span>
+                <div class="step-icon-circle">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="step-card-title">AC or Non-AC Bus</div>
+                <div class="step-arrow d-none d-lg-flex" aria-hidden="true">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="step-card step-card-green">
+                <span class="step-badge">03</span>
+                <div class="step-icon-circle">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="step-card-title">Booking Payment</div>
+                <div class="step-arrow d-none d-lg-flex" aria-hidden="true">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="step-card step-card-orange">
+                <span class="step-badge">04</span>
+                <div class="step-icon-circle">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="step-card-title">Confirmation</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section -->
+<section class="about-mumbai-section">
+    <div class="about-bg-watermark" aria-hidden="true"></div>
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <!-- Left Content -->
+            <div class="col-lg-6">
+                <div class="about-eyebrow">
+                    <span class="about-eyebrow-line"></span>
+                    <span>ABOUT US</span>
+                </div>
+                <h2 class="about-heading">
+                    MORE THAN A TOUR, A <span>DEEPER CONNECTION</span>
+                </h2>
+                <p class="about-para">
+                    Welcome to <strong>Mumbai <em class="about-script-inline">Darshan</em></strong>, your ultimate guide to exploring the vibrant city of Mumbai. We specialize in curated <strong>city tours</strong>, offering travelers a unique blend of <strong>heritage, culture, and modern attractions</strong>.
+                </p>
+                <p class="about-para">
+                    From the iconic <strong>Gateway of India</strong> to the historic <strong>Chhatrapati Shivaji Terminus</strong>, bustling markets, serene temples, and scenic seaside views, our tours are designed to showcase the true essence of Mumbai.
+                </p>
+                <p class="about-para">
+                    Our <strong>experienced guides</strong> ensure you enjoy a seamless and informative journey, making your travel experience both <strong>enjoyable and memorable</strong>. Whether you are a first-time visitor or a frequent traveler, <strong>Mumbai <em class="about-script-inline">Darshan</em></strong> brings the city alive with stories, history, and hidden gems that only locals know.
+                </p>
+                <div class="about-closing-quote">
+                    Explore Mumbai with us and<br />
+                    create memories that last a lifetime!
+                    <span class="about-quote-underline"></span>
+                </div>
+            </div>
+
+            <!-- Right Visual Collage -->
+            <div class="col-lg-6">
+                <div class="about-collage-wrapper">
+                    <!-- Decorative airplane & Travel Explore Repeat -->
+                    <div class="about-doodle-top" aria-hidden="true">
+                        <i class="fas fa-plane about-plane-icon"></i>
+                        <div class="about-travel-words">
+                            <span>Travel</span>
+                            <span>Explore</span>
+                            <span>Repeat</span>
+                        </div>
+                    </div>
+
+                    <!-- Orange Offset Backdrop -->
+                    <div class="about-orange-backdrop" aria-hidden="true"></div>
+
+                    <!-- Main Image Card -->
+                    <div class="about-main-card">
+                        <img src="/images/about-main-bus.png" alt="Mumbai Darshan Tour Bus at Gateway of India" class="about-main-img" />
+                        <div class="about-discover-label">
+                            Discover<br />Mumbai
+                        </div>
+                        <div class="about-floating-pill">
+                            <span class="pill-icon"><i class="fas fa-map-marker-alt"></i></span>
+                            <div>
+                                <div class="pill-title">Iconic Places</div>
+                                <div class="pill-sub">Unforgettable Experiences</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tilted Polaroid Card -->
+                    <div class="about-polaroid-card">
+                        <img src="/images/about-polaroid-cst.png" alt="Chhatrapati Shivaji Terminus Mumbai" class="about-polaroid-img" />
+                        <div class="about-polaroid-caption">
+                            Same City<br />Different Stories
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Destinations Section -->
+<section class="trending-destinations-section">
+    <div class="container-fluid px-lg-5">
+        <div class="row align-items-center g-4">
+            <!-- Left Intro Column -->
+            <div class="col-lg-3">
+                <div class="td-eyebrow">
+                    <i class="fas fa-star"></i>
+                    <span>EXPLORE MUMBAI</span>
+                </div>
+                <h2 class="td-heading">
+                    TRENDING<br />DESTINATIONS
+                </h2>
+                <p class="td-subtitle">
+                    Curated trips that bring you closer to the real Mumbai.
+                </p>
+            </div>
+
+            <!-- Right 4 Cards + Arrow Strip -->
+            <div class="col-lg-9">
+                <div class="td-cards-strip">
+                    <div class="td-cards-grid">
+                        <!-- 01 Elephanta Caves -->
+                        <a href="/Places" class="td-card">
+                            <img src="/images/Elephanta.jpg" alt="Elephanta Caves" class="td-card-img" />
+                            <div class="td-card-overlay">
+                                <div class="td-card-num">01</div>
+                                <h3 class="td-card-title">Elephanta Caves</h3>
+                                <p class="td-card-desc">Discover UNESCO heritage caves with rock-cut sculptures.</p>
+                            </div>
+                        </a>
+
+                        <!-- 02 Gateway of India -->
+                        <a href="/Places" class="td-card">
+                            <img src="/images/Gateway.jpg" alt="Gateway of India" class="td-card-img" />
+                            <div class="td-card-overlay">
+                                <div class="td-card-num">02</div>
+                                <h3 class="td-card-title">Gateway of India</h3>
+                                <p class="td-card-desc">Explore the best of Mumbai with a full-day guided city...</p>
+                            </div>
+                        </a>
+
+                        <!-- 03 CST Station -->
+                        <a href="/Places" class="td-card">
+                            <img src="/images/Cst.jpg" alt="CST Station" class="td-card-img" />
+                            <div class="td-card-overlay">
+                                <div class="td-card-num">03</div>
+                                <h3 class="td-card-title">CST Station</h3>
+                                <p class="td-card-desc">Enjoy a mesmerizing sunset at Mumbai's iconic CST Station.</p>
+                            </div>
+                        </a>
+
+                        <!-- 04 SeaLink -->
+                        <a href="/Places" class="td-card">
+                            <img src="/images/Sealink 2.jpg" alt="SeaLink" class="td-card-img" />
+                            <div class="td-card-overlay">
+                                <div class="td-card-num">04</div>
+                                <h3 class="td-card-title">SeaLink</h3>
+                                <p class="td-card-desc">Explore Sea Link with a guided visit during your Mumbai cit...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Right Dark Teal Arrow Strip -->
+                    <a href="/Places" class="td-next-strip d-none d-md-flex" aria-label="View All Destinations">
+                        <span class="td-next-circle">
+                            <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Holiday Packages Section -->
+<section class="trending-holiday-section">
+    <div class="container">
+        <div class="thp-header text-center">
+            <div class="steps-title-row">
+                <span class="steps-line steps-line-left"></span>
+                <h2 class="steps-title">TRENDING <span>HOLIDAY PACKAGES</span></h2>
+                <span class="steps-line steps-line-right"></span>
+            </div>
+        </div>
+
+        <div class="row g-3 justify-content-center">
+            <!-- Card 1 -->
+            <div class="col-6 col-md-6 col-lg-3">
+                <a href="/Places" class="thp-card">
+                    <img src="/images/Gateway.jpg" alt="Gateway of India" class="thp-card-img" />
+                    <div class="thp-card-overlay">
+                        <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
+                        <h3 class="thp-card-title">GATEWAY OF INDIA</h3>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-6 col-md-6 col-lg-3">
+                <a href="/Places" class="thp-card">
+                    <img src="/images/Elephanta.jpg" alt="Elephanta Caves" class="thp-card-img" />
+                    <div class="thp-card-overlay">
+                        <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
+                        <h3 class="thp-card-title">ELEPHANTA CAVES</h3>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-6 col-md-6 col-lg-3">
+                <a href="/Places" class="thp-card">
+                    <img src="/images/Cst.jpg" alt="CST Station" class="thp-card-img" />
+                    <div class="thp-card-overlay">
+                        <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
+                        <h3 class="thp-card-title">CST STATION</h3>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-6 col-md-6 col-lg-3">
+                <a href="/Places" class="thp-card">
+                    <img src="/images/Taj Tower.jpg" alt="Haji Ali Dargah" class="thp-card-img" />
+                    <div class="thp-card-overlay">
+                        <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
+                        <h3 class="thp-card-title">HAJI ALI DARGAH</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .trending-holiday-section {
+        background: #ffffff;
+        padding: 55px 0 65px;
+    }
+
+    .thp-header {
+        margin-bottom: 32px;
+    }
+
+    .thp-card {
+        position: relative;
+        display: block;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 4px;
+        text-decoration: none !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+        background: #0b2447;
+    }
+
+    .thp-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        display: block;
+    }
+
+    .thp-card:hover .thp-card-img {
+        transform: scale(1.08);
+    }
+
+    .thp-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(6, 18, 36, 0.88) 0%, rgba(6, 18, 36, 0.25) 45%, transparent 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 18px 16px;
+    }
+
+    .thp-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #ffffff;
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        padding: 5px 12px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .thp-badge i {
+        color: #fbbf24;
+        font-size: 10px;
+    }
+
+    .thp-card-title {
+        font-family: 'Outfit', 'Montserrat', sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin: 0 !important;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+</style>
+
+<style>
+    .trending-destinations-section {
+        background: #f8fafc;
+        padding: 55px 0;
+    }
+
+    .td-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #d97706;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .td-heading {
+        font-family: 'Outfit', 'Montserrat', sans-serif !important;
+        font-size: 32px !important;
+        font-weight: 800 !important;
+        line-height: 1.15 !important;
+        color: #0b132b !important;
+        text-align: left !important;
+        margin-bottom: 14px !important;
+        text-transform: uppercase;
+    }
+
+    .td-subtitle {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .td-cards-strip {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .td-cards-grid {
+        display: flex;
+        gap: 2px;
+        flex: 1;
+    }
+
+    .td-card {
+        position: relative;
+        flex: 1;
+        height: 290px;
+        overflow: hidden;
+        display: block;
+        text-decoration: none !important;
+        background: #0b2447;
+        transition: flex 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .td-cards-grid:hover .td-card:not(:hover) {
+        flex: 0.85;
+    }
+
+    .td-card:hover {
+        flex: 1.85;
+    }
+
+    .td-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        display: block;
+    }
+
+    .td-card:hover .td-card-img {
+        transform: scale(1.08);
+    }
+
+    .td-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(6, 18, 36, 0.92) 0%, rgba(6, 18, 36, 0.45) 45%, rgba(6, 18, 36, 0.1) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 18px 16px;
+        color: #ffffff;
+    }
+
+    .td-card-num {
+        font-family: 'Outfit', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 2px;
+    }
+
+    .td-card-title {
+        font-family: 'Outfit', 'Montserrat', sans-serif !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin: 0 0 6px 0 !important;
+        line-height: 1.25;
+    }
+
+    .td-card-desc {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.82);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .td-next-strip {
+        width: 64px;
+        background: #0b4666;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        transition: background 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    .td-next-strip:hover {
+        background: #093750;
+    }
+
+    .td-next-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: transform 0.25s ease;
+    }
+
+    .td-next-strip:hover .td-next-circle {
+        transform: translateX(3px);
+    }
+
+    @@media (max-width: 991.98px) {
+        .td-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .td-card {
+            height: 240px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .td-heading {
+            font-size: 24px !important;
+        }
+        .td-cards-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<style>
+    .about-mumbai-section {
+        position: relative;
+        background: #ffffff;
+        padding: 70px 0 80px;
+        overflow: hidden;
+    }
+
+    .about-bg-watermark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 380px;
+        height: 100%;
+        background: url('/images/about-bg-cst.png') left center / contain no-repeat;
+        opacity: 0.35;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .about-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #f26522;
+        margin-bottom: 10px;
+    }
+
+    .about-eyebrow-line {
+        position: relative;
+        width: 24px;
+        height: 2px;
+        background: #f26522;
+        display: inline-block;
+    }
+
+    .about-eyebrow-line::before,
+    .about-eyebrow-line::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #f26522;
+    }
+
+    .about-eyebrow-line::before { left: -2px; }
+    .about-eyebrow-line::after { right: -2px; }
+
+    .about-heading {
+        font-family: Georgia, 'Times New Roman', serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        color: #0b2447 !important;
+        text-align: left !important;
+        margin-bottom: 20px;
+    }
+
+    .about-heading span {
+        color: #f26522 !important;
+    }
+
+    .about-para {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #475569;
+        margin-bottom: 14px;
+    }
+
+    .about-para strong {
+        color: #0b2447;
+        font-weight: 700;
+    }
+
+    .about-script-inline {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .about-closing-quote {
+        position: relative;
+        display: inline-block;
+        font-family: 'Segoe Script', 'Brush Script MT', Georgia, serif;
+        font-style: italic;
+        font-size: 17px;
+        font-weight: 600;
+        color: #0b2447;
+        margin-top: 8px;
+        padding-bottom: 10px;
+    }
+
+    .about-quote-underline {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        background: #f26522;
+        border-radius: 2px;
+        transform: rotate(-1deg);
+    }
+
+    /* Right Visual Collage */
+    .about-collage-wrapper {
+        position: relative;
+        padding: 24px 24px 40px 0;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .about-orange-backdrop {
+        position: absolute;
+        top: 36px;
+        left: 20px;
+        right: 12px;
+        bottom: 20px;
+        background: #f26522;
+        border-radius: 18px;
+        z-index: 1;
+    }
+
+    .about-main-card {
+        position: relative;
+        z-index: 2;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+        border: 3px solid #ffffff;
+        background: #0b2447;
+    }
+
+    .about-main-img {
+        width: 100%;
+        height: 290px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .about-discover-label {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        font-family: 'Segoe Script', Georgia, serif;
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.2;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-floating-pill {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: #ffffff;
+        border-radius: 50px;
+        padding: 6px 14px 6px 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .about-floating-pill .pill-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #f26522;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .about-floating-pill .pill-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #0b2447;
+        line-height: 1.1;
+    }
+
+    .about-floating-pill .pill-sub {
+        font-family: 'Outfit', sans-serif;
+        font-size: 9.5px;
+        color: #64748b;
+        line-height: 1.1;
+    }
+
+    .about-polaroid-card {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+        width: 175px;
+        background: #ffffff;
+        padding: 8px 8px 12px;
+        border-radius: 10px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+        transform: rotate(3deg);
+    }
+
+    .about-polaroid-img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+    }
+
+    .about-polaroid-caption {
+        font-family: 'Segoe Script', Georgia, serif;
+        font-style: italic;
+        font-size: 13px;
+        font-weight: 600;
+        color: #0b2447;
+        text-align: center;
+        margin-top: 8px;
+        line-height: 1.25;
+    }
+
+    .about-doodle-top {
+        position: absolute;
+        top: -8px;
+        right: 6px;
+        z-index: 3;
+        text-align: right;
+        pointer-events: none;
+    }
+
+    .about-plane-icon {
+        color: #164875;
+        font-size: 14px;
+        transform: rotate(-15deg);
+        margin-right: 40px;
+    }
+
+    .about-travel-words {
+        font-family: 'Segoe Script', Georgia, serif;
+        font-style: italic;
+        font-size: 11px;
+        color: #0b2447;
+        line-height: 1.25;
+        display: flex;
+        flex-direction: column;
+    }
+
+    @@media (max-width: 991.98px) {
+        .about-mumbai-section {
+            padding: 50px 0 60px;
+        }
+        .about-collage-wrapper {
+            margin-top: 20px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .about-heading {
+            font-size: 24px;
+        }
+        .about-main-img {
+            height: 220px;
+        }
+        .about-polaroid-card {
+            width: 140px;
+        }
+        .about-polaroid-img {
+            height: 95px;
+        }
+    }
+</style>
+
+<style>
+    .booking-steps-section {
+        background: #ffffff;
+        padding: 48px 0 60px;
+    }
+
+    .steps-header {
+        margin-bottom: 36px;
+    }
+
+    .steps-eyebrow {
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .steps-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 6px;
+    }
+
+    .steps-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #0b2447;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .steps-title span {
+        color: #f26522;
+    }
+
+    .steps-line {
+        position: relative;
+        width: 48px;
+        height: 2px;
+        background: #f26522;
+        display: inline-block;
+    }
+
+    .steps-line-left::after,
+    .steps-line-right::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #f26522;
+    }
+
+    .steps-line-left::after {
+        right: -3px;
+    }
+
+    .steps-line-right::before {
+        left: -3px;
+    }
+
+    .steps-subtitle {
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: #64748b;
+    }
+
+    .steps-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+
+    .step-card {
+        position: relative;
+        border-radius: 14px;
+        padding: 34px 20px 28px;
+        text-align: center;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    .step-card-orange {
+        background: #fffaf6;
+        border-bottom: 3px solid #f26522;
+        border-right: 2px solid #f26522;
+    }
+
+    .step-card-blue {
+        background: #f6f9ff;
+        border-bottom: 3px solid #0044cc;
+        border-right: 2px solid #0044cc;
+    }
+
+    .step-card-green {
+        background: #f5fcf8;
+        border-bottom: 3px solid #00a854;
+        border-right: 2px solid #00a854;
+    }
+
+    .step-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .step-card-orange .step-badge { background: #f26522; }
+    .step-card-blue .step-badge { background: #0044cc; }
+    .step-card-green .step-badge { background: #00a854; }
+
+    .step-icon-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        margin: 4px auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .step-card-orange .step-icon-circle {
+        background: rgba(242, 101, 34, 0.12);
+        color: #f26522;
+    }
+
+    .step-card-blue .step-icon-circle {
+        background: rgba(0, 68, 204, 0.1);
+        color: #0044cc;
+    }
+
+    .step-card-green .step-icon-circle {
+        background: rgba(0, 168, 84, 0.12);
+        color: #00a854;
+    }
+
+    .step-card-title {
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #0b2447;
+    }
+
+    .step-arrow {
+        position: absolute;
+        right: -22px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        color: #64748b;
+        font-size: 11px;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+    }
+
+    @@media (max-width: 991.98px) {
+        .steps-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .steps-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .step-card {
+            padding: 28px 10px 20px;
+        }
+        .steps-title {
+            font-size: 22px;
+        }
+        .steps-line {
+            width: 24px;
+        }
+    }
+</style>
+
+<style>
+    .journey-counter-section {
+        position: relative;
+        background: #ffffff;
+        padding: 36px 0 32px;
+        overflow: hidden;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    .counter-bg-left,
+    .counter-bg-right {
+        position: absolute;
+        bottom: 0;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .counter-bg-left {
+        left: 0;
+        width: 210px;
+    }
+
+    .counter-bg-right {
+        right: 0;
+        width: 240px;
+    }
+
+    .counter-bg-left svg,
+    .counter-bg-right svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .journey-track-wrapper {
+        position: relative;
+        max-width: 980px;
+        margin: 0 auto;
+    }
+
+    .journey-dashed-svg {
+        position: absolute;
+        top: 19px;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .journey-milestones {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .journey-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-width: 110px;
+    }
+
+    .journey-number {
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 28px;
+        font-weight: 900 !important;
+        -webkit-text-stroke: 0.5px #0b2447;
+        color: #0b2447;
+        line-height: 1.1;
+        margin-bottom: 10px;
+    }
+
+    .journey-dot-wrap {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #f26522;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(242, 101, 34, 0.25);
+        margin-bottom: 10px;
+    }
+
+    .journey-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f26522;
+        display: block;
+    }
+
+    .journey-label {
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4a5568;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+
+    .journey-label-script {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-style: italic;
+        font-weight: 400;
+        text-transform: none;
+        font-size: 14px;
+        color: #4a5568;
+    }
+
+    .journey-pin {
+        color: #f26522;
+        font-size: 16px;
+        margin-top: -2px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .journey-bus {
+        color: #164875;
+        font-size: 24px;
+        margin-top: 4px;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-6deg);
+    }
+
+    @@media (max-width: 767.98px) {
+        .counter-bg-left,
+        .counter-bg-right {
+            opacity: 0.35;
+            width: 120px;
+        }
+        .journey-milestones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 12px;
+        }
+        .journey-number {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const counters = document.querySelectorAll(".journey-number[data-target]");
+        if (!counters.length) return;
+
+        const animateCounter = (el) => {
+            const target = parseInt(el.getAttribute("data-target"), 10);
+            const suffix = el.getAttribute("data-suffix") || "";
+            const duration = 1400;
+            const startTime = performance.now();
+
+            const step = (now) => {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(eased * target);
+                el.textContent = current + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = target + suffix;
+                }
+            };
+            requestAnimationFrame(step);
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        counters.forEach(c => observer.observe(c));
+    });
+</script>
 
 <!-- Fixed Social Media Icons - After Slider, Before About Us -->
 @* <!-- Booking Form Section -->
@@ -1856,18 +3260,484 @@
     }
 </style>
 
-<section id="halting-points-stops" class="hp-direct-section">
-    <div class="container" style="max-width: 1280px;">
-        <div class="hp-direct-card">
-            <!-- Header Matching User Screenshot -->
-            <div class="hp-direct-header">
-                <h2 class="hp-direct-title">Halting Points (Stops):</h2>
-                <div class="hp-direct-badge">
-                    <i class="fas fa-bus-alt"></i> Complete Mumbai Sightseeing Route
+@* <section id="halting-points-stops" class="hp-showcase-section">
+    <div class="container position-relative" style="max-width: 1240px;">
+        <!-- Header -->
+        <div class="text-center hp-showcase-header">
+            <h2 class="hp-showcase-title">
+                <span>HALTING POINTS</span> (STOPS) &amp; SIGHTSEEING
+            </h2>
+            <p class="hp-showcase-subtitle">
+                All major halting stops, photo points, and iconic landmarks covered in our daily guided<br class="d-none d-md-inline" /> Chalo Mumbai Darshan tours.
+            </p>
+
+            <!-- 3 Pill Tabs -->
+            <div class="hp-tabs-bar" role="tablist">
+                <button type="button" class="hp-tab-pill active" data-hp-tab="stops">
+                    <i class="fas fa-th-large"></i> Halting Points (Stops)
+                </button>
+                <button type="button" class="hp-tab-pill" data-hp-tab="checklist">
+                    <i class="fas fa-list-ul"></i> Quick Itinerary Checklist
+                </button>
+                <button type="button" class="hp-tab-pill" data-hp-tab="drivethrough">
+                    <i class="fas fa-road"></i> Drive-Through Views
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 1: Halting Points Carousel -->
+        <div class="hp-tab-pane active" id="hp-tab-stops">
+            <div class="hp-carousel-wrapper">
+                <button type="button" class="hp-nav-btn hp-nav-prev" id="hpCarouselPrev" aria-label="Previous">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="hp-cards-track" id="hpCardsTrack">
+                    <!-- Card 1 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 01</span>
+                            <span class="hp-stop-fee-badge"><i class="fas fa-ticket-alt"></i> ₹165 Mon. Closed</span>
+                            <img src="/images/Mumbai.jpg" alt="Indian Film Museum" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">Indian Film Museum</h3>
+                            <p class="hp-stop-desc">National Museum celebrating Indian cinema &amp; Bollywood</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Cinema Museum</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 02</span>
+                            <img src="/images/Taj Tower.jpg" alt="Siddhivinayak Temple" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">Siddhivinayak Temple</h3>
+                            <p class="hp-stop-desc">Seek Lord Ganesh's blessings at revered temple</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Spiritual Darshan</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 03</span>
+                            <img src="/images/Sealink 2.jpg" alt="Band Stand" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">Band Stand</h3>
+                            <p class="hp-stop-desc">Bandra coastal promenade &amp; Bollywood superstar homes</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Superstar Homes</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 04</span>
+                            <img src="/images/Gateway.jpg" alt="Gateway of India" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">Gateway of India</h3>
+                            <p class="hp-stop-desc">Mumbai's iconic triumphal arch &amp; seafront promenade</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Major Halt</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 05</span>
+                            <img src="/images/Cst.jpg" alt="CST Station" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">CST Station</h3>
+                            <p class="hp-stop-desc">UNESCO World Heritage Gothic railway terminus</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Heritage Stop</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="hp-stop-card">
+                        <div class="hp-stop-img-wrap">
+                            <span class="hp-stop-badge">Stop 06</span>
+                            <img src="/images/Mumbai 2.jpg" alt="Marine Drive" class="hp-stop-img" />
+                        </div>
+                        <div class="hp-stop-body">
+                            <h3 class="hp-stop-title">Marine Drive</h3>
+                            <p class="hp-stop-desc">Queen's Necklace seafront promenade &amp; Nariman Point</p>
+                            <div class="hp-stop-footer">
+                                <span class="hp-stop-cat"><i class="fas fa-map-marker-alt"></i> Photo Point</span>
+                                <a href="/Places" class="hp-stop-explore">Explore <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="hp-nav-btn hp-nav-next" id="hpCarouselNext" aria-label="Next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 2: Quick Itinerary Checklist -->
+        <div class="hp-tab-pane" id="hp-tab-checklist" style="display:none;">
+            <div class="hp-checklist-box">
+                <div class="row g-3">
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Gateway of India</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Taj Mahal Palace Hotel</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Marine Drive &amp; Nariman Point</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Siddhivinayak Temple</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Mahalaxmi Temple</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Bandra-Worli Sea Link</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Band Stand (Superstar Homes)</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> Indian Film Museum</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-check-circle"></i> CST Heritage Terminus</div></div>
                 </div>
             </div>
+        </div>
 
-            <!-- Dynamic 2-Columns Grid of Halting Points from Database / Dashboard -->
+        <!-- Tab 3: Drive-Through Views -->
+        <div class="hp-tab-pane" id="hp-tab-drivethrough" style="display:none;">
+            <div class="hp-checklist-box">
+                <div class="row g-3">
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Bandra-Worli Sea Link Drive</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Haji Ali Dargah Sea View</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Antilia (Mukesh Ambani House)</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Mantralaya &amp; Vidhan Bhavan</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Rajabai Clock Tower</div></div>
+                    <div class="col-md-4 col-6"><div class="hp-check-item"><i class="fas fa-bus"></i> Worli Sea Face Promenade</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> *@
+
+<style>
+    .hp-showcase-section {
+        background: #f8fafc;
+        padding: 60px 0 70px;
+    }
+
+    .hp-showcase-header {
+        margin-bottom: 36px;
+    }
+
+    .hp-showcase-title {
+        font-family: 'Outfit', 'Montserrat', sans-serif !important;
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #0b132b !important;
+        margin-bottom: 12px !important;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+
+    .hp-showcase-title span {
+        color: #0b4666 !important;
+    }
+
+    .hp-showcase-subtitle {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #64748b;
+        margin: 0 auto 24px;
+        max-width: 640px;
+    }
+
+    .hp-tabs-bar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hp-tab-pill {
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #334155;
+        font-family: 'Outfit', 'Montserrat', sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 9px 18px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        transition: all 0.25s ease;
+    }
+
+    .hp-tab-pill.active {
+        background: #0b4666;
+        color: #ffffff;
+        border-color: #0b4666;
+        box-shadow: 0 6px 16px rgba(11, 70, 102, 0.25);
+    }
+
+    .hp-carousel-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .hp-cards-track {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 8px 4px 16px;
+        width: 100%;
+    }
+
+    .hp-cards-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hp-stop-card {
+        flex: 0 0 calc(25% - 15px);
+        min-width: 250px;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+        border: 1px solid #eef2f6;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hp-stop-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .hp-stop-img-wrap {
+        position: relative;
+        height: 175px;
+        overflow: hidden;
+    }
+
+    .hp-stop-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .hp-stop-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #0b4666;
+        color: #ffffff !important;
+        font-family: 'Outfit', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 50px;
+        z-index: 2;
+    }
+
+    .hp-stop-fee-badge {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: #16a34a;
+        color: #ffffff !important;
+        font-family: 'Outfit', sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        z-index: 2;
+    }
+
+    .hp-stop-body {
+        padding: 18px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .hp-stop-title {
+        font-family: 'Outfit', 'Montserrat', sans-serif !important;
+        font-size: 15.5px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        margin: 0 0 6px 0 !important;
+        text-align: left !important;
+    }
+
+    .hp-stop-desc {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #64748b;
+        margin: 0 0 16px 0;
+        flex: 1;
+    }
+
+    .hp-stop-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+        font-family: 'Outfit', sans-serif;
+        font-size: 12px;
+    }
+
+    .hp-stop-cat {
+        color: #334155;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .hp-stop-cat i {
+        color: #eab308;
+    }
+
+    .hp-stop-explore {
+        color: #0b2447 !important;
+        font-weight: 700;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .hp-stop-explore:hover {
+        color: #f26522 !important;
+    }
+
+    .hp-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
+        background: #0b4666;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(11, 70, 102, 0.3);
+        z-index: 4;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hp-nav-btn:hover {
+        background: #08334b;
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    .hp-nav-prev { left: -16px; }
+    .hp-nav-next { right: -16px; }
+
+    .hp-checklist-box {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .hp-check-item {
+        font-family: 'Outfit', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: #0b2447;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .hp-check-item i {
+        color: #0b4666;
+    }
+
+    @@media (max-width: 991.98px) {
+        .hp-stop-card {
+            flex: 0 0 calc(50% - 10px);
+        }
+        .hp-nav-prev { left: 4px; }
+        .hp-nav-next { right: 4px; }
+    }
+
+    @@media (max-width: 575.98px) {
+        .hp-stop-card {
+            flex: 0 0 85%;
+        }
+        .hp-showcase-title {
+            font-size: 21px !important;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".hp-tab-pill");
+        const panes = {
+            stops: document.getElementById("hp-tab-stops"),
+            checklist: document.getElementById("hp-tab-checklist"),
+            drivethrough: document.getElementById("hp-tab-drivethrough")
+        };
+
+        tabs.forEach(btn => {
+            btn.addEventListener("click", function () {
+                tabs.forEach(t => t.classList.remove("active"));
+                this.classList.add("active");
+                const target = this.getAttribute("data-hp-tab");
+                Object.keys(panes).forEach(k => {
+                    if (panes[k]) panes[k].style.display = (k === target) ? "block" : "none";
+                });
+            });
+        });
+
+        const track = document.getElementById("hpCardsTrack");
+        const prevBtn = document.getElementById("hpCarouselPrev");
+        const nextBtn = document.getElementById("hpCarouselNext");
+        if (track && prevBtn && nextBtn) {
+            prevBtn.addEventListener("click", () => {
+                track.scrollBy({ left: -300, behavior: "smooth" });
+            });
+            nextBtn.addEventListener("click", () => {
+                track.scrollBy({ left: 300, behavior: "smooth" });
+            });
+        }
+    });
+</script>
+
+            @* <!-- Dynamic 2-Columns Grid of Halting Points from Database / Dashboard -->
             @{
                 var dashboardPlacesList = (Model.HaltingPoints ?? new List<FossTech.Models.HaltingPoint>())
                     .Where(p => !(p.Name != null && p.Name.Contains("Nehru", StringComparison.OrdinalIgnoreCase) && p.Name.Contains("Science", StringComparison.OrdinalIgnoreCase))
@@ -1979,7 +3849,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> *@
 
 @if (Model.WebSetting.Steps)
 {
@@ -2441,6 +4311,14 @@
             }
         }
     </style>
+
+<style>
+    #halting-points-stops,
+    #steps,
+    .premium-about-section {
+        display: none !important;
+    }
+</style>
 
         
 
@@ -4034,7 +5912,7 @@
                             <div class="exp-place-item">
                                 <a href="@targetUrl" class="exp-place-card">
                                     <div class="exp-img-wrap">
-                                        <span class="stop-number-badge">Stop @stop.Num</span>
+                                        <span style="color:white !important;" class="stop-number-badge">Stop @stop.Num</span>
                                         <img src="@stop.Img" alt="@stop.Name" loading="lazy" onerror="this.src='/images/Gateway.jpg'" />
                                         @if (!string.IsNullOrEmpty(stop.Fee))
                                         {
@@ -4226,6 +6104,294 @@
             </div>
         </div>
     </section>
+
+    <!-- Fanned Gallery Section -->
+    <section class="fanned-gallery-section">
+        <div class="container-fluid px-3 px-lg-5">
+            <div class="fg-header-wrap text-center">
+                <div class="fg-eyebrow-row">
+                    <span class="fg-eyebrow-line"></span>
+                    <span class="fg-eyebrow-text">OUR GALLERY</span>
+                    <span class="fg-eyebrow-line"></span>
+                </div>
+                <h2 class="fanned-gallery-title text-center">CAPTURED MOMENTS &amp; MEMORIES</h2>
+                <p class="fanned-gallery-subtitle text-center">
+                    Explore real snapshots from our daily Mumbai Darshan journeys.
+                </p>
+            </div>
+
+            <div class="fanned-gallery-deck">
+                <a href="/Gallery" class="fg-card fg-card-1">
+                    <img src="/images/Elephanta.jpg" alt="Mumbai Boat Ride" />
+                </a>
+                <a href="/Gallery" class="fg-card fg-card-2">
+                    <img src="/images/Taj Tower.jpg" alt="Haji Ali Dargah" />
+                </a>
+                <a href="/Gallery" class="fg-card fg-card-3">
+                    <img src="/images/Mumbai 2.jpg" alt="Juhu Beach Mumbai" />
+                </a>
+                <a href="/Gallery" class="fg-card fg-card-4">
+                    <img src="/images/Cst.jpg" alt="CST Station Mumbai" />
+                </a>
+                <a href="/Gallery" class="fg-card fg-card-5">
+                    <img src="/images/Gateway.jpg" alt="Mumbai Heritage" />
+                </a>
+            </div>
+
+            <!-- Carousel Controls & View More Button -->
+            <div class="fg-controls-wrap text-center">
+                <div class="fg-nav-buttons">
+                    <button type="button" class="fg-circle-btn" id="fgPrevBtn" aria-label="Previous Gallery">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="fg-circle-btn" id="fgNextBtn" aria-label="Next Gallery">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <a href="/Gallery" class="fg-view-more-btn">
+                    View More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .fanned-gallery-section {
+            background: #ffffff;
+            padding: 55px 0 70px;
+            overflow: hidden;
+        }
+
+        .fg-header-wrap {
+            margin-bottom: 36px;
+        }
+
+        .fg-eyebrow-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .fg-eyebrow-line {
+            width: 24px;
+            height: 2px;
+            background: #f26522;
+            display: inline-block;
+        }
+
+        .fg-eyebrow-text {
+            font-family: 'Outfit', 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1e293b !important;
+            text-transform: uppercase;
+        }
+
+        .fanned-gallery-title {
+            font-family: 'Outfit', 'Montserrat', sans-serif !important;
+            font-size: 30px !important;
+            font-weight: 800 !important;
+            color: #0b4666 !important;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px !important;
+        }
+
+        .fanned-gallery-subtitle {
+            font-family: 'Outfit', 'Inter', sans-serif;
+            font-size: 14px;
+            color: #475569;
+            margin: 0 auto;
+        }
+
+        .fanned-gallery-deck {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .fg-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, z-index 0s;
+            display: block;
+            flex-shrink: 0;
+            background: #e2e8f0;
+        }
+
+        .fg-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fg-card-1 {
+            width: 240px;
+            height: 315px;
+            transform: rotate(-7deg) translateY(20px);
+            margin-right: -28px;
+            z-index: 1;
+        }
+
+        .fg-card-2 {
+            width: 270px;
+            height: 355px;
+            transform: rotate(-3deg) translateY(6px);
+            margin-right: -28px;
+            z-index: 2;
+        }
+
+        .fg-card-3 {
+            width: 310px;
+            height: 405px;
+            transform: rotate(0deg) translateY(-8px);
+            z-index: 3;
+        }
+
+        .fg-card-4 {
+            width: 270px;
+            height: 355px;
+            transform: rotate(3deg) translateY(6px);
+            margin-left: -28px;
+            z-index: 2;
+        }
+
+        .fg-card-5 {
+            width: 240px;
+            height: 315px;
+            transform: rotate(7deg) translateY(20px);
+            margin-left: -28px;
+            z-index: 1;
+        }
+
+        .fg-card:hover {
+            transform: translateY(-12px) scale(1.04) rotate(0deg);
+            box-shadow: 0 22px 46px rgba(15, 23, 42, 0.28);
+            z-index: 10;
+        }
+
+        @@media (max-width: 991.98px) {
+            .fg-card-1, .fg-card-5 { display: none; }
+            .fg-card-2, .fg-card-4 { width: 175px; height: 235px; }
+            .fg-card-3 { width: 200px; height: 270px; }
+        }
+
+        @@media (max-width: 575.98px) {
+            .fg-card-2, .fg-card-4 { width: 130px; height: 180px; margin: 0 -16px; }
+            .fg-card-3 { width: 155px; height: 215px; }
+        }
+
+        .fg-controls-wrap {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .fg-nav-buttons {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .fg-circle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .fg-circle-btn:hover {
+            border-color: #0b4666;
+            color: #0b4666;
+            box-shadow: 0 4px 12px rgba(11, 70, 102, 0.15);
+        }
+
+        .fg-view-more-btn {
+            background: #0b4666;
+            color: #ffffff !important;
+            font-family: 'Outfit', 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 26px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(11, 70, 102, 0.22);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .fg-view-more-btn:hover {
+            background: #08334b;
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const galleryImages = [
+                { src: "/images/Elephanta.jpg", alt: "Mumbai Boat Ride" },
+                { src: "/images/Taj Tower.jpg", alt: "Haji Ali Dargah" },
+                { src: "/images/Mumbai 2.jpg", alt: "Juhu Beach Mumbai" },
+                { src: "/images/Cst.jpg", alt: "CST Station Mumbai" },
+                { src: "/images/Gateway.jpg", alt: "Mumbai Heritage" },
+                { src: "/images/Sealink 2.jpg", alt: "Bandra-Worli Sea Link" },
+                { src: "/images/Mumbai.jpg", alt: "Mumbai Skyline" }
+            ];
+            const cardImgs = document.querySelectorAll(".fanned-gallery-deck .fg-card img");
+            const prevBtn = document.getElementById("fgPrevBtn");
+            const nextBtn = document.getElementById("fgNextBtn");
+            if (!cardImgs.length) return;
+
+            let startIndex = 0;
+            const renderDeck = () => {
+                cardImgs.forEach((img, idx) => {
+                    const item = galleryImages[(startIndex + idx) % galleryImages.length];
+                    img.src = item.src;
+                    img.alt = item.alt;
+                });
+            };
+
+            if (prevBtn) {
+                prevBtn.addEventListener("click", () => {
+                    startIndex = (startIndex - 1 + galleryImages.length) % galleryImages.length;
+                    renderDeck();
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener("click", () => {
+                    startIndex = (startIndex + 1) % galleryImages.length;
+                    renderDeck();
+                });
+            }
+
+            setInterval(() => {
+                startIndex = (startIndex + 1) % galleryImages.length;
+                renderDeck();
+            }, 3500);
+        });
+    </script>
 
     <script>
         $(document).ready(function () {
@@ -7159,6 +9325,588 @@
             </style>
 
             
+
+            <section id="faqs-mumbai" class="faq-mumbai-section">
+                <div class="container">
+                    <!-- Header -->
+                    <div class="text-center faq-mumbai-header">
+                        <div class="steps-title-row">
+                            <span class="steps-line steps-line-left"></span>
+                            <h2 class="faq-mumbai-title">FAQ'S</h2>
+                            <span class="steps-line steps-line-right"></span>
+                        </div>
+                        <p class="faq-mumbai-subtitle">
+                            Everything you need to know before you book your Mumbai <em class="about-script-inline">Darshan</em> experience.
+                        </p>
+                    </div>
+
+                    <div class="row align-items-stretch g-4">
+                        <!-- Left Still Have Questions Card -->
+                        <div class="col-lg-4">
+                            <div class="faq-expert-card">
+                                <img src="/images/Gateway.jpg" alt="Mumbai Darshan Support" class="faq-expert-bg" />
+                                <div class="faq-expert-overlay">
+                                    <h3 class="faq-expert-title">STILL HAVE QUESTIONS?</h3>
+                                    <div class="faq-expert-hours">8 AM - 8 PM, Every Day</div>
+                                    <a href="tel:+917900112626" class="faq-expert-btn">
+                                        <i class="fas fa-phone-alt"></i> Talk To An Expert
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 5-Item Accordion -->
+                        <div class="col-lg-8">
+                            <div class="faq-list-stack">
+                                @{
+                                    int fqIdx = 0;
+                                    var fqIcons = new[] { "fa-landmark", "fa-ticket-alt", "fa-sliders-h", "fa-map-marker-alt", "fa-shield-alt" };
+                                }
+                                @foreach (var faq in Model.FAQS.Take(5))
+                                {
+                                    var iconCls = fqIcons[fqIdx % fqIcons.Length];
+                                    var collapseId = "faqCollapse_" + fqIdx;
+                                    <div class="faq-row-card">
+                                        <button type="button" class="faq-row-trigger @(fqIdx == 0 ? "" : "collapsed")" data-faq-target="@collapseId" aria-expanded="@(fqIdx == 0 ? "true" : "false")">
+                                            <span class="faq-row-icon"><i class="fas @iconCls"></i></span>
+                                            <span class="faq-row-question">@faq.Question</span>
+                                            <i class="fas fa-chevron-down faq-row-chevron"></i>
+                                        </button>
+                                        <div id="@collapseId" class="faq-row-answer @(fqIdx == 0 ? "open" : "")">
+                                            <div class="faq-row-answer-inner">
+                                                @Html.Raw(faq.Answer)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    fqIdx++;
+                                }
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <a href="/faqs" class="faq-view-more-btn">
+                                    View More FAQs <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                #faqs.premium-faq-section { display: none !important; }
+                .faq-mumbai-section {
+                    background: #ffffff;
+                    padding: 60px 0 70px;
+                }
+                .faq-mumbai-header { margin-bottom: 36px; }
+                .faq-mumbai-title {
+                    font-family: Georgia, 'Times New Roman', serif !important;
+                    font-size: 28px !important;
+                    font-weight: 700 !important;
+                    color: #f26522 !important;
+                    margin: 0 !important;
+                }
+                .faq-mumbai-subtitle {
+                    font-family: 'Outfit', 'Inter', sans-serif;
+                    font-size: 14px;
+                    color: #475569;
+                    margin: 8px 0 0;
+                }
+                .faq-expert-card {
+                    position: relative;
+                    height: 100%;
+                    min-height: 360px;
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+                }
+                .faq-expert-bg {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+                .faq-expert-overlay {
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(to top, rgba(10, 28, 56, 0.92) 0%, rgba(10, 28, 56, 0.55) 55%, rgba(10, 28, 56, 0.25) 100%);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: flex-end;
+                    padding: 26px 22px;
+                    color: #ffffff;
+                }
+                .faq-expert-title {
+                    font-family: 'Outfit', 'Montserrat', sans-serif !important;
+                    font-size: 18px !important;
+                    font-weight: 800 !important;
+                    color: #ffffff !important;
+                    margin: 0 0 8px 0 !important;
+                    text-align: left !important;
+                }
+                .faq-expert-hours {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 12.5px;
+                    color: rgba(255, 255, 255, 0.85);
+                    margin-bottom: 18px;
+                }
+                .faq-expert-btn {
+                    background: #f26522;
+                    color: #ffffff !important;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    padding: 12px 18px;
+                    border-radius: 8px;
+                    text-decoration: none !important;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    transition: background 0.25s ease;
+                }
+                .faq-expert-btn:hover { background: #d95314; }
+                .faq-list-stack {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                }
+                .faq-row-card {
+                    background: #ffffff;
+                    border: 1px solid #eef2f6;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                    overflow: hidden;
+                }
+                .faq-row-trigger {
+                    width: 100%;
+                    background: transparent;
+                    border: none;
+                    padding: 14px 18px;
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    text-align: left;
+                    cursor: pointer;
+                }
+                .faq-row-icon {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 8px;
+                    background: #fff0e6;
+                    color: #f26522;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                    flex-shrink: 0;
+                }
+                .faq-row-question {
+                    font-family: 'Outfit', 'Montserrat', sans-serif;
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: #0b2447;
+                    flex: 1;
+                }
+                .faq-row-chevron {
+                    color: #0b2447;
+                    font-size: 12px;
+                    transition: transform 0.25s ease;
+                }
+                .faq-row-trigger:not(.collapsed) .faq-row-chevron { transform: rotate(180deg); }
+                .faq-row-answer {
+                    display: none;
+                    border-top: 1px solid #f1f5f9;
+                }
+                .faq-row-answer.open { display: block; }
+                .faq-row-answer-inner {
+                    padding: 12px 18px 14px 66px;
+                    font-family: 'Outfit', 'Inter', sans-serif;
+                    font-size: 13.5px;
+                    line-height: 1.6;
+                    color: #475569;
+                }
+                .faq-view-more-btn {
+                    background: #f26522;
+                    color: #ffffff !important;
+                    font-family: 'Outfit', 'Montserrat', sans-serif;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    padding: 11px 24px;
+                    border-radius: 8px;
+                    text-decoration: none !important;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    box-shadow: 0 6px 16px rgba(242, 101, 34, 0.25);
+                    transition: background 0.25s ease, transform 0.25s ease;
+                }
+                .faq-view-more-btn:hover {
+                    background: #d95314;
+                    transform: translateY(-2px);
+                }
+            </style>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    document.querySelectorAll(".faq-row-trigger").forEach(btn => {
+                        btn.addEventListener("click", function () {
+                            const targetId = this.getAttribute("data-faq-target");
+                            const panel = document.getElementById(targetId);
+                            const isOpen = panel && panel.classList.contains("open");
+
+                            document.querySelectorAll(".faq-row-answer").forEach(p => p.classList.remove("open"));
+                            document.querySelectorAll(".faq-row-trigger").forEach(b => b.classList.add("collapsed"));
+
+                            if (!isOpen && panel) {
+                                panel.classList.add("open");
+                                this.classList.remove("collapsed");
+                            }
+                        });
+                    });
+                });
+            </script>
+
+            <!-- Testimonial Section -->
+            <section class="tm-mumbai-section">
+                <div class="container">
+                    <div class="fg-header-wrap text-center">
+                        <div class="fg-eyebrow-row">
+                            <span class="fg-eyebrow-line"></span>
+                            <span class="fg-eyebrow-text">TESTIMONIALS</span>
+                            <span class="fg-eyebrow-line"></span>
+                        </div>
+                        <h2 class="tm-mumbai-title text-center">WHAT OUR TRAVELLERS SAY</h2>
+                        <p class="fanned-gallery-subtitle text-center">
+                            Real stories and experiences shared by our happy Mumbai Darshan guests.
+                        </p>
+                    </div>
+
+                    <div class="row g-4 justify-content-center">
+                        <!-- Card 1 -->
+                        <div class="col-md-4">
+                            <div class="tm-card">
+                                <div class="tm-card-head">
+                                    <div class="tm-user">
+                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                        <div>
+                                            <div class="tm-name">Sandeep</div>
+                                            <div class="tm-role">Traveller</div>
+                                        </div>
+                                    </div>
+                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                                <p class="tm-text">
+                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="col-md-4">
+                            <div class="tm-card">
+                                <div class="tm-card-head">
+                                    <div class="tm-user">
+                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                        <div>
+                                            <div class="tm-name">Mr. Shrawan</div>
+                                            <div class="tm-role">Traveller</div>
+                                        </div>
+                                    </div>
+                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                                <p class="tm-text">
+                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="col-md-4">
+                            <div class="tm-card">
+                                <div class="tm-card-head">
+                                    <div class="tm-user">
+                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                        <div>
+                                            <div class="tm-name">Abdul Wasim</div>
+                                            <div class="tm-role">Traveller</div>
+                                        </div>
+                                    </div>
+                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
+                                </div>
+                                <p class="tm-text">
+                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination Dots -->
+                    <div class="tm-dots text-center">
+                        <span class="tm-dot active"></span>
+                        <span class="tm-dot"></span>
+                        <span class="tm-dot"></span>
+                        <span class="tm-dot"></span>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .tm-mumbai-section {
+                    background: #ffffff;
+                    padding: 55px 0 65px;
+                }
+                .tm-mumbai-title {
+                    font-family: 'Outfit', 'Montserrat', sans-serif !important;
+                    font-size: 30px !important;
+                    font-weight: 800 !important;
+                    color: #0b4666 !important;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                    margin-bottom: 10px !important;
+                }
+                .tm-card {
+                    background: #ffffff;
+                    border: 1px solid #eef2f6;
+                    border-radius: 14px;
+                    padding: 26px 24px;
+                    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+                    height: 100%;
+                }
+                .tm-card-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 18px;
+                }
+                .tm-user {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                }
+                .tm-avatar {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    background: #e2e8f0;
+                    color: #0b4666;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                    flex-shrink: 0;
+                }
+                .tm-name {
+                    font-family: 'Outfit', 'Montserrat', sans-serif;
+                    font-size: 16px;
+                    font-weight: 800;
+                    color: #0b4666;
+                    line-height: 1.2;
+                }
+                .tm-role {
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 12px;
+                    color: #64748b;
+                }
+                .tm-quote-box {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 8px;
+                    background: #f8fafc;
+                    border: 1px solid #eef2f6;
+                    color: #cbd5e1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                }
+                .tm-text {
+                    font-family: 'Outfit', 'Inter', sans-serif !important;
+                    font-size: 13.5px !important;
+                    font-style: normal !important;
+                    font-weight: 400 !important;
+                    line-height: 1.6 !important;
+                    color: #475569 !important;
+                    margin: 0;
+                }
+                .tm-dots {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-top: 28px;
+                }
+                .tm-dot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #cbd5e1;
+                    display: inline-block;
+                }
+                .tm-dot.active {
+                    background: #0284c7;
+                }
+
+                /* Unified Home Page Typography */
+                .fg-eyebrow-row,
+                .fg-eyebrow-text,
+                .steps-eyebrow,
+                .about-eyebrow,
+                .td-eyebrow,
+                .md-halting-pill {
+                    font-family: 'Outfit', 'Montserrat', sans-serif !important;
+                    font-size: 11.5px !important;
+                    font-weight: 700 !important;
+                    letter-spacing: 1.8px !important;
+                    text-transform: uppercase !important;
+                    margin-bottom: 6px !important;
+                    line-height: 1.2 !important;
+                }
+
+                .steps-title-row {
+                    margin-bottom: 6px !important;
+                }
+
+                .steps-title,
+                .about-heading,
+                .td-heading,
+                .faq-mumbai-title,
+                .fanned-gallery-title,
+                .tm-mumbai-title,
+                .halting-main-title,
+                .custom-section-title,
+                .blog-carousel-heading,
+                .TitleDesign {
+                    font-family: Georgia, 'Times New Roman', serif !important;
+                    font-size: 30px !important;
+                    font-weight: 700 !important;
+                    line-height: 1.2 !important;
+                    letter-spacing: 0.5px !important;
+                    text-transform: uppercase !important;
+                    margin-top: 0 !important;
+                    margin-bottom: 6px !important;
+                    padding: 0 !important;
+                }
+
+                .steps-title span,
+                .about-heading span,
+                .halting-main-title span,
+                .custom-section-title span,
+                .blog-carousel-heading span,
+                .TitleDesign span {
+                    font-family: inherit !important;
+                    font-size: inherit !important;
+                    font-weight: inherit !important;
+                    line-height: inherit !important;
+                }
+
+                .steps-subtitle,
+                .td-subtitle,
+                .faq-mumbai-subtitle,
+                .fanned-gallery-subtitle,
+                .halting-subtitle {
+                    font-family: 'Outfit', 'Inter', sans-serif !important;
+                    font-size: 14.5px !important;
+                    font-weight: 400 !important;
+                    line-height: 1.55 !important;
+                    color: #475569 !important;
+                    margin-top: 2px !important;
+                }
+
+                .step-card-title,
+                .td-card-title,
+                .thp-card-title,
+                .tm-name,
+                .faq-row-question,
+                .exp-place-card h3,
+                .exp-place-card h4,
+                .exp-place-card .exp-title {
+                    font-family: 'Outfit', 'Montserrat', sans-serif !important;
+                    font-size: 15.5px !important;
+                    font-weight: 700 !important;
+                    line-height: 1.3 !important;
+                }
+
+                .about-para,
+                .td-card-desc,
+                .tm-text,
+                .faq-row-answer-inner,
+                .exp-place-card p,
+                .exp-place-card .exp-desc {
+                    font-family: 'Outfit', 'Inter', sans-serif !important;
+                    font-size: 13.5px !important;
+                    font-weight: 400 !important;
+                    line-height: 1.6 !important;
+                }
+
+                .fg-view-more-btn,
+                .faq-view-more-btn,
+                .faq-expert-btn {
+                    font-family: 'Outfit', 'Montserrat', sans-serif !important;
+                    font-size: 13.5px !important;
+                    font-weight: 600 !important;
+                }
+
+                /* Unified Section Vertical Padding & Margins */
+                .booking-steps-section,
+                .about-mumbai-section,
+                .trending-destinations-section,
+                .trending-holiday-section,
+                .fanned-gallery-section,
+                .faq-mumbai-section,
+                .tm-mumbai-section,
+                .blog-carousel-section {
+                    padding-top: 50px !important;
+                    padding-bottom: 50px !important;
+                    margin-top: 0 !important;
+                    margin-bottom: 0 !important;
+                }
+
+                @@media (max-width: 767.98px) {
+                    .booking-steps-section,
+                    .about-mumbai-section,
+                    .trending-destinations-section,
+                    .trending-holiday-section,
+                    .fanned-gallery-section,
+                    .faq-mumbai-section,
+                    .tm-mumbai-section,
+                    .blog-carousel-section {
+                        padding-top: 32px !important;
+                        padding-bottom: 32px !important;
+                    }
+                }
+
+                .stop-number-badge {
+                    color: #ffffff !important;
+                }
+
+                .halting-cta-bar {
+                    background: linear-gradient(90deg, rgba(11, 36, 71, 0.92) 0%, rgba(11, 70, 102, 0.85) 55%, rgba(11, 36, 71, 0.9) 100%), url('/images/Gateway.jpg') center/cover no-repeat !important;
+                    border-radius: 16px !important;
+                    box-shadow: 0 14px 34px rgba(11, 36, 71, 0.22) !important;
+                    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+                }
+
+                .halting-cta-bar .cta-text-left h4 {
+                    color: #ffffff !important;
+                }
+
+                .halting-cta-bar .cta-text-left p {
+                    color: rgba(255, 255, 255, 0.9) !important;
+                    margin-bottom: 0 !important;
+                }
+
+                @@media (max-width: 767.98px) {
+                    .steps-title,
+                    .about-heading,
+                    .td-heading,
+                    .faq-mumbai-title,
+                    .fanned-gallery-title,
+                    .tm-mumbai-title {
+                        font-size: 22px !important;
+                    }
+                }
+            </style>
 
             <section id="faqs" class="premium-faq-section"style="margin-top:-48px;">
                 <div class="container">

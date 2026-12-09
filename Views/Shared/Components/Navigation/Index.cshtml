@@ -1,6 +1,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Full width Navbar Wrapper -->
 <div class="navbar-wrapper w-100">
+    <!-- Top Bar Header -->
+    <div class="top-bar-header w-100">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-item">
+                    <i class="fas fa-phone-alt top-bar-icon"></i>
+                    <div class="top-bar-text"><span class="d-none d-md-inline" style="color: #ffffff !important;">For Booking &amp; Enquiry: </span><span class="d-inline d-md-none" style="color: #ffffff !important;">Call: </span><a href="tel:+917900112626" class="top-bar-link">+91 7900112626</a></div>
+                </div>
+                <div class="top-bar-item">
+                    <i class="fas fa-shield-alt top-bar-icon"></i>
+                    <div class="top-bar-text">Trusted by 10K+ Travellers</div>
+                </div>
+                <div class="top-bar-item">
+                    <i class="fas fa-headset top-bar-icon"></i>
+                    <div class="top-bar-text"><span class="d-none d-md-inline" style="color: #ffffff !important;">24x7 Customer Support</span><span class="d-inline d-md-none" style="color: #ffffff !important;">24*7 Support</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <nav class="navbar navbar-expand-lg navbar-light d-flex align-items-center justify-content-between w-100">
 
@@ -23,8 +43,8 @@
             </button>
 
             <!-- Menu Items -->
-            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-                <ul class="navbar-nav mb-lg-0 main-nav">
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <ul class="navbar-nav mb-lg-0 main-nav align-items-center">
                     @foreach (var menu in Model.Menus)
                     {
                         if (menu.Type == "interLink" || menu.Type == null)
@@ -61,12 +81,6 @@
                             </li>
                         }
                     }
-                    <!-- Book Now Button -->
-                    <li class="nav-item stat-end mx-5" style="">
-                        <a class="btn btn-book-now fw-semibold px-4 py-2 ms-3" asp-controller="BookNow" asp-action="Index" asp-fragment="booking-form-section">
-                            <i class="fas fa-bus me-2"></i>Book Now
-                        </a>
-                    </li>
                 </ul>
             </div>
         </nav>
@@ -167,20 +181,78 @@
 
 <!-- Custom styling -->
 <style>
-    /* Fixed solid navbar — NO automatic color changes */
+    /* Top Bar Header */
+    .top-bar-header {
+        background: #0a224a;
+        color: #ffffff;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-bar-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+    }
+
+    .top-bar-header,
+    .top-bar-header span,
+    .top-bar-item {
+        color: #ffffff !important;
+    }
+
+    .top-bar-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .top-bar-icon {
+        color: #f97316;
+        font-size: 14px;
+    }
+
+    .top-bar-link {
+        color: #ffffff !important;
+        text-decoration: none !important;
+    }
+
+    .top-bar-link:hover {
+        color: #ffbd30 !important;
+    }
+
+    @@media (max-width: 767.98px) {
+        .top-bar-content {
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            font-size: 11.5px;
+            gap: 8px;
+        }
+        .top-bar-item:nth-child(2) {
+            display: none;
+        }
+    }
+
+    /* Translucent frosted-glass navbar */
     .navbar-wrapper {
         position: fixed;
         top: 0;
         left: 0;
-        background: var(--theme-header-bg, #09425A) !important;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        box-shadow: 0 2px 20px rgba(0,0,0,0.15) !important;
+        background: rgba(15, 35, 55, 0.45) !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12) !important;
         border: none !important;
-        border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
         width: 100%;
         z-index: 1000;
-        transition: none !important;
+        transition: background 0.3s ease !important;
     }
 
     .navbar-wrapper .navbar {
@@ -190,8 +262,18 @@
         align-items: center !important;
         justify-content: space-between !important;
         width: 100% !important;
+        min-height: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
+    }
+
+    .main-nav {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        align-items: center !important;
     }
 
     /* Header Logo Styling & Responsiveness */
@@ -206,11 +288,11 @@
     }
 
     .header-logo {
-        max-height: 90px;
-        margin-top:24px;
+        max-height: 64px;
+        margin-top: 0;
         height: auto;
         width: auto;
-        max-width: 220px;
+        max-width: 180px;
         object-fit: contain;
         object-position: left center;
         filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.15));
