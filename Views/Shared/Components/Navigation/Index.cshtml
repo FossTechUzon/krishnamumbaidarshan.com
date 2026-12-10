@@ -1,91 +1,331 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Full width Navbar Wrapper -->
-<div class="navbar-wrapper w-100">
-    <!-- Top Bar Header -->
-    <div class="top-bar-header w-100">
+<!-- Full width Editorial Navbar Wrapper -->
+<div class="navbar-wrapper editorial-header-wrapper w-100">
+    <!-- Editorial Top Masthead Strip (Warm Ivory) -->
+    <div class="top-bar-header editorial-topbar w-100">
         <div class="container">
-            <div class="top-bar-content">
-                <div class="top-bar-item">
-                    <i class="fas fa-phone-alt top-bar-icon"></i>
-                    <div class="top-bar-text"><span class="d-none d-md-inline" style="color: #ffffff !important;">For Booking &amp; Enquiry: </span><span class="d-inline d-md-none" style="color: #ffffff !important;">Call: </span><a href="tel:+917900112626" class="top-bar-link">+91 7900112626</a></div>
+            <div class="top-bar-content editorial-topbar-inner">
+                <div class="top-bar-item editorial-topbar-item">
+                    <span class="editorial-dot"></span>
+                    <div class="top-bar-text">
+                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">Booking &amp; Enquiry: </span>
+                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">Call: </span>
+                        <a href="tel:+910000000000" class="top-bar-link editorial-tel" style="color: #1a1a1a !important;">+91 00000 00000</a>
+                    </div>
                 </div>
-                <div class="top-bar-item">
-                    <i class="fas fa-shield-alt top-bar-icon"></i>
-                    <div class="top-bar-text">Trusted by 10K+ Travellers</div>
+                <div class="editorial-divider d-none d-md-block"></div>
+                <div class="top-bar-item editorial-topbar-item">
+                    <i class="fas fa-award top-bar-icon"></i>
+                    <div class="top-bar-text" style="color: #1a1a1a !important;">Trusted by 10K+ Travellers</div>
                 </div>
-                <div class="top-bar-item">
+                <div class="editorial-divider d-none d-md-block"></div>
+                <div class="top-bar-item editorial-topbar-item">
                     <i class="fas fa-headset top-bar-icon"></i>
-                    <div class="top-bar-text"><span class="d-none d-md-inline" style="color: #ffffff !important;">24x7 Customer Support</span><span class="d-inline d-md-none" style="color: #ffffff !important;">24*7 Support</span></div>
+                    <div class="top-bar-text">
+                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">24&times;7 Concierge Support</span>
+                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">24&times;7 Support</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-light d-flex align-items-center justify-content-between w-100">
+    <!-- Editorial Main Navigation (Crisp White Masthead + Pill CTA) -->
+    <div class="editorial-nav-band w-100">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light editorial-navbar d-flex align-items-center justify-content-between w-100 px-0">
 
-            <!-- Brand / Logo (Far Left) -->
-            <a class="navbar-brand fw-bold text-dark d-flex align-items-center py-1 me-auto" asp-controller="Home" asp-action="Index">
-                @if (!string.IsNullOrEmpty(Model.Logo?.HeaderLogo))
-                {
-                    <img src="@Url.Content(Model.Logo.HeaderLogo)" alt=" CHALO MUMBAI  Logo" class="header-logo img-fluid">
-                }
-                else
-                {
-                    <span class="navbar-logo-text text-white fw-bold"> CHALO MUMBAI </span>
-                }
-            </a>
-
-            <!-- Mobile Toggler (Far Right) -->
-            <button class="navbar-toggler py-2 px-5 ms-auto" type="button" data-toggle="collapse" data-target="#mainNav"
-                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fas fa-bars navbar-toggler-icon-custom"></i>
-            </button>
-
-            <!-- Menu Items -->
-            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
-                <ul class="navbar-nav mb-lg-0 main-nav align-items-center">
-                    @foreach (var menu in Model.Menus)
+                <!-- Brand / Logo (Far Left) -->
+                <a class="navbar-brand editorial-brand d-flex align-items-center py-1 me-auto" asp-controller="Home" asp-action="Index">
+                    @if (!string.IsNullOrEmpty(Model.Logo?.HeaderLogo))
                     {
-                        if (menu.Type == "interLink" || menu.Type == null)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link fw-semibold px-4" href="@menu.Url">@menu.Name</a>
-                            </li>
-                        }
-                        else if (menu.Type == "externalLink")
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link fw-semibold px-4" href="@menu.Url" target="_blank">@menu.Name</a>
-                            </li>
-                        }
-                        else if (menu.Type == "routeCollection")
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle fw-semibold px-4" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
-                                    @menu.Name
-                                </a>
-                                <ul class="dropdown-menu shadow rounded-3 border-0" aria-labelledby="navbarDropdown">
-                                    @foreach (var menuRoutes in menu.MenuTravelRoutes)
-                                    {
-                                        <li>
-                                            <a class="dropdown-item" asp-controller="TravelRoutes"
-                                               asp-action="Details"
-                                               asp-route-id="@menuRoutes.TravelRouteId"
-                                               asp-route-slug="@menuRoutes.TravelRoute.Slug">
-                                                CHALO MUMBAI  Bus from @menuRoutes.TravelRoute.Name
-                                            </a>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
-                        }
+                        <img src="@Url.Content(Model.Logo.HeaderLogo)" alt="CHALO MUMBAI Logo" class="header-logo img-fluid">
                     }
-                </ul>
-            </div>
-        </nav>
+                    else
+                    {
+                        <span class="navbar-logo-text editorial-logo-text">CHALO MUMBAI</span>
+                    }
+                </a>
+
+                <!-- Mobile Toggler (Far Right) -->
+                <button class="navbar-toggler editorial-toggler py-2 px-3 ms-auto" type="button" data-toggle="collapse" data-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars navbar-toggler-icon-custom" style="color: #141414 !important;"></i>
+                </button>
+
+                <!-- Menu Items -->
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav mb-lg-0 main-nav editorial-nav-list align-items-center">
+                        @foreach (var menu in Model.Menus)
+                        {
+                            if (menu.Type == "interLink" || menu.Type == null)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link editorial-nav-link" href="@menu.Url">@menu.Name</a>
+                                </li>
+                            }
+                            else if (menu.Type == "externalLink")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link editorial-nav-link" href="@menu.Url" target="_blank">@menu.Name</a>
+                                </li>
+                            }
+                            else if (menu.Type == "routeCollection")
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle editorial-nav-link" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+                                        @menu.Name
+                                    </a>
+                                    <ul class="dropdown-menu editorial-dropdown shadow-lg border-0" aria-labelledby="navbarDropdown">
+                                        @foreach (var menuRoutes in menu.MenuTravelRoutes)
+                                        {
+                                            <li>
+                                                <a class="dropdown-item editorial-dropdown-item" asp-controller="TravelRoutes"
+                                                   asp-action="Details"
+                                                   asp-route-id="@menuRoutes.TravelRouteId"
+                                                   asp-route-slug="@menuRoutes.TravelRoute.Slug">
+                                                    CHALO MUMBAI Bus from @menuRoutes.TravelRoute.Name
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+
+                <!-- Editorial Right CTA -->
+                <div class="d-none d-lg-flex align-items-center ms-3">
+                    <a asp-controller="BookNow" asp-action="Index" class="editorial-cta-btn">
+                        Book Tour <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
     </div>
 </div>
+
+<style>
+    /* ── Editorial Top Bar & Navbar Redesign (Warm Ivory + Crisp White Masthead) ── */
+    .editorial-header-wrapper {
+        position: relative;
+        z-index: 1030;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .editorial-topbar {
+        background: #faf7f2 !important;
+        border-bottom: 1px solid #e6dfd3 !important;
+        padding: 7px 0;
+        max-height: 60px;
+        opacity: 1;
+        overflow: hidden;
+        transition: max-height 0.25s ease, padding 0.25s ease, opacity 0.2s ease, border-bottom-width 0.2s ease;
+    }
+
+    .editorial-header-wrapper.is-scrolled .editorial-topbar {
+        max-height: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        opacity: 0 !important;
+        border-bottom-width: 0 !important;
+    }
+
+    .editorial-topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .editorial-header-wrapper .editorial-topbar .editorial-topbar-item,
+    .editorial-header-wrapper .editorial-topbar .top-bar-text,
+    .editorial-header-wrapper .editorial-topbar .top-bar-text span,
+    .editorial-header-wrapper .editorial-topbar a {
+        color: #1a1a1a !important;
+    }
+
+    .editorial-topbar-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .editorial-topbar-item .top-bar-icon {
+        color: #d97706 !important;
+        font-size: 11px;
+    }
+
+    .editorial-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #d97706;
+        display: inline-block;
+        box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    }
+
+    .editorial-tel {
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: color 0.2s ease;
+    }
+
+    .editorial-tel:hover {
+        color: #d97706 !important;
+        text-decoration: none;
+    }
+
+    .editorial-divider {
+        width: 1px;
+        height: 12px;
+        background: #d6cfc2;
+    }
+
+    .editorial-nav-band {
+        background: #ffffff !important;
+        border-bottom: 2px solid #141414 !important;
+        transition: background 0.3s ease;
+    }
+
+    .editorial-navbar {
+        min-height: 72px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .editorial-logo-text {
+        color: #141414 !important;
+        font-weight: 800;
+        letter-spacing: 2.2px;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+    }
+
+    .editorial-nav-list {
+        gap: 4px;
+    }
+
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link {
+        position: relative;
+        color: #141414 !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.2px !important;
+        text-transform: uppercase;
+        padding: 10px 15px !important;
+        transition: color 0.25s ease;
+    }
+
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link::after {
+        content: "";
+        position: absolute;
+        left: 15px;
+        right: 15px;
+        bottom: 4px;
+        height: 2px;
+        background: #d97706;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+    }
+
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link:hover,
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link:focus {
+        color: #d97706 !important;
+    }
+
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link:hover::after,
+    .editorial-header-wrapper .editorial-nav-band .main-nav .nav-link.editorial-nav-link:focus::after {
+        transform: scaleX(1);
+    }
+
+    .editorial-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        background: #141414 !important;
+        color: #ffffff !important;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 10px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: background 0.25s ease, transform 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .editorial-cta-btn:hover {
+        background: #d97706 !important;
+        color: #ffffff !important;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    .editorial-dropdown {
+        background: #ffffff !important;
+        border: 1px solid #e6dfd3 !important;
+        border-radius: 10px !important;
+        padding: 8px 0;
+        margin-top: 8px;
+    }
+
+    .editorial-dropdown-item {
+        color: #1f2937 !important;
+        font-size: 13px;
+        padding: 9px 18px;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .editorial-dropdown-item:hover {
+        background: #faf7f2 !important;
+        color: #d97706 !important;
+    }
+
+    .editorial-toggler {
+        border: 1px solid #d6cfc2 !important;
+        border-radius: 6px;
+        color: #141414 !important;
+    }
+
+    @@media (max-width: 991.98px) {
+        .editorial-nav-list {
+            align-items: flex-start !important;
+            padding: 12px 0 8px;
+        }
+        .editorial-nav-list .editorial-nav-link {
+            padding: 10px 4px !important;
+        }
+        .editorial-nav-list .editorial-nav-link::after {
+            left: 4px;
+            right: 4px;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        var header = document.querySelector('.editorial-header-wrapper');
+        if (!header) return;
+        function toggleTopBar() {
+            if (window.scrollY > 40) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+        window.addEventListener('scroll', toggleTopBar, { passive: true });
+        toggleTopBar();
+    })();
+</script>
 
 <!-- Navigation scroll script removed - keeping navigation fixed and stable -->
 
@@ -126,6 +366,22 @@
         to   { opacity: 1; transform: translateY(0); }
     }
 </style>
+
+<script>
+    (function () {
+        var header = document.querySelector('.editorial-header-wrapper');
+        if (!header) return;
+        function toggleTopBar() {
+            if (window.scrollY > 40) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+        window.addEventListener('scroll', toggleTopBar, { passive: true });
+        toggleTopBar();
+    })();
+</script>
 
 
 
@@ -177,6 +433,22 @@
         box-shadow: 0 2px 8px rgba(0, 123, 255, 0.5) !important;
     }
 </style>
+
+<script>
+    (function () {
+        var header = document.querySelector('.editorial-header-wrapper');
+        if (!header) return;
+        function toggleTopBar() {
+            if (window.scrollY > 40) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+        window.addEventListener('scroll', toggleTopBar, { passive: true });
+        toggleTopBar();
+    })();
+</script>
 
 
 <!-- Custom styling -->
@@ -584,4 +856,20 @@
         }
     }
 </style>
+
+<script>
+    (function () {
+        var header = document.querySelector('.editorial-header-wrapper');
+        if (!header) return;
+        function toggleTopBar() {
+            if (window.scrollY > 40) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+        window.addEventListener('scroll', toggleTopBar, { passive: true });
+        toggleTopBar();
+    })();
+</script>
 
