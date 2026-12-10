@@ -136,6 +136,25 @@
                     }
                 }
             </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -335,6 +354,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section>
@@ -536,6 +556,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -661,6 +691,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section>
@@ -858,6 +889,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -955,92 +996,400 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- Trending Destinations Section -->
-<section class="trending-destinations-section">
-    <div class="container-fluid px-lg-5">
-        <div class="row align-items-center g-4">
-            <!-- Left Intro Column -->
-            <div class="col-lg-3">
-                <div class="td-eyebrow">
-                    <i class="fas fa-star"></i>
-                    <span>EXPLORE MUMBAI</span>
-                </div>
-                <h2 class="td-heading">
-                    TRENDING<br />DESTINATIONS
-                </h2>
-                <p class="td-subtitle">
-                    Curated trips that bring you closer to the real Mumbai.
-                </p>
-            </div>
-
-            <!-- Right 4 Cards + Arrow Strip -->
-            <div class="col-lg-9">
-                <div class="td-cards-strip">
-                    <div class="td-cards-grid">
-                        <!-- 01 Elephanta Caves -->
-                        <a href="/Places" class="td-card">
-                            <img src="/images/Elephanta.jpg" alt="Elephanta Caves" class="td-card-img" />
-                            <div class="td-card-overlay">
-                                <div class="td-card-num">01</div>
-                                <h3 class="td-card-title">Elephanta Caves</h3>
-                                <p class="td-card-desc">Discover UNESCO heritage caves with rock-cut sculptures.</p>
-                            </div>
-                        </a>
-
-                        <!-- 02 Gateway of India -->
-                        <a href="/Places" class="td-card">
-                            <img src="/images/Gateway.jpg" alt="Gateway of India" class="td-card-img" />
-                            <div class="td-card-overlay">
-                                <div class="td-card-num">02</div>
-                                <h3 class="td-card-title">Gateway of India</h3>
-                                <p class="td-card-desc">Explore the best of Mumbai with a full-day guided city...</p>
-                            </div>
-                        </a>
-
-                        <!-- 03 CST Station -->
-                        <a href="/Places" class="td-card">
-                            <img src="/images/Cst.jpg" alt="CST Station" class="td-card-img" />
-                            <div class="td-card-overlay">
-                                <div class="td-card-num">03</div>
-                                <h3 class="td-card-title">CST Station</h3>
-                                <p class="td-card-desc">Enjoy a mesmerizing sunset at Mumbai's iconic CST Station.</p>
-                            </div>
-                        </a>
-
-                        <!-- 04 SeaLink -->
-                        <a href="/Places" class="td-card">
-                            <img src="/images/Sealink 2.jpg" alt="SeaLink" class="td-card-img" />
-                            <div class="td-card-overlay">
-                                <div class="td-card-num">04</div>
-                                <h3 class="td-card-title">SeaLink</h3>
-                                <p class="td-card-desc">Explore Sea Link with a guided visit during your Mumbai cit...</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Right Dark Teal Arrow Strip -->
-                    <a href="/Places" class="td-next-strip d-none d-md-flex" aria-label="View All Destinations">
-                        <span class="td-next-circle">
-                            <i class="fas fa-arrow-right"></i>
-                        </span>
-                    </a>
-                </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </section>
 
+<!-- Premium Editorial Trending Destinations Section -->
+<section class="ed-trending-section">
+    <div class="container">
+        <!-- Editorial Header Row -->
+        <div class="ed-td-header">
+            <div>
+                <div class="ed-td-eyebrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.5" stroke="#ea580c" stroke-width="1.8" />
+                        <polygon points="12,6 14.5,12 12,18 9.5,12" fill="#ea580c" />
+                    </svg>
+                    <span>EXPLORE MUMBAI</span>
+                </div>
+                <h2 class="ed-td-title">TRENDING <span>DESTINATIONS</span></h2>
+                <p class="ed-td-sub">Curated trips that bring you closer to the real Mumbai.</p>
+            </div>
+            <a href="/Places" class="ed-td-all-btn">
+                View All Places <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+            </a>
+        </div>
+
+        <!-- Right-Moving Editorial Photo Marquee -->
+        <div class="ed-td-marquee">
+            <div class="ed-td-grid ed-td-track">
+            <!-- 01 Elephanta Caves -->
+            <a href="/Places" class="ed-td-card">
+                <img src="/images/Elephanta.jpg" alt="Elephanta Caves" class="ed-td-img" />
+                <div class="ed-td-scrim"></div>
+                <div class="ed-td-top">
+                    <span class="ed-td-badge">01 &bull; HERITAGE</span>
+                </div>
+                <div class="ed-td-body">
+                    <h3 class="ed-td-card-title">Elephanta Caves</h3>
+                    <p class="ed-td-card-desc">Discover UNESCO heritage caves with rock-cut sculptures.</p>
+                    <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                </div>
+            </a>
+
+            <!-- 02 Gateway of India -->
+            <a href="/Places" class="ed-td-card">
+                <img src="/images/Gateway.jpg" alt="Gateway of India" class="ed-td-img" />
+                <div class="ed-td-scrim"></div>
+                <div class="ed-td-top">
+                    <span class="ed-td-badge">02 &bull; ICONIC</span>
+                </div>
+                <div class="ed-td-body">
+                    <h3 class="ed-td-card-title">Gateway of India</h3>
+                    <p class="ed-td-card-desc">Explore the best of Mumbai with a full-day guided city tour.</p>
+                    <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                </div>
+            </a>
+
+            <!-- 03 CST Station -->
+            <a href="/Places" class="ed-td-card">
+                <img src="/images/Cst.jpg" alt="CST Station" class="ed-td-img" />
+                <div class="ed-td-scrim"></div>
+                <div class="ed-td-top">
+                    <span class="ed-td-badge">03 &bull; LANDMARK</span>
+                </div>
+                <div class="ed-td-body">
+                    <h3 class="ed-td-card-title">CST Station</h3>
+                    <p class="ed-td-card-desc">Enjoy a mesmerizing sunset at Mumbai's iconic CST Station.</p>
+                    <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                </div>
+            </a>
+
+            <!-- 04 SeaLink -->
+            <a href="/Places" class="ed-td-card">
+                <img src="/images/Sealink 2.jpg" alt="SeaLink" class="ed-td-img" />
+                <div class="ed-td-scrim"></div>
+                <div class="ed-td-top">
+                    <span class="ed-td-badge">04 &bull; SKYLINE</span>
+                </div>
+                <div class="ed-td-body">
+                    <h3 class="ed-td-card-title">Bandra-Worli SeaLink</h3>
+                    <p class="ed-td-card-desc">Experience the iconic Sea Link on your Mumbai city tour.</p>
+                    <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                </div>
+            </a>
+        </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .ed-trending-section {
+        background: #faf7f2;
+        border-top: 1px solid #e6dfd3;
+        border-bottom: 1px solid #e6dfd3;
+        padding: 48px 0 54px;
+    }
+
+    .ed-td-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .ed-td-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #ea580c;
+        margin-bottom: 8px;
+    }
+
+    .ed-td-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 30px !important;
+        font-weight: 800;
+        color: #0B2447;
+        letter-spacing: -0.4px;
+        text-align: left !important;
+        margin-bottom: 4px;
+    }
+
+    .ed-td-title span {
+        font-family: Georgia, "Times New Roman", serif !important;
+        color: #ea580c;
+    }
+
+    .ed-td-sub {
+        font-size: 13.5px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .ed-td-all-btn {
+        display: inline-flex;
+        align-items: center;
+        background: #141414;
+        color: #ffffff !important;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 10px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .ed-td-all-btn:hover {
+        background: #ea580c;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+
+    .ed-td-marquee {
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .ed-td-grid.ed-td-track {
+        display: flex;
+        gap: 18px;
+        width: max-content;
+        animation: edMarqueeRight 28s linear infinite;
+    }
+
+    .ed-td-marquee:hover .ed-td-grid.ed-td-track {
+        animation-play-state: paused;
+    }
+
+    .ed-td-card {
+        position: relative;
+        display: block;
+        width: 285px;
+        flex-shrink: 0;
+        height: 360px;
+        border-radius: 16px;
+        overflow: hidden;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    @@keyframes edMarqueeRight {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0); }
+    }
+
+    .ed-td-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 44px rgba(15, 23, 42, 0.16);
+        text-decoration: none;
+    }
+
+    .ed-td-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ed-td-card:hover .ed-td-img {
+        transform: scale(1.07);
+    }
+
+    .ed-td-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 15, 23, 0.08) 0%, rgba(11, 15, 23, 0.25) 45%, rgba(11, 15, 23, 0.9) 100%);
+        z-index: 1;
+    }
+
+    .ed-td-top {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 2;
+    }
+
+    .ed-td-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        border-radius: 999px;
+    }
+
+    .ed-td-body {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        z-index: 2;
+    }
+
+    .ed-td-card-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 1.25rem !important;
+        font-weight: 700;
+        color: #ffffff !important;
+        margin-bottom: 5px;
+    }
+
+    .ed-td-card-desc {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.82) !important;
+        line-height: 1.45;
+        margin-bottom: 10px;
+    }
+
+    .ed-td-explore {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: #fdba74;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ed-td-card:hover .ed-td-explore {
+        color: #ffffff;
+        transform: translateX(4px);
+    }
+
+    @@media (max-width: 991.98px) {
+        .ed-td-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .ed-td-grid {
+            grid-template-columns: 1fr;
+        }
+        .ed-td-card {
+            height: 300px;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
 <!-- Trending Holiday Packages Section -->
 <section class="trending-holiday-section">
+    <style>
+        .trending-holiday-section .container {
+            overflow: hidden;
+        }
+        .trending-holiday-section .row {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 18px !important;
+            width: max-content !important;
+            margin: 0 !important;
+            animation: thpMarqueeLeft 28s linear infinite;
+        }
+        .trending-holiday-section .container:hover .row {
+            animation-play-state: paused;
+        }
+        .trending-holiday-section .row::before,
+        .trending-holiday-section .row::after {
+            display: none !important;
+            content: none !important;
+        }
+        .trending-holiday-section .row > [class*="col-"] {
+            width: 280px !important;
+            max-width: 280px !important;
+            flex: 0 0 280px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        @@keyframes thpMarqueeLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .trending-holiday-section .thp-card {
+            display: block;
+            position: relative;
+            width: 100% !important;
+            height: 300px;
+            border-radius: 16px !important;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .trending-holiday-section .thp-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 44px rgba(15, 23, 42, 0.16);
+        }
+        .trending-holiday-section .thp-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .trending-holiday-section .thp-card:hover .thp-card-img {
+            transform: scale(1.07);
+        }
+        .trending-holiday-section .thp-card-overlay {
+            background: linear-gradient(180deg, rgba(11, 15, 23, 0.08) 0%, rgba(11, 15, 23, 0.25) 45%, rgba(11, 15, 23, 0.9) 100%);
+        }
+        .trending-holiday-section .thp-badge {
+            background: rgba(255, 255, 255, 0.16) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            border-radius: 999px !important;
+            font-size: 10px !important;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            padding: 5px 11px;
+        }
+        .trending-holiday-section .thp-card-title {
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-size: 1.2rem !important;
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+    </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
     <div class="container">
-        <div class="thp-header text-center">
-            <div class="steps-title-row">
-                <span class="steps-line steps-line-left"></span>
+        <div class="thp-header text-start">
+            <div class="steps-title-row" style="justify-content: flex-start;">
                 <h2 class="steps-title">TRENDING <span>HOLIDAY PACKAGES</span></h2>
                 <span class="steps-line steps-line-right"></span>
             </div>
@@ -1092,6 +1441,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section>
@@ -1175,6 +1525,16 @@
         text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -1375,6 +1735,16 @@
         }
     }
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -1686,6 +2056,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -1923,6 +2303,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -2099,6 +2489,16 @@
         }
     }
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -2432,6 +2832,16 @@
         }
     }
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -3602,6 +4012,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -3970,6 +4390,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -4162,6 +4592,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section> *@
@@ -4441,6 +4872,16 @@
 
 <script>
     (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
+
+<script>
+    (function () {
         var cards = document.querySelectorAll('.hb-step-card');
         var dotAnim = document.getElementById('hbFlowDotAnim');
         if (!cards.length) return;
@@ -4611,6 +5052,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section> *@
@@ -5075,6 +5517,25 @@
             }
         }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -5109,6 +5570,16 @@
         display: none !important;
     }
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -5656,6 +6127,25 @@
                 }
             }
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -5880,6 +6370,25 @@
             }
 
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -6088,6 +6597,16 @@
     }
 
 </style>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -6641,6 +7160,25 @@
             .btn-halting-book, .btn-halting-places { width: 100%; justify-content: center; }
         }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -7267,6 +7805,25 @@
             transform: translateY(-2px);
         }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -7736,6 +8293,25 @@
                 text-shadow: 0 2px 6px rgba(0,0,0,0.6);
             }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -7978,6 +8554,25 @@
                 }
             }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -8247,6 +8842,25 @@
 
 
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -8510,6 +9124,25 @@
                 box-shadow: 0 5px 20px rgba(255, 255, 255, 0.15);
             }
     </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -8958,6 +9591,25 @@
                     }
                 }
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -9310,6 +9962,25 @@
                         }
                     }
                 </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -9690,6 +10361,25 @@
                         .orbit-view-btn { padding: 9px 18px; font-size: 11.5px; }
                     }
             </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -10029,6 +10719,25 @@
                 }
                 }
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -10176,6 +10885,25 @@
                     }
                 }
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -10503,6 +11231,25 @@
                         }
                     }
             </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -10752,6 +11499,25 @@
                     transform: translateY(-2px);
                 }
             </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -11139,6 +11905,25 @@
                     }
                 }
             </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
@@ -13074,6 +13859,25 @@
                 }
 
         </style>
+    <script>
+        (function () {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        })();
+    </script>
+
+<script>
+    (function () {
+        var track = document.querySelector('.ed-td-track');
+        if (track && !track.dataset.cloned) {
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+        }
+    })();
+</script>
 
 <script>
     (function () {
