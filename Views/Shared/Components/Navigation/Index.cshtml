@@ -10,20 +10,25 @@
                     <div class="top-bar-text">
                         <span class="d-none d-md-inline" style="color: #1a1a1a !important;">Booking &amp; Enquiry: </span>
                         <span class="d-inline d-md-none" style="color: #1a1a1a !important;">Call: </span>
-                        <a href="tel:+910000000000" class="top-bar-link editorial-tel" style="color: #1a1a1a !important;">+91 00000 00000</a>
+                        <a href="tel:@(Model.BusinessProfile?.RegisteredContactNumber ?? "")" class="top-bar-link editorial-tel" style="color: #1a1a1a !important;">@(Model.BusinessProfile?.RegisteredContactNumber ?? "")</a>
                     </div>
                 </div>
                 <div class="editorial-divider d-none d-md-block"></div>
                 <div class="top-bar-item editorial-topbar-item">
                     <i class="fas fa-award top-bar-icon"></i>
-                    <div class="top-bar-text" style="color: #1a1a1a !important;">Trusted by 10K+ Travellers</div>
+                    <div class="top-bar-text" style="color: #1a1a1a !important;">@(string.IsNullOrWhiteSpace(Model.BusinessProfile?.TopBarBadgeText) ? "Trusted by 10K+ Travellers" : Model.BusinessProfile.TopBarBadgeText)</div>
                 </div>
                 <div class="editorial-divider d-none d-md-block"></div>
                 <div class="top-bar-item editorial-topbar-item">
                     <i class="fas fa-headset top-bar-icon"></i>
                     <div class="top-bar-text">
-                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">24&times;7 Concierge Support</span>
-                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">24&times;7 Support</span>
+                        @{
+                            var supportText = string.IsNullOrWhiteSpace(Model.BusinessProfile?.TopBarSupportText)
+                                ? "24×7 Concierge Support"
+                                : Model.BusinessProfile.TopBarSupportText;
+                        }
+                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">@supportText</span>
+                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">@supportText</span>
                     </div>
                 </div>
             </div>

@@ -306,6 +306,42 @@ namespace FossTech.Migrations
                     b.Property<string>("Copyright")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Counter1Subtitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter1Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter1Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter2Subtitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter2Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter2Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter3Subtitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter3Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter3Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter4Subtitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter4Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Counter4Value")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -345,6 +381,12 @@ namespace FossTech.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TopBarBadgeText")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TopBarSupportText")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TwitterURL")
@@ -1158,6 +1200,64 @@ namespace FossTech.Migrations
                     b.ToTable("HaltingPoints");
                 });
 
+            modelBuilder.Entity("FossTech.Models.HolidayPackage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Badge")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Duration")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LinkUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<decimal?>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Subtitle")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HolidayPackages");
+                });
+
             modelBuilder.Entity("FossTech.Models.Image", b =>
                 {
                     b.Property<int>("Id")
@@ -1834,66 +1934,6 @@ namespace FossTech.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Places");
-                });
-
-            modelBuilder.Entity("FossTech.Models.HaltingPoint", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("LastModified")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("MainImage")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MetaDescription")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
-                    b.Property<string>("MetaKeyword")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
-                    b.PrimitiveCollection<string>("MultipleImages")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("MumbaiDarshanTravelId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("ShortDescription")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("ShortsUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("int");
-
-                    b.Property<string>("VideoUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("HaltingPoints");
                 });
 
             modelBuilder.Entity("FossTech.Models.Post", b =>

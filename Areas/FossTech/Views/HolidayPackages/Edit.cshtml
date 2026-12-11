@@ -1,0 +1,72 @@
+@model FossTech.Models.HolidayPackage
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">Edit Holiday Package</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="row">
+                    <div class="form-group col-md-4 required">
+                        <label asp-for="Title" class="control-label"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Badge" class="control-label"></label>
+                        <input asp-for="Badge" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="LinkUrl" class="control-label"></label>
+                        <input asp-for="LinkUrl" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Subtitle" class="control-label"></label>
+                        <input asp-for="Subtitle" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Duration" class="control-label"></label>
+                        <input asp-for="Duration" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Price" class="control-label"></label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Location" class="control-label"></label>
+                        <input asp-for="Location" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-8">
+                        <label asp-for="Description" class="control-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="control-label">Image</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        @if (!string.IsNullOrWhiteSpace(Model.Image))
+                        {
+                            <img src="@Model.Image" alt="@Model.Title" class="mt-2" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;" />
+                        }
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="SortOrder" class="control-label"></label>
+                        <input asp-for="SortOrder" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-4 d-flex align-items-center mt-4">
+                        <div class="form-check">
+                            <input asp-for="Status" class="form-check-input" />
+                            <label asp-for="Status" class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mt-3">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -258,6 +258,13 @@
     </svg>
 
     <div class="container-fluid px-3 px-md-4 px-lg-5 position-relative" style="z-index: 2;">
+        @{
+            var dbCounters = _dbContext.Counters
+                .Where(c => c.Status)
+                .OrderBy(c => c.SortOreder)
+                .Take(4)
+                .ToList();
+        }
         <div class="hb-grid">
             <!-- Card 1: Mumbai Darshan -->
             <div class="hb-card" style="--delay: 0s;">
@@ -275,13 +282,21 @@
                         <rect x="23" y="12" width="4" height="3.5" rx="1" fill="#fdba74" />
                     </svg>
                 </div>
+                @{
+                    var c1Raw = dbCounters.Count > 0 && !string.IsNullOrWhiteSpace(dbCounters[0].Number) ? dbCounters[0].Number.Trim() : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter1Value) ? Model.BusinessProfile.Counter1Value.Trim() : "200");
+                    var c1Val = c1Raw.TrimEnd('+');
+                    var c1Num = new string(c1Val.TakeWhile(char.IsDigit).ToArray());
+                    var c1Suf = c1Val.Substring(c1Num.Length);
+                    var c1Title = dbCounters.Count > 0 && !string.IsNullOrWhiteSpace(dbCounters[0].Title) ? dbCounters[0].Title : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter1Title) ? Model.BusinessProfile.Counter1Title : "Mumbai Darshan");
+                    var c1Sub = string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter1Subtitle) ? "Daily Luxury Departures" : Model.BusinessProfile.Counter1Subtitle;
+                }
                 <div class="hb-content">
                     <div class="hb-number-row">
-                        <span class="hb-number journey-number" data-target="200" data-suffix="">200</span>
+                        <span class="hb-number journey-number" data-target="@(string.IsNullOrEmpty(c1Num) ? "0" : c1Num)" data-suffix="@c1Suf">@c1Val</span>
                         <span class="hb-plus">+</span>
                     </div>
-                    <div class="hb-label">Mumbai <span class="hb-script">Darshan</span></div>
-                    <div class="hb-sub">Daily Luxury Departures</div>
+                    <div class="hb-label">@c1Title</div>
+                    <div class="hb-sub">@c1Sub</div>
                 </div>
             </div>
 
@@ -298,13 +313,21 @@
                         <circle cx="8.5" cy="15" r="2.5" stroke="#fb923c" stroke-width="1.6" />
                     </svg>
                 </div>
+                @{
+                    var c2Raw = dbCounters.Count > 1 && !string.IsNullOrWhiteSpace(dbCounters[1].Number) ? dbCounters[1].Number.Trim() : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter2Value) ? Model.BusinessProfile.Counter2Value.Trim() : "500k");
+                    var c2Val = c2Raw.TrimEnd('+');
+                    var c2Num = new string(c2Val.TakeWhile(char.IsDigit).ToArray());
+                    var c2Suf = c2Val.Substring(c2Num.Length);
+                    var c2Title = dbCounters.Count > 1 && !string.IsNullOrWhiteSpace(dbCounters[1].Title) ? dbCounters[1].Title : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter2Title) ? Model.BusinessProfile.Counter2Title : "No. Of Client");
+                    var c2Sub = string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter2Subtitle) ? "Trusted Happy Travellers" : Model.BusinessProfile.Counter2Subtitle;
+                }
                 <div class="hb-content">
                     <div class="hb-number-row">
-                        <span class="hb-number journey-number" data-target="500" data-suffix="k">500k</span>
+                        <span class="hb-number journey-number" data-target="@(string.IsNullOrEmpty(c2Num) ? "0" : c2Num)" data-suffix="@c2Suf">@c2Val</span>
                         <span class="hb-plus">+</span>
                     </div>
-                    <div class="hb-label">No. Of Client</div>
-                    <div class="hb-sub">Trusted Happy Travellers</div>
+                    <div class="hb-label">@c2Title</div>
+                    <div class="hb-sub">@c2Sub</div>
                 </div>
             </div>
 
@@ -322,13 +345,21 @@
                         <path d="M10.5 23.5H25.5" stroke="#fb923c" stroke-width="1.4" />
                     </svg>
                 </div>
+                @{
+                    var c3Raw = dbCounters.Count > 2 && !string.IsNullOrWhiteSpace(dbCounters[2].Number) ? dbCounters[2].Number.Trim() : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter3Value) ? Model.BusinessProfile.Counter3Value.Trim() : "5k");
+                    var c3Val = c3Raw.TrimEnd('+');
+                    var c3Num = new string(c3Val.TakeWhile(char.IsDigit).ToArray());
+                    var c3Suf = c3Val.Substring(c3Num.Length);
+                    var c3Title = dbCounters.Count > 2 && !string.IsNullOrWhiteSpace(dbCounters[2].Title) ? dbCounters[2].Title : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter3Title) ? Model.BusinessProfile.Counter3Title : "Foreigner Tour");
+                    var c3Sub = string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter3Subtitle) ? "Global Guests Hosted" : Model.BusinessProfile.Counter3Subtitle;
+                }
                 <div class="hb-content">
                     <div class="hb-number-row">
-                        <span class="hb-number journey-number" data-target="5" data-suffix="k">5k</span>
+                        <span class="hb-number journey-number" data-target="@(string.IsNullOrEmpty(c3Num) ? "0" : c3Num)" data-suffix="@c3Suf">@c3Val</span>
                         <span class="hb-plus">+</span>
                     </div>
-                    <div class="hb-label">Foreigner Tour</div>
-                    <div class="hb-sub">Global Guests Hosted</div>
+                    <div class="hb-label">@c3Title</div>
+                    <div class="hb-sub">@c3Sub</div>
                 </div>
             </div>
 
@@ -343,13 +374,21 @@
                         <circle cx="18" cy="15" r="3" fill="#ea580c" />
                     </svg>
                 </div>
+                @{
+                    var c4Raw = dbCounters.Count > 3 && !string.IsNullOrWhiteSpace(dbCounters[3].Number) ? dbCounters[3].Number.Trim() : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter4Value) ? Model.BusinessProfile.Counter4Value.Trim() : "15k");
+                    var c4Val = c4Raw.TrimEnd('+');
+                    var c4Num = new string(c4Val.TakeWhile(char.IsDigit).ToArray());
+                    var c4Suf = c4Val.Substring(c4Num.Length);
+                    var c4Title = dbCounters.Count > 3 && !string.IsNullOrWhiteSpace(dbCounters[3].Title) ? dbCounters[3].Title : (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter4Title) ? Model.BusinessProfile.Counter4Title : "All India Tour");
+                    var c4Sub = string.IsNullOrWhiteSpace(Model.BusinessProfile?.Counter4Subtitle) ? "Pan-India Coach Routes" : Model.BusinessProfile.Counter4Subtitle;
+                }
                 <div class="hb-content">
                     <div class="hb-number-row">
-                        <span class="hb-number journey-number" data-target="15" data-suffix="k">15k</span>
+                        <span class="hb-number journey-number" data-target="@(string.IsNullOrEmpty(c4Num) ? "0" : c4Num)" data-suffix="@c4Suf">@c4Val</span>
                         <span class="hb-plus">+</span>
                     </div>
-                    <div class="hb-label">All India Tour</div>
-                    <div class="hb-sub">Pan-India Coach Routes</div>
+                    <div class="hb-label">@c4Title</div>
+                    <div class="hb-sub">@c4Sub</div>
                 </div>
                     </div>
                 </div>
@@ -625,6 +664,17 @@
             <!-- Right 2x2 Cards Column -->
             <div class="col-lg-8">
                 <div class="hb-steps-wrap">
+                    @{
+                        var hbSteps = (Model.Steps ?? new List<FossTech.Models.Step>()).OrderBy(s => s.SortOrder).ToList();
+                        var s1Title = hbSteps.Count > 0 && !string.IsNullOrWhiteSpace(hbSteps[0].Title) ? hbSteps[0].Title : "Select Pickup Point";
+                        var s1Desc = hbSteps.Count > 0 && !string.IsNullOrWhiteSpace(hbSteps[0].ShortDescription) ? hbSteps[0].ShortDescription : "Choose your nearest boarding stop across Mumbai.";
+                        var s2Title = hbSteps.Count > 1 && !string.IsNullOrWhiteSpace(hbSteps[1].Title) ? hbSteps[1].Title : "AC or Non-AC Bus";
+                        var s2Desc = hbSteps.Count > 1 && !string.IsNullOrWhiteSpace(hbSteps[1].ShortDescription) ? hbSteps[1].ShortDescription : "Pick your preferred luxury coach & comfort tier.";
+                        var s3Title = hbSteps.Count > 2 && !string.IsNullOrWhiteSpace(hbSteps[2].Title) ? hbSteps[2].Title : "Booking Payment";
+                        var s3Desc = hbSteps.Count > 2 && !string.IsNullOrWhiteSpace(hbSteps[2].ShortDescription) ? hbSteps[2].ShortDescription : "Fast, encrypted UPI, card & netbanking checkout.";
+                        var s4Title = hbSteps.Count > 3 && !string.IsNullOrWhiteSpace(hbSteps[3].Title) ? hbSteps[3].Title : "Confirmation";
+                        var s4Desc = hbSteps.Count > 3 && !string.IsNullOrWhiteSpace(hbSteps[3].ShortDescription) ? hbSteps[3].ShortDescription : "Instant e-ticket delivered on WhatsApp & Email.";
+                    }
                     <div class="hb-steps-grid">
                 <!-- Step 01 -->
                 <div class="hb-step-card">
@@ -636,8 +686,8 @@
                         </svg>
                     </div>
                     <div class="hb-step-body">
-                        <h3 class="hb-step-title">Select Pickup Point</h3>
-                        <p class="hb-step-desc">Choose your nearest boarding stop across Mumbai.</p>
+                        <h3 class="hb-step-title">@s1Title</h3>
+                        <p class="hb-step-desc">@s1Desc</p>
                     </div>
                 </div>
 
@@ -653,8 +703,8 @@
                         </svg>
                     </div>
                     <div class="hb-step-body">
-                        <h3 class="hb-step-title">AC or Non-AC Bus</h3>
-                        <p class="hb-step-desc">Pick your preferred luxury coach &amp; comfort tier.</p>
+                        <h3 class="hb-step-title">@s2Title</h3>
+                        <p class="hb-step-desc">@s2Desc</p>
                     </div>
                 </div>
 
@@ -669,8 +719,8 @@
                         </svg>
                     </div>
                     <div class="hb-step-body">
-                        <h3 class="hb-step-title">Booking Payment</h3>
-                        <p class="hb-step-desc">Fast, encrypted UPI, card &amp; netbanking checkout.</p>
+                        <h3 class="hb-step-title">@s3Title</h3>
+                        <p class="hb-step-desc">@s3Desc</p>
                     </div>
                 </div>
 
@@ -684,8 +734,8 @@
                         </svg>
                     </div>
                     <div class="hb-step-body">
-                        <h3 class="hb-step-title">Confirmation</h3>
-                        <p class="hb-step-desc">Instant e-ticket delivered on WhatsApp &amp; Email.</p>
+                        <h3 class="hb-step-title">@s4Title</h3>
+                        <p class="hb-step-desc">@s4Desc</p>
                     </div>
                 </div>
                     </div>
@@ -930,22 +980,38 @@
         <div class="row align-items-center g-5">
             <!-- Left Content -->
             <div class="col-lg-6">
-                <div class="about-eyebrow">
+                @* <div class="about-eyebrow">
                     <span class="about-eyebrow-line"></span>
                     <span>ABOUT US</span>
-                </div>
+                </div> *@
                 <h2 class="about-heading">
-                    MORE THAN A TOUR, A <span>DEEPER CONNECTION</span>
+                    @if (!string.IsNullOrWhiteSpace(Model.AboutUs?.Title))
+                    {
+                        @Model.AboutUs.Title
+                    }
+                    else
+                    {
+                        @:MORE THAN A TOUR, A <span>DEEPER CONNECTION</span>
+                    }
                 </h2>
-                <p class="about-para">
-                    Welcome to <strong>Mumbai <em class="about-script-inline">Darshan</em></strong>, your ultimate guide to exploring the vibrant city of Mumbai. We specialize in curated <strong>city tours</strong>, offering travelers a unique blend of <strong>heritage, culture, and modern attractions</strong>.
-                </p>
-                <p class="about-para">
-                    From the iconic <strong>Gateway of India</strong> to the historic <strong>Chhatrapati Shivaji Terminus</strong>, bustling markets, serene temples, and scenic seaside views, our tours are designed to showcase the true essence of Mumbai.
-                </p>
-                <p class="about-para">
-                    Our <strong>experienced guides</strong> ensure you enjoy a seamless and informative journey, making your travel experience both <strong>enjoyable and memorable</strong>. Whether you are a first-time visitor or a frequent traveler, <strong>Mumbai <em class="about-script-inline">Darshan</em></strong> brings the city alive with stories, history, and hidden gems that only locals know.
-                </p>
+                @if (!string.IsNullOrWhiteSpace(Model.AboutUs?.Description))
+                {
+                    <div class="about-para">
+                        @Html.Raw(Model.AboutUs.Description)
+                    </div>
+                }
+                else
+                {
+                    <p class="about-para">
+                        Welcome to <strong>Mumbai <em class="about-script-inline">Darshan</em></strong>, your ultimate guide to exploring the vibrant city of Mumbai. We specialize in curated <strong>city tours</strong>, offering travelers a unique blend of <strong>heritage, culture, and modern attractions</strong>.
+                    </p>
+                    <p class="about-para">
+                        From the iconic <strong>Gateway of India</strong> to the historic <strong>Chhatrapati Shivaji Terminus</strong>, bustling markets, serene temples, and scenic seaside views, our tours are designed to showcase the true essence of Mumbai.
+                    </p>
+                    <p class="about-para">
+                        Our <strong>experienced guides</strong> ensure you enjoy a seamless and informative journey, making your travel experience both <strong>enjoyable and memorable</strong>. Whether you are a first-time visitor or a frequent traveler, <strong>Mumbai <em class="about-script-inline">Darshan</em></strong> brings the city alive with stories, history, and hidden gems that only locals know.
+                    </p>
+                }
                 <div class="about-closing-quote">
                     Explore Mumbai with us and<br />
                     create memories that last a lifetime!
@@ -971,7 +1037,7 @@
 
                     <!-- Main Image Card -->
                     <div class="about-main-card">
-                        <img src="/images/about-main-bus.png" alt="Mumbai Darshan Tour Bus at Gateway of India" class="about-main-img" />
+                        <img src="@(!string.IsNullOrWhiteSpace(Model.AboutUs?.Image) ? Model.AboutUs.Image : "/images/about-main-bus.png")" alt="@(!string.IsNullOrWhiteSpace(Model.AboutUs?.Title) ? Model.AboutUs.Title : "Mumbai Darshan Tour Bus at Gateway of India")" class="about-main-img" />
                         <div class="about-discover-label">
                             Discover<br />Mumbai
                         </div>
@@ -1024,6 +1090,31 @@
         <!-- Right-Moving Editorial Photo Marquee -->
         <div class="ed-td-marquee">
             <div class="ed-td-grid ed-td-track">
+            @if (Model.Places != null && Model.Places.Any())
+            {
+                int tdIdx = 1;
+                foreach (var place in Model.Places.OrderBy(p => p.SortOrder))
+                {
+                    var badgeNum = tdIdx.ToString("D2");
+                    var placeImg = !string.IsNullOrWhiteSpace(place.MainImage) ? place.MainImage : "/images/Gateway.jpg";
+                    var placeUrl = !string.IsNullOrWhiteSpace(place.Slug) ? $"/Places/{place.Slug}" : "/Places";
+                    <a href="@placeUrl" class="ed-td-card">
+                        <img src="@placeImg" alt="@place.Name" class="ed-td-img" />
+                        <div class="ed-td-scrim"></div>
+                        <div class="ed-td-top">
+                            <span class="ed-td-badge">@badgeNum &bull; DESTINATION</span>
+                        </div>
+                        <div class="ed-td-body">
+                            <h3 class="ed-td-card-title">@place.Name</h3>
+                            <p class="ed-td-card-desc">@(!string.IsNullOrWhiteSpace(place.ShortDescription) ? place.ShortDescription : "Explore this iconic destination on your Mumbai city tour.")</p>
+                            <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                        </div>
+                    </a>
+                    tdIdx++;
+                }
+            }
+            else
+            {
             <!-- 01 Elephanta Caves -->
             <a href="/Places" class="ed-td-card">
                 <img src="/images/Elephanta.jpg" alt="Elephanta Caves" class="ed-td-img" />
@@ -1079,6 +1170,7 @@
                     <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                 </div>
             </a>
+            }
         </div>
         </div>
     </div>
@@ -1165,7 +1257,7 @@
         display: flex;
         gap: 18px;
         width: max-content;
-        animation: edMarqueeRight 28s linear infinite;
+        animation: edMarqueeRight 65s linear infinite;
     }
 
     .ed-td-marquee:hover .ed-td-grid.ed-td-track {
@@ -1313,7 +1405,7 @@
             gap: 18px !important;
             width: max-content !important;
             margin: 0 !important;
-            animation: thpMarqueeLeft 28s linear infinite;
+            animation: thpMarqueeLeft 65s linear infinite;
         }
         .trending-holiday-section .container:hover .row {
             animation-play-state: paused;
@@ -1396,6 +1488,41 @@
         </div>
 
         <div class="row g-3 justify-content-center">
+            @{
+                var dbHolidayPackages = _dbContext.HolidayPackages
+                    .Where(h => h.Status)
+                    .OrderBy(h => h.SortOrder)
+                    .ThenByDescending(h => h.Id)
+                    .ToList();
+            }
+            @if (dbHolidayPackages.Any())
+            {
+                foreach (var pkg in dbHolidayPackages)
+                {
+                    var pkgImg = !string.IsNullOrWhiteSpace(pkg.Image) ? pkg.Image : "/images/Gateway.jpg";
+                    var pkgUrl = !string.IsNullOrWhiteSpace(pkg.LinkUrl) ? pkg.LinkUrl : "/Places";
+                    var pkgBadge = !string.IsNullOrWhiteSpace(pkg.Badge) ? pkg.Badge : "POPULAR";
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <a href="@pkgUrl" class="thp-card">
+                            <img src="@pkgImg" alt="@pkg.Title" class="thp-card-img" />
+                            <div class="thp-card-overlay">
+                                <span class="thp-badge"><i class="fas fa-star"></i> @pkgBadge</span>
+                                <h3 class="thp-card-title">@pkg.Title.ToUpper()</h3>
+                                @if (!string.IsNullOrWhiteSpace(pkg.Subtitle) || !string.IsNullOrWhiteSpace(pkg.Duration) || pkg.Price.HasValue)
+                                {
+                                    <div style="font-size: 12px; color: #e2e8f0; margin-top: 4px;">
+                                        @if (!string.IsNullOrWhiteSpace(pkg.Subtitle)) { <span>@pkg.Subtitle</span> }
+                                        @if (!string.IsNullOrWhiteSpace(pkg.Duration)) { <span> &bull; @pkg.Duration</span> }
+                                        @if (pkg.Price.HasValue) { <span> &bull; &#8377;@pkg.Price.Value.ToString("0.##")</span> }
+                                    </div>
+                                }
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
             <!-- Card 1 -->
             <div class="col-6 col-md-6 col-lg-3">
                 <a href="/Places" class="thp-card">
@@ -1438,9 +1565,8 @@
                         <h3 class="thp-card-title">HAJI ALI DARGAH</h3>
                     </div>
                 </a>
-                    </div>
-                </div>
             </div>
+            }
         </div>
         </div>
     </div>
@@ -1923,12 +2049,26 @@
         position: absolute;
         top: 16px;
         left: 18px;
+        right: auto;
+        text-align: left;
         font-family: 'Segoe Script', Georgia, serif;
         font-style: italic;
+        font-weight: 700;
         font-size: 16px;
         line-height: 1.2;
-        color: #ffffff;
-        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        color: #0f172a;
+        text-shadow: none;
+    }
+
+    .about-para h1,
+    .about-para h2,
+    .about-para h3,
+    .about-para h4,
+    .about-para h5,
+    .about-para p {
+        text-align: left !important;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
     }
 
     .about-floating-pill {

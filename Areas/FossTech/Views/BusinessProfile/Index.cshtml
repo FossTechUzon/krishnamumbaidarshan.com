@@ -15,91 +15,157 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                  <input type="hidden" asp-for="Id" />
 
-            <div class="form-group required">
+            <div class="row">
+            <div class="form-group required col-md-4">
                 <label asp-for="BusinessName" class="control-label"></label>
                 <input asp-for="BusinessName" class="form-control" />
                 <span asp-validation-for="BusinessName" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="Title" class="control-label"></label>
                 <input asp-for="Title" class="form-control" />
                 <span asp-validation-for="Title" class="text-danger"></span>
             </div>
-            <div class="form-group required">
+            <div class="form-group required col-md-4">
                 <label asp-for="EmailAddress" class="control-label"></label>
                 <input asp-for="EmailAddress" class="form-control" />
                 <span asp-validation-for="EmailAddress" class="text-danger"></span>
             </div>
-            <div class="form-group required">
+            <div class="form-group required col-md-4">
                 <label asp-for="RegisteredContactNumber" class="control-label"></label>
                 <input asp-for="RegisteredContactNumber" class="form-control" />
                 <span asp-validation-for="RegisteredContactNumber" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="AlternateContactNumber" class="control-label"></label>
                 <input asp-for="AlternateContactNumber" class="form-control" />
                 <span asp-validation-for="AlternateContactNumber" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="DisplayContact1" class="control-label"></label>
                 <input asp-for="DisplayContact1" class="form-control" />
                 <span asp-validation-for="DisplayContact1" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="DisplayContact2" class="control-label"></label>
                 <input asp-for="DisplayContact2" class="form-control" />
                 <span asp-validation-for="DisplayContact2" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="DisplayContact3" class="control-label"></label>
                 <input asp-for="DisplayContact3" class="form-control" />
                 <span asp-validation-for="DisplayContact3" class="text-danger"></span>
             </div>
            
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="WhatsAppForBusinessNumber" class="control-label"></label>
                 <input asp-for="WhatsAppForBusinessNumber" class="form-control" />
                 <span asp-validation-for="WhatsAppForBusinessNumber" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="FacebookPageURL" class="control-label"></label>
                 <input asp-for="FacebookPageURL" class="form-control" />
                 <span asp-validation-for="FacebookPageURL" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="InstagramPageURL" class="control-label"></label>
                 <input asp-for="InstagramPageURL" class="form-control" />
                 <span asp-validation-for="InstagramPageURL" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="TwitterURL" class="control-label"></label>
                 <input asp-for="TwitterURL" class="form-control" />
                 <span asp-validation-for="TwitterURL" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="LinkedInURL" class="control-label"></label>
                 <input asp-for="LinkedInURL" class="form-control" />
                 <span asp-validation-for="LinkedInURL" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="YoutubeURL" class="control-label"></label>
                 <input asp-for="YoutubeURL" class="form-control" />
                 <span asp-validation-for="YoutubeURL" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-4">
                 <label asp-for="OtherWebsite" class="control-label"></label>
                 <input asp-for="OtherWebsite" class="form-control" />
                 <span asp-validation-for="OtherWebsite" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label asp-for="Iframe" class="control-label"></label>
                 <textarea asp-for="Iframe" class="form-control"></textarea>
                 <span asp-validation-for="Iframe" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label asp-for="Copyright" class="control-label"></label>
                 <input asp-for="Copyright" class="form-control" />
                 <span asp-validation-for="Copyright" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="TopBarBadgeText" class="control-label"></label>
+                <input asp-for="TopBarBadgeText" class="form-control" placeholder="e.g. Trusted by 10K+ Travellers" />
+                <span asp-validation-for="TopBarBadgeText" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="TopBarSupportText" class="control-label"></label>
+                <input asp-for="TopBarSupportText" class="form-control" placeholder="e.g. 24×7 Concierge Support" />
+                <span asp-validation-for="TopBarSupportText" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 mt-3"><h5 class="mb-2">Home Page Counters</h5><hr class="mt-0" /></div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Counter1Value" class="control-label"></label>
+                <input asp-for="Counter1Value" class="form-control" placeholder="e.g. 200" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter1Title" class="control-label"></label>
+                <input asp-for="Counter1Title" class="form-control" placeholder="e.g. Mumbai Darshan" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter1Subtitle" class="control-label"></label>
+                <input asp-for="Counter1Subtitle" class="form-control" placeholder="e.g. Daily Luxury Departures" />
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Counter2Value" class="control-label"></label>
+                <input asp-for="Counter2Value" class="form-control" placeholder="e.g. 500k" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter2Title" class="control-label"></label>
+                <input asp-for="Counter2Title" class="form-control" placeholder="e.g. No. Of Client" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter2Subtitle" class="control-label"></label>
+                <input asp-for="Counter2Subtitle" class="form-control" placeholder="e.g. Trusted Happy Travellers" />
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Counter3Value" class="control-label"></label>
+                <input asp-for="Counter3Value" class="form-control" placeholder="e.g. 5k" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter3Title" class="control-label"></label>
+                <input asp-for="Counter3Title" class="form-control" placeholder="e.g. Foreigner Tour" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter3Subtitle" class="control-label"></label>
+                <input asp-for="Counter3Subtitle" class="form-control" placeholder="e.g. Global Guests Hosted" />
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Counter4Value" class="control-label"></label>
+                <input asp-for="Counter4Value" class="form-control" placeholder="e.g. 15k" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter4Title" class="control-label"></label>
+                <input asp-for="Counter4Title" class="form-control" placeholder="e.g. All India Tour" />
+            </div>
+            <div class="form-group col-md-4">
+                <label asp-for="Counter4Subtitle" class="control-label"></label>
+                <input asp-for="Counter4Subtitle" class="form-control" placeholder="e.g. Pan-India Coach Routes" />
+            </div>
             </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />

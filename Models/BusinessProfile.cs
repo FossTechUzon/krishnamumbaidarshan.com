@@ -59,6 +59,40 @@ namespace FossTech.Models
 
         public string Copyright { get; set; }
 
+        [DisplayName("Top Bar Badge Text")]
+        public string TopBarBadgeText { get; set; }
+
+        [DisplayName("Top Bar Support Text")]
+        public string TopBarSupportText { get; set; }
+
+        [DisplayName("Counter 1 Value")]
+        public string Counter1Value { get; set; }
+        [DisplayName("Counter 1 Title")]
+        public string Counter1Title { get; set; }
+        [DisplayName("Counter 1 Subtitle")]
+        public string Counter1Subtitle { get; set; }
+
+        [DisplayName("Counter 2 Value")]
+        public string Counter2Value { get; set; }
+        [DisplayName("Counter 2 Title")]
+        public string Counter2Title { get; set; }
+        [DisplayName("Counter 2 Subtitle")]
+        public string Counter2Subtitle { get; set; }
+
+        [DisplayName("Counter 3 Value")]
+        public string Counter3Value { get; set; }
+        [DisplayName("Counter 3 Title")]
+        public string Counter3Title { get; set; }
+        [DisplayName("Counter 3 Subtitle")]
+        public string Counter3Subtitle { get; set; }
+
+        [DisplayName("Counter 4 Value")]
+        public string Counter4Value { get; set; }
+        [DisplayName("Counter 4 Title")]
+        public string Counter4Title { get; set; }
+        [DisplayName("Counter 4 Subtitle")]
+        public string Counter4Subtitle { get; set; }
+
         public DateTime CreatedAt { get; set; }
         public DateTime LastModified { get; set; }
     }

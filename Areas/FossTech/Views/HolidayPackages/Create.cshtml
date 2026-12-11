@@ -1,0 +1,67 @@
+@model FossTech.Models.HolidayPackage
+
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">Add Holiday Package</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="form-group col-md-4 required">
+                        <label asp-for="Title" class="control-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. GATEWAY OF INDIA" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Badge" class="control-label"></label>
+                        <input asp-for="Badge" class="form-control" placeholder="e.g. POPULAR" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="LinkUrl" class="control-label"></label>
+                        <input asp-for="LinkUrl" class="form-control" placeholder="e.g. /Places" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Subtitle" class="control-label"></label>
+                        <input asp-for="Subtitle" class="form-control" placeholder="e.g. Guided Heritage Tour" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Duration" class="control-label"></label>
+                        <input asp-for="Duration" class="form-control" placeholder="e.g. 1 Day / 8 Hours" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Price" class="control-label"></label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" placeholder="e.g. 1499" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Location" class="control-label"></label>
+                        <input asp-for="Location" class="form-control" placeholder="e.g. Mumbai, Maharashtra" />
+                    </div>
+                    <div class="form-group col-md-8">
+                        <label asp-for="Description" class="control-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Package details..."></textarea>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="control-label">Image</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="SortOrder" class="control-label"></label>
+                        <input asp-for="SortOrder" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group col-md-4 d-flex align-items-center mt-4">
+                        <div class="form-check">
+                            <input asp-for="Status" class="form-check-input" />
+                            <label asp-for="Status" class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mt-3">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

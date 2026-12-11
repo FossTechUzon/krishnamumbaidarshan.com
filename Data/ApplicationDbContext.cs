@@ -98,6 +98,7 @@ namespace FossTech.Data
         public DbSet<OptionValue> OptionValues { get; set; }
 
         public DbSet<Place> Places { get; set; }
+        public DbSet<HolidayPackage> HolidayPackages { get; set; }
         public DbSet<HaltingPoint> HaltingPoints { get; set; }
         public DbSet<MumbaiDarshanTravel> MumbaiDarshanTravels { get; set; }
         public DbSet<TopSellingTour> TopSellingTours { get; set; }

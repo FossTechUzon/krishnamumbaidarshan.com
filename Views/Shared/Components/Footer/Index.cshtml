@@ -14,40 +14,68 @@
                 <div class="col-lg-3 col-md-6">
                     <h4 class="md-footer-heading">CONTACT INFO</h4>
                     <div class="md-footer-contact-list">
-                        <div class="md-fc-item">
-                            <i class="fas fa-envelope md-fc-icon"></i>
-                            <a href="mailto:dummy@example.com">dummy@example.com</a>
-                        </div>
-                        <div class="md-fc-item">
-                            <i class="fas fa-phone-alt md-fc-icon"></i>
-                            <a href="tel:+910000000000">+91 00000 00000</a>
-                        </div>
-                        <div class="md-fc-item">
-                            <i class="fas fa-mobile-alt md-fc-icon"></i>
-                            <a href="tel:+910000000000">+91 00000 00000 (Alt)</a>
-                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.EmailAddress))
+                        {
+                            <div class="md-fc-item">
+                                <i class="fas fa-envelope md-fc-icon"></i>
+                                <a href="mailto:@Model.BusinessProfile.EmailAddress">@Model.BusinessProfile.EmailAddress</a>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.RegisteredContactNumber))
+                        {
+                            <div class="md-fc-item">
+                                <i class="fas fa-phone-alt md-fc-icon"></i>
+                                <a href="tel:@Model.BusinessProfile.RegisteredContactNumber">@Model.BusinessProfile.RegisteredContactNumber</a>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.AlternateContactNumber))
+                        {
+                            <div class="md-fc-item">
+                                <i class="fas fa-mobile-alt md-fc-icon"></i>
+                                <a href="tel:@Model.BusinessProfile.AlternateContactNumber">@Model.BusinessProfile.AlternateContactNumber (Alt)</a>
+                            </div>
+                        }
                         <div class="md-fc-item">
                             <i class="fas fa-clock md-fc-icon"></i>
                             <div style="color: #e2e8f0;">Operating Daily: 06:00 AM - 10:30 PM</div>
                         </div>
                     </div>
 
-                    <a href="https://wa.me/910000000000" target="_blank" class="md-whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Instant WhatsApp Booking
-                    </a>
+                    @{
+                        var waRaw = Model.BusinessProfile?.RegisteredContactNumber;
+                        var waDigits = string.IsNullOrWhiteSpace(waRaw)
+                            ? ""
+                            : new string(waRaw.Where(char.IsDigit).ToArray());
+                    }
+                    @if (!string.IsNullOrEmpty(waDigits))
+                    {
+                        <a href="https://wa.me/@waDigits" target="_blank" class="md-whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Instant WhatsApp Booking
+                        </a>
+                    }
                 </div>
 
                 <!-- Column 2: Pickup Points -->
                 <div class="col-lg-3 col-md-6">
                     <h4 class="md-footer-heading">PICKUP POINTS</h4>
                     <ul class="md-footer-list">
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Bhayandar - Borivali - Andheri</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Panvel - Vashi - Airoli</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Kalyan - Dombivli - Airoli</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Thane - Ghatkopar - Dadar</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Vashi - Mankhurd - Chembur</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Mohd Ali Rd - CSTM - Colaba</a></li>
-                        <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Charni Rd - Kalbadevi - Churchgate</a></li>
+                        @if (Model.TravelRoutes != null && Model.TravelRoutes.Any())
+                        {
+                            foreach (var route in Model.TravelRoutes.Take(7))
+                            {
+                                <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">@route.Name</a></li>
+                            }
+                        }
+                        else
+                        {
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Bhayandar - Borivali - Andheri</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Panvel - Vashi - Airoli</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Kalyan - Dombivli - Airoli</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Thane - Ghatkopar - Dadar</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Vashi - Mankhurd - Chembur</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Mohd Ali Rd - CSTM - Colaba</a></li>
+                            <li><i class="fas fa-bus md-gold-icon"></i> <a href="/PickupPoints">Charni Rd - Kalbadevi - Churchgate</a></li>
+                        }
                     </ul>
                 </div>
 
@@ -55,14 +83,25 @@
                 <div class="col-lg-3 col-md-6">
                     <h4 class="md-footer-heading">TOP ATTRACTIONS</h4>
                     <ul class="md-footer-list">
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Elephanta Caves Boating (Monday Closed, 3-4 Hours Rs 350/-)</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Gateway of India, (30 Minutes)</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Taj Mahal Palace Hotel, (30 Minutes)</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">CSM Museum - Halting Point (INR 150 EXTRA)</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">CST (Chhatrapati Shivaji Terminals) - Show from Running Bus</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">BMC House - Show from Running Bus</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Haj House - Show from Running Bus</a></li>
-                        <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">GPO - Show from Running Bus</a></li>
+                        @if (Model.Places != null && Model.Places.Any())
+                        {
+                            foreach (var place in Model.Places.OrderBy(p => p.SortOrder).Take(8))
+                            {
+                                var pUrl = !string.IsNullOrWhiteSpace(place.Slug) ? $"/Places/{place.Slug}" : "/Places";
+                                <li><i class="fas fa-landmark md-gold-icon"></i> <a href="@pUrl">@place.Name</a></li>
+                            }
+                        }
+                        else
+                        {
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Elephanta Caves Boating (Monday Closed, 3-4 Hours Rs 350/-)</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Gateway of India, (30 Minutes)</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Taj Mahal Palace Hotel, (30 Minutes)</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">CSM Museum - Halting Point (INR 150 EXTRA)</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">CST (Chhatrapati Shivaji Terminals) - Show from Running Bus</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">BMC House - Show from Running Bus</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">Haj House - Show from Running Bus</a></li>
+                            <li><i class="fas fa-landmark md-gold-icon"></i> <a href="/Places">GPO - Show from Running Bus</a></li>
+                        }
                     </ul>
                 </div>
 
