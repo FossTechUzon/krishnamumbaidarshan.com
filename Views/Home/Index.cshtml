@@ -1016,8 +1016,7 @@
                     </p>
                 }
                 <div class="about-closing-quote">
-                    Explore Mumbai with us and<br />
-                    create memories that last a lifetime!
+                    @(Model.AboutUs?.ClosingQuote ?? "Explore Mumbai with us and create memories that last a lifetime!")
                     <span class="about-quote-underline"></span>
                 </div>
             </div>
@@ -1042,22 +1041,22 @@
                     <div class="about-main-card">
                         <img src="@(!string.IsNullOrWhiteSpace(Model.AboutUs?.Image) ? Model.AboutUs.Image : "/images/about-main-bus.png")" alt="@(!string.IsNullOrWhiteSpace(Model.AboutUs?.Title) ? Model.AboutUs.Title : "Mumbai Darshan Tour Bus at Gateway of India")" class="about-main-img" />
                         <div class="about-discover-label">
-                            Discover<br />Mumbai
+                            @Html.Raw((Model.AboutUs?.DiscoverLabel ?? "Discover\nMumbai").Replace("\n", "<br/>"))
                         </div>
                         <div class="about-floating-pill">
                             <span class="pill-icon"><i class="fas fa-map-marker-alt"></i></span>
                             <div>
-                                <div class="pill-title">Iconic Places</div>
-                                <div class="pill-sub">Unforgettable Experiences</div>
+                                <div class="pill-title">@(Model.AboutUs?.PillTitle ?? "Iconic Places")</div>
+                                <div class="pill-sub">@(Model.AboutUs?.PillSubTitle ?? "Unforgettable Experiences")</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Tilted Polaroid Card -->
                     <div class="about-polaroid-card">
-                        <img src="/images/about-polaroid-cst.png" alt="Chhatrapati Shivaji Terminus Mumbai" class="about-polaroid-img" />
+                        <img src="@(!string.IsNullOrWhiteSpace(Model.AboutUs?.SmallImage) ? Model.AboutUs.SmallImage : "/images/about-polaroid-cst.png")" alt="Chhatrapati Shivaji Terminus Mumbai" class="about-polaroid-img" />
                         <div class="about-polaroid-caption">
-                            Same City<br />Different Stories
+                            @Html.Raw((Model.AboutUs?.PolaroidCaption ?? "Same City\nDifferent Stories").Replace("\n", "<br/>"))
                         </div>
                     </div>
                 </div>

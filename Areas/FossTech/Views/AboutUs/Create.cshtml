@@ -40,6 +40,30 @@
                     <input name="formImage" type="file" accept="image/*" class="form-control" />
                     <span asp-validation-for="Image" class="text-danger"></span>
                 </div>
+                <div class="form-group">
+                    <label for="formSmallImage" class="control-label">Small / Polaroid Image</label>
+                    <input accept="image/*" name="formSmallImage" type="file" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Pill Title (e.g. Iconic Places)</label>
+                    <input asp-for="PillTitle" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Pill Sub Title (e.g. Unforgettable Experiences)</label>
+                    <input asp-for="PillSubTitle" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Discover Label (e.g. Discover Mumbai)</label>
+                    <input asp-for="DiscoverLabel" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Polaroid Caption (e.g. Same City Different Stories)</label>
+                    <input asp-for="PolaroidCaption" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="ClosingQuote" class="control-label">Closing Quote</label>
+                    <textarea asp-for="ClosingQuote" class="form-control" rows="3"></textarea>
+                </div>
 
 
 

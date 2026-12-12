@@ -40,6 +40,36 @@
                     <input accept="image/*" name="image" type="file" class="form-control" />
                     <span asp-validation-for="Image" class="text-danger"></span>
                 </div>
+                <div class="form-group">
+                    <label for="smallImage" class="control-label">Small / Polaroid Image</label>
+                    @if (!string.IsNullOrWhiteSpace(Model.SmallImage))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.SmallImage" alt="Current small image" style="max-height:120px;" />
+                        </div>
+                    }
+                    <input accept="image/*" name="smallImage" type="file" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Pill Title (e.g. Iconic Places)</label>
+                    <input asp-for="PillTitle" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Pill Sub Title (e.g. Unforgettable Experiences)</label>
+                    <input asp-for="PillSubTitle" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Discover Label (e.g. Discover Mumbai)</label>
+                    <input asp-for="DiscoverLabel" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Polaroid Caption (e.g. Same City Different Stories)</label>
+                    <input asp-for="PolaroidCaption" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="ClosingQuote" class="control-label">Closing Quote</label>
+                    <textarea asp-for="ClosingQuote" class="form-control" rows="3"></textarea>
+                </div>
 
 
 

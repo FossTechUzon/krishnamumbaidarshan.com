@@ -19,6 +19,12 @@ namespace FossTech.Models
         public string WhyUs { get; set; }
         public string Vision { get; set; }
         public string Mission { get; set; }
+        public string SmallImage { get; set; }
+        public string PillTitle { get; set; }
+        public string PillSubTitle { get; set; }
+        public string DiscoverLabel { get; set; }
+        public string PolaroidCaption { get; set; }
+        public string ClosingQuote { get; set; }
         public int SortOrder { get; set; }
 
         public DateTime CreatedAt { get; set; }

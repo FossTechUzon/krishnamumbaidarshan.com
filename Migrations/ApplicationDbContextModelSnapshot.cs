@@ -75,10 +75,16 @@ namespace FossTech.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AboutUsId"));
 
+                    b.Property<string>("ClosingQuote")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DiscoverLabel")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Image")
@@ -93,7 +99,19 @@ namespace FossTech.Migrations
                     b.Property<string>("Mission")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PillSubTitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PillTitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PolaroidCaption")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SmallImage")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("SortOrder")

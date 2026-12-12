@@ -73,7 +73,7 @@ namespace FossTech.Areas.FossTech.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
 
-        public async Task<IActionResult> Create(IFormFile formImage, AboutUs aboutUs)
+        public async Task<IActionResult> Create(IFormFile formImage, IFormFile formSmallImage, AboutUs aboutUs)
         {
             if (ModelState.IsValid)
             {
@@ -98,6 +98,26 @@ namespace FossTech.Areas.FossTech.Controllers
                 }
 
                 aboutUs.Image = $"/img/Abouts/{imageName}";
+
+                if (formSmallImage != null)
+                {
+                    var smallImageName = Guid.NewGuid() + Path.GetExtension(formSmallImage.FileName);
+
+                    if (!Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts")))
+                    {
+                        Directory.CreateDirectory(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts"));
+                    }
+
+                    var smallSavePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts", smallImageName);
+
+                    await using (var stream = new FileStream(smallSavePath, FileMode.Create))
+                    {
+                        formSmallImage.CopyTo(stream);
+                    }
+
+                    aboutUs.SmallImage = $"/img/Abouts/{smallImageName}";
+                }
+
                 aboutUs.Slug = UrlHelper.GetFriendlyTitle(aboutUs.Title);
 
                 _context.Add(aboutUs);
@@ -110,7 +130,7 @@ namespace FossTech.Areas.FossTech.Controllers
         // GET: Admin/AboutUs/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, IFormFile image, AboutUs post)
+        public async Task<IActionResult> Edit(int id, IFormFile image, IFormFile smallImage, AboutUs post)
         {
             if (id != post.AboutUsId)
             {
@@ -146,6 +166,26 @@ namespace FossTech.Areas.FossTech.Controllers
                 thisPost.Image = $"/img/Abouts/{imageName}";
 
             }
+
+            if (smallImage != null)
+            {
+                var smallImageName = Guid.NewGuid() + Path.GetExtension(smallImage.FileName);
+
+                if (!Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts")))
+                {
+                    Directory.CreateDirectory(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts"));
+                }
+
+                var smallSavePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/Abouts", smallImageName);
+
+                await using (var stream = new FileStream(smallSavePath, FileMode.Create))
+                {
+                    smallImage.CopyTo(stream);
+                }
+
+                thisPost.SmallImage = $"/img/Abouts/{smallImageName}";
+            }
+
             try
             {
                
@@ -157,6 +197,12 @@ namespace FossTech.Areas.FossTech.Controllers
                 thisPost.Video = post.Video;
                 thisPost.Vision = post.Vision;
                 thisPost.Mission = post.Mission;
+                thisPost.WhyUs = post.WhyUs;
+                thisPost.PillTitle = post.PillTitle;
+                thisPost.PillSubTitle = post.PillSubTitle;
+                thisPost.DiscoverLabel = post.DiscoverLabel;
+                thisPost.PolaroidCaption = post.PolaroidCaption;
+                thisPost.ClosingQuote = post.ClosingQuote;
                 _context.Update(thisPost);
                 await _context.SaveChangesAsync();
             }
