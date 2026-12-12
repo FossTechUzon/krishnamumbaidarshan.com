@@ -15,7 +15,7 @@
         int splitIndex = words.Length == 2 ? 1 : (words.Length == 3 ? 1 : words.Length - 2);
         var darkPart = string.Join(" ", words.Take(splitIndex));
         var goldPart = string.Join(" ", words.Skip(splitIndex));
-        return new Microsoft.AspNetCore.Html.HtmlString($"<span class=\"bch-dark\">{darkPart} </span><span class=\"bch-gold\">{goldPart}</span>");
+        return new Microsoft.AspNetCore.Html.HtmlString($"<span class=\"bch-dark\" style=\"color:#0b2447 !important;\">{darkPart} </span><span class=\"bch-gold\">{goldPart}</span>");
     }
 }
 
@@ -616,7 +616,7 @@
             <div class="col-lg-4 position-relative">
                 <div class="hb-steps-header text-start">
                     <span class="hb-steps-eyebrow">SIMPLE 4-STEP PROCESS</span>
-                    <h2 class="hb-steps-title">STEPS TO BOOK <br/><span>YOUR BUS</span></h2>
+                    <h2 class="hb-steps-title">STEPS TO BOOK <br/><span style="color:#0b2447 !important;">YOUR BUS</span></h2>
                     <p class="hb-steps-sub">Quick &bull; Easy &bull; 100% Secure</p>
                 </div>
                 <!-- Premium Bold Animated SVG Flow Arrow (Desktop) -->
@@ -776,7 +776,7 @@
 
     .hb-steps-title span {
         font-family: Georgia, "Times New Roman", serif !important;
-        color: #ea580c;
+        color: #0b2447 !important;
     }
 
     .hb-steps-sub {
@@ -1049,11 +1049,11 @@
                     </svg>
                     <span>EXPLORE MUMBAI</span>
                 </div>
-                <h2 class="ed-td-title">TRENDING <span>DESTINATIONS</span></h2>
+                <h2 class="ed-td-title">TRENDING <span style="color:#0b2447 !important;">DESTINATIONS</span></h2>
                 <p class="ed-td-sub">Curated trips that bring you closer to the real Mumbai.</p>
             </div>
             <a href="/Places" class="ed-td-all-btn">
-                View All Places <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+                View All <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
             </a>
         </div>
 
@@ -1203,7 +1203,7 @@
 
     .ed-td-title span {
         font-family: Georgia, "Times New Roman", serif !important;
-        color: #ea580c;
+        color: #0b2447 !important;
     }
 
     .ed-td-sub {
@@ -1228,7 +1228,7 @@
     }
 
     .ed-td-all-btn:hover {
-        background: #ea580c;
+        background: #333333;
         color: #ffffff !important;
         transform: translateY(-2px);
         text-decoration: none;
@@ -1450,11 +1450,11 @@
         <div class="thp-header text-start">
             <div class="steps-title-row" style="justify-content: space-between; align-items: center;">
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <h2 class="steps-title">TRENDING <span>HOLIDAY PACKAGES</span></h2>
+                    <h2 class="steps-title">TRENDING <span style="color:#0b2447 !important;">HOLIDAY PACKAGES</span></h2>
                     <span class="steps-line steps-line-right"></span>
                 </div>
                 <a href="/Places" class="ed-td-all-btn">
-                    Explore More <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+                    View All <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
                 </a>
             </div>
         </div>
@@ -2235,7 +2235,7 @@
     }
 
     .steps-title span {
-        color: #f26522;
+        color: #0b2447 !important;
     }
 
     .steps-line {
@@ -3118,7 +3118,7 @@
     }
     .TitleDesign .bch-dark,
     .blog-carousel-heading .bch-dark {
-        color: var(--theme-page-text, #1e293b) !important;
+        color: #0b2447 !important;
         margin-right: 0.28em !important;
     }
     .TitleDesign .bch-gold,
@@ -6053,7 +6053,7 @@
             }
 
             .btn-watch-video:hover {
-                background: #0066cc !important;
+                background: #333333 !important;
                 color: #ffffff !important;
                 transform: translateY(-2px);
                 box-shadow: 0 6px 18px rgba(0, 102, 204, 0.35);
@@ -6701,7 +6701,7 @@
             line-height: 1.25;
         }
         .halting-main-title span.text-gold {
-            color: var(--theme-primary, #f25c05);
+            color: #0b2447 !important;
         }
         .halting-subtitle {
             font-size: 1.05rem;
@@ -7277,7 +7277,7 @@
             <div class="halting-header-row">
                 <div class="halting-header-left">
                     <h2 class="halting-main-title">
-                        Halting Points <span class="text-gold">&amp; Stops</span>
+                        Halting Points <span class="text-gold" style="color:#0b2447 !important;">&amp; Stops</span>
                     </h2>
                     <p class="halting-subtitle">
                         Key stops &amp; landmarks on our daily Mumbai Darshan tour.
@@ -7590,7 +7590,7 @@
                         <i class="fas fa-bus"></i> Book Your Tour Now
                     </a>
                     <a href="/Places" class="btn-halting-places">
-                        <i class="fas fa-compass"></i> View All Places Guide
+                        <i class="fas fa-compass"></i> View All
                     </a>
                 </div>
             </div>
@@ -7600,16 +7600,21 @@
     <!-- Fanned Gallery Section -->
     <section class="fanned-gallery-section">
         <div class="container-fluid px-3 px-lg-5">
-            <div class="fg-header-wrap text-center">
-                <div class="fg-eyebrow-row">
-                    <span class="fg-eyebrow-line"></span>
-                    <span class="fg-eyebrow-text">OUR GALLERY</span>
-                    <span class="fg-eyebrow-line"></span>
+            <div class="container fg-header-wrap text-center" style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; text-align:left !important;">
+                <div class="fg-header-copy" style="flex:1; min-width:0;">
+                    <div class="fg-eyebrow-row" style="display:flex; justify-content:flex-start; width:100%;">
+                        <span class="fg-eyebrow-line"></span>
+                        <span class="fg-eyebrow-text">OUR GALLERY</span>
+                        <span class="fg-eyebrow-line"></span>
+                    </div>
+                    <h2 class="fanned-gallery-title text-center" style="text-align:left !important; margin-left:0 !important; margin-right:0 !important;"><span style="color:#f26522 !important;">CAPTURED MOMENTS</span> <span style="color:#0b2447 !important;">&amp; MEMORIES</span></h2>
+                    <p class="fanned-gallery-subtitle text-center" style="text-align:left !important; margin-left:0 !important; margin-right:0 !important;">
+                        Explore real snapshots from our daily Mumbai Darshan journeys.
+                    </p>
                 </div>
-                <h2 class="fanned-gallery-title text-center">CAPTURED MOMENTS &amp; MEMORIES</h2>
-                <p class="fanned-gallery-subtitle text-center">
-                    Explore real snapshots from our daily Mumbai Darshan journeys.
-                </p>
+                <a href="/Gallery" class="fg-view-more-btn fg-header-action" style="flex-shrink:0; margin-bottom:4px; border-radius:999px;">
+                    View All <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
 
             <div class="fanned-gallery-deck">
@@ -7630,7 +7635,7 @@
                 </a>
             </div>
 
-            <!-- Carousel Controls & View More Button -->
+            <!-- Carousel Controls -->
             <div class="fg-controls-wrap text-center">
                 <div class="fg-nav-buttons">
                     <button type="button" class="fg-circle-btn" id="fgPrevBtn" aria-label="Previous Gallery">
@@ -7640,9 +7645,6 @@
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
-                <a href="/Gallery" class="fg-view-more-btn">
-                    View More <i class="fas fa-arrow-right"></i>
-                </a>
             </div>
         </div>
     </section>
@@ -7781,6 +7783,8 @@
         @@media (max-width: 575.98px) {
             .fg-card-2, .fg-card-4 { width: 130px; height: 180px; margin: 0 -16px; }
             .fg-card-3 { width: 155px; height: 215px; }
+            .fg-header-wrap { align-items: flex-start !important; flex-wrap: wrap; }
+            .fg-header-action { margin-left: auto; }
         }
 
         .fg-controls-wrap {
@@ -7819,7 +7823,7 @@
         }
 
         .fg-view-more-btn {
-            background: #0b4666;
+            background: #141414;
             color: #ffffff !important;
             font-family: 'Outfit', 'Montserrat', sans-serif;
             font-size: 14px;
@@ -8240,7 +8244,7 @@
             .btn-view-all-custom {
                 border: none !important;
                 color: #ffffff !important;
-                background: #07233b !important;
+                background: #141414 !important;
                 font-size: 14px;
                 font-weight: 700;
                 padding: 12px 32px;
@@ -8255,7 +8259,7 @@
             }
 
             .btn-view-all-custom:hover {
-                background: #0066cc !important;
+                background: #333333 !important;
                 color: #ffffff !important;
                 transform: translateY(-2px);
                 box-shadow: 0 6px 18px rgba(0, 102, 204, 0.35);
@@ -9685,7 +9689,7 @@
                 <style>
                     /* ===== BLOG & UPDATES SECTION ===== */
                     .blog-updates-section {
-                        padding: 75px 0 65px;
+                        padding: 50px 0 55px;
                         background: #f8fafc;
                         font-family: inherit;
                     }
@@ -9722,7 +9726,7 @@
                         font-weight: 800;
                         color: #09425A;
                         line-height: 1.25;
-                        margin: 0 0 8px;
+                        margin: 0 0 4px;
                     }
 
                     .blog-main-desc {
@@ -9738,9 +9742,9 @@
                         align-items: center;
                         gap: 6px;
                         padding: 10px 22px;
-                        background: transparent;
-                        border: 2px solid #0b4666;
-                        color: #0b4666 !important;
+                        background: #141414;
+                        border: 2px solid #141414;
+                        color: #ffffff !important;
                         border-radius: 8px;
                         font-size: 13px;
                         font-weight: 700;
@@ -9751,7 +9755,7 @@
                     }
 
                     .btn-view-all-blogs:hover {
-                        background: #0b4666;
+                        background: #333333;
                         color: #ffffff !important;
                         text-decoration: none;
                     }
@@ -9929,13 +9933,13 @@
                         <!-- Top Header Row -->
                         <div class="blog-header-row" data-aos="fade-up">
                             <div class="blog-header-left">
-                                <span class="blog-eyebrow">OUR BLOGS</span>
-                                <h2 class="blog-main-title">Travel Tips &amp; Updates</h2>
+                                
+                                <h2 class="blog-main-title"><span style="color:#f26522 !important;">TRAVEL TIPS</span> <span style="color:#0b2447 !important;">&amp; UPDATES</span></h2>
                                 <p class="blog-main-desc">Guides, tips and city updates.</p>
                             </div>
                             <div class="blog-header-right">
                                 <a asp-controller="Blog" asp-action="Index" class="btn-view-all-blogs">
-                                    View All Blogs <i class="fas fa-arrow-right ms-1"></i>
+                                    View All <i class="fas fa-arrow-right ms-1"></i>
                                 </a>
                             </div>
                         </div>
@@ -10167,7 +10171,7 @@
                         align-items: center;
                         justify-content: center;
                         gap: 8px;
-                        background: #07233b !important;
+                        background: #141414 !important;
                         color: #ffffff !important;
                         font-size: 14px;
                         font-weight: 700;
@@ -11041,7 +11045,7 @@
                     }
 
                     .faq-view-more-btn {
-                        background: #07233b !important;
+                        background: #141414 !important;
                         border: none !important;
                         color: #ffffff !important;
                         display: inline-flex;
@@ -11059,7 +11063,7 @@
                     }
 
                     .faq-view-more-btn:hover {
-                        background: #0066cc !important;
+                        background: #333333 !important;
                         color: #ffffff !important;
                         transform: translateY(-2px);
                         box-shadow: 0 6px 18px rgba(0, 102, 204, 0.35);
@@ -11130,20 +11134,25 @@
             <section id="faqs-mumbai" class="faq-mumbai-section">
                 <div class="container">
                     <!-- Header -->
-                    <div class="text-center faq-mumbai-header">
-                        <div class="steps-title-row">
-                            <span class="steps-line steps-line-left"></span>
-                            <h2 class="faq-mumbai-title">FAQ'S</h2>
-                            <span class="steps-line steps-line-right"></span>
+                    <div class="faq-mumbai-header" style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; text-align:left !important;">
+                        <div class="faq-mumbai-heading">
+                            <div class="steps-title-row" style="justify-content:flex-start !important;">
+                                <span class="steps-line steps-line-left"></span>
+                                <h2 class="faq-mumbai-title">FAQ'S</h2>
+                                <span class="steps-line steps-line-right"></span>
+                            </div>
+                            <p class="faq-mumbai-subtitle" style="text-align:left !important; margin:8px 0 0 !important;">
+                                Everything you need to know before you book your Mumbai <em class="about-script-inline">Darshan</em> experience.
+                            </p>
                         </div>
-                        <p class="faq-mumbai-subtitle">
-                            Everything you need to know before you book your Mumbai <em class="about-script-inline">Darshan</em> experience.
-                        </p>
+                        <a href="/faqs" class="faq-view-more-btn faq-header-view-all" style="flex-shrink:0; margin-bottom:0;">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
 
                     <div class="row align-items-stretch g-4">
                         <!-- Left Still Have Questions Card -->
-                        <div class="col-lg-4">
+                        <div class="col-lg-4 d-flex h-100">
                             <div class="faq-expert-card">
                                 <img src="/images/Gateway.jpg" alt="Mumbai Darshan Support" class="faq-expert-bg" />
                                 <div class="faq-expert-overlay">
@@ -11183,11 +11192,6 @@
                                 }
                             </div>
 
-                            <div class="text-center mt-4">
-                                <a href="/faqs" class="faq-view-more-btn">
-                                    View More FAQs <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -11200,6 +11204,10 @@
                     padding: 60px 0 70px;
                 }
                 .faq-mumbai-header { margin-bottom: 36px; }
+                @@media (max-width: 575.98px) {
+                    .faq-mumbai-header { flex-wrap: wrap; align-items: flex-start !important; }
+                    .faq-header-view-all { margin-left: auto; }
+                }
                 .faq-mumbai-title {
                     font-family: Georgia, 'Times New Roman', serif !important;
                     font-size: 28px !important;
@@ -11215,6 +11223,8 @@
                 }
                 .faq-expert-card {
                     position: relative;
+                    flex: 1 1 auto;
+                    width: 100%;
                     height: 100%;
                     min-height: 360px;
                     border-radius: 14px;
@@ -11222,6 +11232,8 @@
                     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
                 }
                 .faq-expert-bg {
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
@@ -11271,6 +11283,9 @@
                     display: flex;
                     flex-direction: column;
                     gap: 12px;
+                }
+                @@media (max-width: 991.98px) {
+                    .faq-expert-card { min-height: 380px; }
                 }
                 .faq-row-card {
                     background: #ffffff;
@@ -11328,7 +11343,7 @@
                     color: #475569;
                 }
                 .faq-view-more-btn {
-                    background: #f26522;
+                    background: #141414;
                     color: #ffffff !important;
                     font-family: 'Outfit', 'Montserrat', sans-serif;
                     font-size: 13.5px;
@@ -11343,7 +11358,7 @@
                     transition: background 0.25s ease, transform 0.25s ease;
                 }
                 .faq-view-more-btn:hover {
-                    background: #d95314;
+                    background: #333333;
                     transform: translateY(-2px);
                 }
             </style>
@@ -11421,7 +11436,7 @@
                         </div>
                         <div class="tm-header-right">
                             <a asp-controller="Testimonials" asp-action="Index" class="tm-viewmore-btn">
-                                View More <i class="fas fa-arrow-right ms-1"></i>
+                                View All <i class="fas fa-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>
@@ -11616,9 +11631,9 @@
                     align-items: center;
                     gap: 6px;
                     padding: 10px 22px;
-                    background: transparent;
-                    border: 2px solid #0b4666;
-                    color: #0b4666;
+                    background: #141414;
+                    border: 2px solid #141414;
+                    color: #ffffff;
                     border-radius: 8px;
                     font-family: 'Outfit', 'Montserrat', sans-serif;
                     font-size: 13px;
@@ -11629,7 +11644,7 @@
                     white-space: nowrap;
                 }
                 .tm-viewmore-btn:hover {
-                    background: #0b4666;
+                    background: #333333;
                     color: #ffffff;
                     text-decoration: none;
                 }
@@ -11964,7 +11979,7 @@
                                 <div class="faq-view-more-wrap">
              
                                      <div class="text-center mt-5">
-                <a href="/faqs" class="btn-explore-view-all">
+                <a href="/faqs" class="btn-explore-view-all" style="background:#141414 !important; color:#ffffff !important; border-color:#141414 !important;">
                     View  FAQs &nbsp;<i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -13766,6 +13781,48 @@
 
                     .social-icon.instagram:hover {
                         background: linear-gradient(135deg, #bc1888 0%, #cc2366 25%, #dc2743 50%, #e6683c 75%, #f09433 100%);
+                    }
+
+                    /* Keep all home page section headings in the logo's orange. */
+                    body.is-home h1,
+                    body.is-home h2,
+                    body.is-home h3,
+                    body.is-home h4,
+                    body.is-home h5,
+                    body.is-home h6,
+                    body.is-home .section-title,
+                    body.is-home .section-subtitle,
+                    body.is-home .TitleDesign,
+                    body.is-home .custom-section-title,
+                    body.is-home .hiw-title,
+                    body.is-home .faq-mumbai-title,
+                    body.is-home .faq-main-title,
+                    body.is-home .blog-main-title,
+                    body.is-home .tm-title,
+                    body.is-home .popular-tour-title {
+                        color: #f26522 !important;
+                    }
+
+                    body.is-home .hb-step-title {
+                        color: #0b2447 !important;
+                    }
+
+                    body.is-home .hb-steps-title span,
+                    body.is-home .ed-td-title span,
+                    body.is-home .steps-title span,
+                    body.is-home .halting-main-title span,
+                    body.is-home .TitleDesign .bch-dark,
+                    body.is-home .blog-carousel-heading .bch-dark {
+                        color: #0b2447 !important;
+                    }
+
+                    body.is-home .about-mumbai-section .about-para h1,
+                    body.is-home .about-mumbai-section .about-para h2,
+                    body.is-home .about-mumbai-section .about-para h3,
+                    body.is-home .about-mumbai-section .about-para h4,
+                    body.is-home .about-mumbai-section .about-para h5,
+                    body.is-home .about-mumbai-section .about-para h6 {
+                        color: #0b2447 !important;
                     }
 
                 @@media (max-width: 768px) {
