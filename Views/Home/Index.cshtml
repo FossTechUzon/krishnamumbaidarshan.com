@@ -35,11 +35,14 @@
                             <div class="row">
                                 <div class="col-lg-8 col-md-10 col-12">
                                     <div class="hero-caption">
-
-
-                                
-
-                                  
+                                        @if (!string.IsNullOrWhiteSpace(item.OnImageTitle))
+                                        {
+                                            <h1 class="hero-title">@item.OnImageTitle</h1>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(item.OnImageSubtitle))
+                                        {
+                                            <p class="hero-subtitle">@item.OnImageSubtitle</p>
+                                        }
                                     </div>
                                 </div>
                             </div>

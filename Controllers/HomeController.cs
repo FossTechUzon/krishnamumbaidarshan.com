@@ -44,10 +44,8 @@ namespace FossTech.Controllers
            
             var about = _context.AboutUs.Any() ? await _context.AboutUs.FirstOrDefaultAsync() : new AboutUs();
             
-          
-            var banner = await _context.Banners.FirstOrDefaultAsync();
-             
-            var images = await _context.SliderImages.ToListAsync();
+            
+            var images = await _context.SliderImages.OrderBy(x => x.Order).ToListAsync();
 
             var update = await _context.Posts
                 .OrderByDescending(s => s.Id)

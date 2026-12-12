@@ -11,7 +11,6 @@ namespace FossTech.ViewModels
 
         public AboutUs AboutUs { get; set; }
       
-        public string Banner { get; set; }
         public List<Post> Updates { get; set; }
         public List<Image> Gallery { get; set; }
         public List<Product> _items { get; set; }
