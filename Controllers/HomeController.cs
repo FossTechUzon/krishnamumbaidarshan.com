@@ -60,6 +60,7 @@ namespace FossTech.Controllers
                 .ToListAsync();
             
             var testimonials = await _context.Testimonials
+                .OrderBy(x => x.Order)
                 .Take(6)
                 .ToListAsync();
             

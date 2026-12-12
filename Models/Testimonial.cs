@@ -23,6 +23,11 @@ namespace FossTech.Models
         [DisplayName("Sort Order")]
         public int Order { get; set; }
 
+        public string Designation { get; set; }
+
+        [DefaultValue(5)]
+        public int Rating { get; set; } = 5;
+
         public DateTime CreatedAt { get; set; }
         public DateTime LastModified { get; set; }
     }

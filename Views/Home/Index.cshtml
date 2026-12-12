@@ -5853,33 +5853,43 @@
                 <div class="container">
                     <div class="section-title-wrapper">
                         <h2 class="TitleDesign">@FormatTitle(Model.WebSetting.TestimonialTitle)</h2>
+                        @if (!string.IsNullOrWhiteSpace(Model.WebSetting.TestimonialSubTitle))
+                        {
+                            <p class="section-subtitle">@Model.WebSetting.TestimonialSubTitle</p>
+                        }
                     </div>
                     <div class="gtco-testimonials">
                         <div class="owl-carousel owl-carousel1 owl-theme">
                             @foreach (var item in Model.Testimonials)
                             {
-                                var tourName = !string.IsNullOrEmpty(item.Slug) && item.Slug != "#"
-                                    ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(item.Slug.Replace("-", " ").ToLower())
-                                    : "Verified Customer";
                                 <div>
                                     <div class="card">
                                         <img class="card-img-top" src="@item.Image" alt="@item.Name">
 
                                         <div class="testimonial-rating">
-                                            <span class="rating-label">Excellent</span>
+                                            <span class="rating-label">@(item.Rating == 5 ? "Excellent" : item.Rating == 4 ? "Very Good" : item.Rating == 3 ? "Good" : item.Rating == 2 ? "Fair" : "Poor")</span>
                                             <div class="rating-stars">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
+                                                @for (int s = 1; s <= 5; s++)
+                                                {
+                                                    if (s <= item.Rating)
+                                                    {
+                                                        <i class="fas fa-star"></i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="far fa-star"></i>
+                                                    }
+                                                }
                                             </div>
                                         </div>
 
                                         <div class="card-body p-0">
                                             <div class="testimonial-header text-center">
                                                 <h4 class="testimonial-name">@item.Name</h4>
-                                                <!-- <span class="testimonial-tour">@tourName</span> -->
+                                                @if (!string.IsNullOrWhiteSpace(item.Designation))
+                                                {
+                                                    <span class="testimonial-tour">@item.Designation</span>
+                                                }
                                             </div>
                                             <p class="testimonial-review">
                                                 “ @item.Review ”

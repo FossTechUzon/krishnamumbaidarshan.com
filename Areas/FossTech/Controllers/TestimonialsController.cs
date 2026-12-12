@@ -149,6 +149,8 @@ namespace FossTech.Areas.FossTech.Controllers
                     thisMember.Review = testimonial.Review;
                     thisMember.Order = testimonial.Order;
                     thisMember.Slug = testimonial.Slug;
+                    thisMember.Designation = testimonial.Designation;
+                    thisMember.Rating = testimonial.Rating;
 
 
                     _context.Update(thisMember);
