@@ -139,25 +139,9 @@
                     }
                 }
             </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -596,15 +580,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -940,15 +916,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -1109,7 +1077,7 @@
                         <div class="ed-td-body">
                             <h3 class="ed-td-card-title">@place.Name</h3>
                             <p class="ed-td-card-desc">@(!string.IsNullOrWhiteSpace(place.ShortDescription) ? place.ShortDescription : "Explore this iconic destination on your Mumbai city tour.")</p>
-                            <span class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
+                            <span style="color:white !important;" class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                         </div>
                     </a>
                     tdIdx++;
@@ -1177,6 +1145,22 @@
         </div>
     </div>
 </section>
+<script>
+    (function () {
+        function cloneEdTD() {
+            var track = document.querySelector('.ed-td-track');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', cloneEdTD);
+        } else {
+            cloneEdTD();
+        }
+    })();
+</script>
 
 <style>
     .ed-trending-section {
@@ -1259,7 +1243,7 @@
         display: flex;
         gap: 18px;
         width: max-content;
-        animation: edMarqueeRight 65s linear infinite;
+        animation: edMarqueeRight 150s linear infinite;
     }
 
     .ed-td-marquee:hover .ed-td-grid.ed-td-track {
@@ -1347,10 +1331,7 @@
     }
 
     .ed-td-card-desc {
-        font-size: 12.5px;
-        color: rgba(255, 255, 255, 0.82) !important;
-        line-height: 1.45;
-        margin-bottom: 10px;
+        display: none !important;
     }
 
     .ed-td-explore {
@@ -1360,7 +1341,7 @@
         font-weight: 700;
         letter-spacing: 1.1px;
         text-transform: uppercase;
-        color: #fdba74;
+        color: #ffffff;
         transition: color 0.2s ease, transform 0.2s ease;
     }
 
@@ -1385,15 +1366,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <!-- Trending Holiday Packages Section -->
 <section class="trending-holiday-section">
@@ -1407,7 +1380,7 @@
             gap: 18px !important;
             width: max-content !important;
             margin: 0 !important;
-            animation: thpMarqueeLeft 65s linear infinite;
+            animation: thpMarqueeLeft 25s linear infinite;
         }
         .trending-holiday-section .container:hover .row {
             animation-play-state: paused;
@@ -1418,9 +1391,9 @@
             content: none !important;
         }
         .trending-holiday-section .row > [class*="col-"] {
-            width: 280px !important;
-            max-width: 280px !important;
-            flex: 0 0 280px !important;
+            width: 285px !important;
+            max-width: 285px !important;
+            flex: 0 0 285px !important;
             padding: 0 !important;
             margin: 0 !important;
         }
@@ -1432,7 +1405,7 @@
             display: block;
             position: relative;
             width: 100% !important;
-            height: 300px;
+            height: 360px;
             border-radius: 16px !important;
             overflow: hidden;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
@@ -1472,20 +1445,17 @@
             color: #ffffff !important;
         }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
+
     <div class="container">
         <div class="thp-header text-start">
-            <div class="steps-title-row" style="justify-content: flex-start;">
-                <h2 class="steps-title">TRENDING <span>HOLIDAY PACKAGES</span></h2>
-                <span class="steps-line steps-line-right"></span>
+            <div class="steps-title-row" style="justify-content: space-between; align-items: center;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <h2 class="steps-title">TRENDING <span>HOLIDAY PACKAGES</span></h2>
+                    <span class="steps-line steps-line-right"></span>
+                </div>
+                <a href="/Places" class="ed-td-all-btn">
+                    Explore More <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+                </a>
             </div>
         </div>
 
@@ -1532,6 +1502,7 @@
                     <div class="thp-card-overlay">
                         <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
                         <h3 class="thp-card-title">GATEWAY OF INDIA</h3>
+                         <span style="color:white !important;" class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                     </div>
                 </a>
             </div>
@@ -1543,6 +1514,7 @@
                     <div class="thp-card-overlay">
                         <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
                         <h3 class="thp-card-title">ELEPHANTA CAVES</h3>
+                         <span style="color:white !important;" class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                     </div>
                 </a>
             </div>
@@ -1554,6 +1526,7 @@
                     <div class="thp-card-overlay">
                         <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
                         <h3 class="thp-card-title">CST STATION</h3>
+                         <span style="color:white !important;" class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                     </div>
                 </a>
             </div>
@@ -1565,6 +1538,7 @@
                     <div class="thp-card-overlay">
                         <span class="thp-badge"><i class="fas fa-star"></i> POPULAR</span>
                         <h3 class="thp-card-title">HAJI ALI DARGAH</h3>
+                         <span style="color:white !important;" class="ed-td-explore">Explore Spot <i class="fas fa-arrow-right ms-1"></i></span>
                     </div>
                 </a>
             </div>
@@ -1573,7 +1547,22 @@
         </div>
     </div>
 </section>
-
+<script>
+    (function () {
+        function cloneTHP() {
+            var track = document.querySelector('.trending-holiday-section .row');
+            if (track && !track.dataset.cloned) {
+                track.innerHTML += track.innerHTML;
+                track.dataset.cloned = 'true';
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', cloneTHP);
+        } else {
+            cloneTHP();
+        }
+    })();
+</script>
 <style>
     .trending-holiday-section {
         background: #ffffff;
@@ -1654,15 +1643,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -1864,15 +1845,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -2196,15 +2169,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -2443,15 +2408,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -2632,15 +2589,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -2975,15 +2924,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -4152,15 +4093,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -4530,15 +4463,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -5012,15 +4937,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -5659,25 +5576,9 @@
             }
         }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -5713,15 +5614,7 @@
     }
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -6279,25 +6172,9 @@
                 }
             }
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -6522,25 +6399,9 @@
             }
 
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -6750,15 +6611,7 @@
 
 </style>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
 
 <script>
     (function () {
@@ -6858,6 +6711,38 @@
             line-height: 1.6;
         }
 
+        /* Header row: left title + right filters */
+        .halting-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .halting-header-left {
+            flex: 1;
+            min-width: 0;
+        }
+        .halting-header-left .halting-main-title,
+        .halting-header-left .halting-subtitle,
+        .halting-header-left .md-halting-pill {
+            text-align: left !important;
+        }
+        .halting-header-left .halting-subtitle {
+            margin-bottom: 0 !important;
+        }
+        .halting-header-right {
+            flex-shrink: 0;
+        }
+        @@media (max-width: 767px) {
+            .halting-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+
         /* Filter Switcher Tabs */
         .halting-tabs-wrap {
             display: flex;
@@ -6913,6 +6798,28 @@
         .explore-carousel-wrapper {
             position: relative;
             padding: 0 45px;
+        }
+
+        /* Owl Carousel dots styling — matches testimonial dots */
+        #explorePlacesOwl .owl-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        #explorePlacesOwl .owl-dots .owl-dot span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            display: block;
+            transition: background 0.2s, transform 0.2s;
+        }
+        #explorePlacesOwl .owl-dots .owl-dot.active span,
+        #explorePlacesOwl .owl-dots .owl-dot:hover span {
+            background: #0284c7;
+            transform: scale(1.2);
         }
         .explore-nav-btn {
             position: absolute;
@@ -7312,25 +7219,9 @@
             .btn-halting-book, .btn-halting-places { width: 100%; justify-content: center; }
         }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -7383,29 +7274,29 @@
 
         <div class="container explore-inner" data-aos="fade-up">
             <!-- Section Header -->
-            <div class="text-center">
-                <div class="md-halting-pill">
-                    <i class="fas fa-bus-alt"></i> MUMBAI DARSHAN TOUR <ITINERARY></ITINERARY>
+            <div class="halting-header-row">
+                <div class="halting-header-left">
+                    <h2 class="halting-main-title">
+                        Halting Points <span class="text-gold">&amp; Stops</span>
+                    </h2>
+                    <p class="halting-subtitle">
+                        Key stops &amp; landmarks on our daily Mumbai Darshan tour.
+                    </p>
                 </div>
-                <h2 class="halting-main-title">
-                    Halting Points <span class="text-gold">(Stops) &amp; Sightseeing</span>
-                </h2>
-                <p class="halting-subtitle">
-                    All major halting stops, photo points, and iconic landmarks covered in our daily guided Chalo Mumbai Darshan tours.
-                </p>
-            </div>
-
-            <!-- Tabs: Stops Cards / Checklist View / Drive-Through -->
-            <div class="halting-tabs-wrap">
-                <button type="button" class="halting-tab-btn active" data-target="panel-stops-cards">
-                    <i class="fas fa-th-large"></i> Halting Points (Stops)
-                </button>
-                <button type="button" class="halting-tab-btn" data-target="panel-stops-summary">
-                    <i class="fas fa-list-ul"></i> Quick Itinerary Checklist
-                </button>
-                <button type="button" class="halting-tab-btn" data-target="panel-drivethrough">
-                    <i class="fas fa-road"></i> Drive-Through Views
-                </button>
+                <div class="halting-header-right">
+                    <!-- Tabs: Stops Cards / Checklist View / Drive-Through -->
+                    <div class="halting-tabs-wrap">
+                        <button type="button" class="halting-tab-btn active" data-target="panel-stops-cards">
+                            <i class="fas fa-th-large"></i> Halting Points (Stops)
+                        </button>
+                        <button type="button" class="halting-tab-btn" data-target="panel-stops-summary">
+                            <i class="fas fa-list-ul"></i> Quick Itinerary Checklist
+                        </button>
+                        <button type="button" class="halting-tab-btn" data-target="panel-drivethrough">
+                            <i class="fas fa-road"></i> Drive-Through Views
+                        </button>
+                    </div>
+                </div>
             </div>
 
             @{
@@ -7507,12 +7398,7 @@
 
             <!-- PANEL 1: Halting Points (Stops) Cards Carousel -->
             <div id="panel-stops-cards" class="halting-tab-panel active-panel">
-                <div class="explore-carousel-wrapper">
-                    <!-- Prev Arrow -->
-                    <button class="explore-nav-btn explore-nav-prev" id="explorePrev" aria-label="Previous">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-
+                <div class="explore-carousel-wrapper" style="padding:0;">
                     <!-- Owl Carousel - Dynamic Stops -->
                     <div class="owl-carousel" id="explorePlacesOwl">
                         @foreach (var stop in officialStops)
@@ -7545,11 +7431,7 @@
                             </div>
                         }
                     </div>
-
-                    <!-- Next Arrow -->
-                    <button class="explore-nav-btn explore-nav-next" id="exploreNext" aria-label="Next">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
+                    <!-- dots below carousel -->
                 </div>
             </div>
 
@@ -7957,25 +7839,9 @@
             transform: translateY(-2px);
         }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -8075,7 +7941,7 @@
                     loop: true,
                     margin: 16,
                     nav: false,
-                    dots: false,
+                    dots: true,
                     smartSpeed: 500,
                     autoplay: true,
                     autoplayTimeout: 3500,
@@ -8445,25 +8311,9 @@
                 text-shadow: 0 2px 6px rgba(0,0,0,0.6);
             }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -8706,25 +8556,9 @@
                 }
             }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -8994,25 +8828,9 @@
 
 
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -9276,25 +9094,9 @@
                 box-shadow: 0 5px 20px rgba(255, 255, 255, 0.15);
             }
     </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -9743,25 +9545,9 @@
                     }
                 }
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -9897,10 +9683,10 @@
     @if (Model.WebSetting.Blog)
     {
                 <style>
-                    /* ===== BLOG & UPDATES SECTION (Matches Reference Image) ===== */
+                    /* ===== BLOG & UPDATES SECTION ===== */
                     .blog-updates-section {
                         padding: 75px 0 65px;
-                        background: #ffffff;
+                        background: #f8fafc;
                         font-family: inherit;
                     }
 
@@ -9917,35 +9703,26 @@
                         max-width: 650px;
                     }
 
+                    /* Eyebrow pill — solid orange, matches hb-steps-eyebrow pattern */
                     .blog-eyebrow {
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 8px;
-                        margin-bottom: 8px;
-                    }
-
-                    .blog-eyebrow-line {
                         display: inline-block;
-                        width: 22px;
-                        height: 2px;
                         background: #f7971e;
-                        border-radius: 2px;
-                    }
-
-                    .blog-eyebrow-text {
-                        font-size: 12.5px;
+                        color: #ffffff;
+                        font-size: 11px;
                         font-weight: 800;
-                        color: #09425A;
                         letter-spacing: 1.5px;
                         text-transform: uppercase;
+                        padding: 5px 16px;
+                        border-radius: 999px;
+                        margin-bottom: 12px;
                     }
 
                     .blog-main-title {
-                        font-size: 32px;
+                        font-size: 34px;
                         font-weight: 800;
                         color: #09425A;
                         line-height: 1.25;
-                        margin: 0 0 10px;
+                        margin: 0 0 8px;
                     }
 
                     .blog-main-desc {
@@ -9955,29 +9732,28 @@
                         line-height: 1.6;
                     }
 
+                    /* Outlined dark button — matches tm-viewmore-btn */
                     .btn-view-all-blogs {
                         display: inline-flex;
                         align-items: center;
-                        justify-content: center;
-                        gap: 8px;
-                        background: #07233b !important;
-                        color: #ffffff !important;
+                        gap: 6px;
+                        padding: 10px 22px;
+                        background: transparent;
+                        border: 2px solid #0b4666;
+                        color: #0b4666 !important;
+                        border-radius: 8px;
+                        font-size: 13px;
                         font-weight: 700;
-                        font-size: 14px;
-                        padding: 12px 28px;
-                        border-radius: 50px;
+                        letter-spacing: 0.5px;
                         text-decoration: none !important;
-                        transition: all 0.25s ease;
-                        box-shadow: 0 4px 14px rgba(7, 35, 59, 0.25);
+                        transition: background 0.2s, color 0.2s;
                         white-space: nowrap;
-                        border: none !important;
                     }
 
                     .btn-view-all-blogs:hover {
-                        background: #0066cc !important;
-                        transform: translateY(-2px);
-                        box-shadow: 0 6px 18px rgba(0, 102, 204, 0.35);
+                        background: #0b4666;
                         color: #ffffff !important;
+                        text-decoration: none;
                     }
 
                     /* Blog Cards */
@@ -9987,9 +9763,10 @@
 
                     .blog-clean-card {
                         background: #ffffff;
-                        border-radius: 20px;
+                        border-radius: 14px;
                         border: 1px solid #eef2f6;
-                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+                        border-top: 3px solid transparent;
+                        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
                         overflow: hidden;
                         height: 100%;
                         display: flex;
@@ -9999,13 +9776,14 @@
 
                     .blog-clean-card:hover {
                         transform: translateY(-6px);
-                        box-shadow: 0 16px 36px rgba(9, 66, 90, 0.12);
+                        box-shadow: 0 18px 40px rgba(9, 66, 90, 0.13);
+                        border-top-color: #f7971e;
                         border-color: #e2e8f0;
                     }
 
                     .blog-card-img-wrap {
                         position: relative;
-                        height: 220px;
+                        height: 240px;
                         overflow: hidden;
                         background: #f1f5f9;
                     }
@@ -10015,26 +9793,26 @@
                         height: 100%;
                         object-fit: cover;
                         display: block;
-                        transition: transform 0.6s ease;
+                        transition: transform 0.6s ease, filter 0.6s ease;
                     }
 
                     .blog-clean-card:hover .blog-card-img {
-                        transform: scale(1.08);
+                        transform: scale(1.07);
+                        filter: brightness(0.85);
                     }
 
+                    /* Date badge — white pill with shadow */
                     .blog-card-date-badge {
                         position: absolute;
                         bottom: 14px;
                         left: 14px;
-                        background: rgba(9, 35, 50, 0.78);
-                        backdrop-filter: blur(6px);
-                        -webkit-backdrop-filter: blur(6px);
-                        color: #ffffff;
+                        background: #ffffff;
+                        color: #09425a;
                         font-size: 12px;
                         font-weight: 600;
                         padding: 4px 14px;
                         border-radius: 20px;
-                        border: 1px solid rgba(255, 255, 255, 0.15);
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                         letter-spacing: 0.3px;
                         pointer-events: none;
                     }
@@ -10048,15 +9826,16 @@
                     }
 
                     .blog-card-heading {
-                        font-size: 18.5px;
+                        font-size: 19px;
                         font-weight: 800;
+                        color: #0b4666;
                         line-height: 1.4;
                         margin: 0 0 18px;
                         min-height: 52px;
                     }
 
                     .blog-card-heading a {
-                        color: #09425A;
+                        color: #0b4666;
                         text-decoration: none !important;
                         transition: color 0.2s ease;
                         display: -webkit-box;
@@ -10070,7 +9849,7 @@
                     }
 
                     .blog-card-read-link {
-                        color: #0056b3;
+                        color: #f7971e;
                         font-size: 14.5px;
                         font-weight: 700;
                         text-decoration: none !important;
@@ -10088,6 +9867,7 @@
 
                     .blog-card-read-link:hover {
                         color: #09425A;
+                        text-decoration: underline !important;
                         gap: 10px;
                     }
 
@@ -10114,25 +9894,9 @@
                         }
                     }
                 </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -10165,17 +9929,13 @@
                         <!-- Top Header Row -->
                         <div class="blog-header-row" data-aos="fade-up">
                             <div class="blog-header-left">
-                                <div class="blog-eyebrow">
-                                    <span class="blog-eyebrow-line"></span>
-                                    <span class="blog-eyebrow-text">OUR BLOGS</span>
-                                    <span class="blog-eyebrow-line"></span>
-                                </div>
-                                <h2 class="blog-main-title">Latest Updates &amp; Travel Tips</h2>
-                                <p class="blog-main-desc">Stay informed with our latest travel guides, tips and city updates.</p>
+                                <span class="blog-eyebrow">OUR BLOGS</span>
+                                <h2 class="blog-main-title">Travel Tips &amp; Updates</h2>
+                                <p class="blog-main-desc">Guides, tips and city updates.</p>
                             </div>
                             <div class="blog-header-right">
                                 <a asp-controller="Blog" asp-action="Index" class="btn-view-all-blogs">
-                                    View All Blogs <i class="fas fa-arrow-right"></i>
+                                    View All Blogs <i class="fas fa-arrow-right ms-1"></i>
                                 </a>
                             </div>
                         </div>
@@ -10513,25 +10273,9 @@
                         .orbit-view-btn { padding: 9px 18px; font-size: 11.5px; }
                     }
             </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -10871,25 +10615,9 @@
                 }
                 }
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -11037,25 +10765,9 @@
                     }
                 }
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -11383,25 +11095,9 @@
                         }
                     }
             </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -11651,25 +11347,9 @@
                     transform: translateY(-2px);
                 }
             </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -11718,88 +11398,82 @@
             </script>
 
             <!-- Testimonial Section -->
+            @if (Model.Testimonials != null && Model.Testimonials.Any())
+            {
             <section class="tm-mumbai-section">
                 <div class="container">
-                    <div class="fg-header-wrap text-center">
-                        <div class="fg-eyebrow-row">
-                            <span class="fg-eyebrow-line"></span>
-                            <span class="fg-eyebrow-text">TESTIMONIALS</span>
-                            <span class="fg-eyebrow-line"></span>
+                    <div class="tm-header-row">
+                        <div class="tm-header-left">
+                            <div class="fg-eyebrow-row justify-content-start">
+                                <span class="fg-eyebrow-line"></span>
+                                <span class="fg-eyebrow-text">TESTIMONIALS</span>
+                                <span class="fg-eyebrow-line"></span>
+                            </div>
+                            <h2 class="tm-mumbai-title">@(!string.IsNullOrWhiteSpace(Model.WebSetting?.TestimonialTitle) ? Model.WebSetting.TestimonialTitle.ToUpper() : "WHAT OUR TRAVELLERS SAY")</h2>
+                            @if (!string.IsNullOrWhiteSpace(Model.WebSetting?.TestimonialSubTitle))
+                            {
+                                <p class="fanned-gallery-subtitle">@Model.WebSetting.TestimonialSubTitle</p>
+                            }
+                            else
+                            {
+                                <p class="fanned-gallery-subtitle">Real stories and experiences shared by our happy Mumbai Darshan guests.</p>
+                            }
                         </div>
-                        <h2 class="tm-mumbai-title text-center">WHAT OUR TRAVELLERS SAY</h2>
-                        <p class="fanned-gallery-subtitle text-center">
-                            Real stories and experiences shared by our happy Mumbai Darshan guests.
-                        </p>
+                        <div class="tm-header-right">
+                            <a asp-controller="Testimonials" asp-action="Index" class="tm-viewmore-btn">
+                                View More <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="row g-4 justify-content-center">
-                        <!-- Card 1 -->
+                    <div class="row g-4 justify-content-center" id="tm-cards-row">
+                        @foreach (var item in Model.Testimonials)
+                        {
                         <div class="col-md-4">
                             <div class="tm-card">
                                 <div class="tm-card-head">
                                     <div class="tm-user">
-                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                        @if (!string.IsNullOrWhiteSpace(item.Image))
+                                        {
+                                            <img src="@item.Image" alt="@item.Name" class="tm-avatar-img" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                                            <div class="tm-avatar" style="display:none;"><i class="fas fa-user"></i></div>
+                                        }
+                                        else
+                                        {
+                                            <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                        }
                                         <div>
-                                            <div class="tm-name">Sandeep</div>
-                                            <div class="tm-role">Traveller</div>
+                                            <div class="tm-name">@item.Name</div>
+                                            <div class="tm-role">
+                                                @if (!string.IsNullOrWhiteSpace(item.Designation))
+                                                {
+                                                    @item.Designation
+                                                }
+                                                else
+                                                {
+                                                    <text>Traveller</text>
+                                                }
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
-                                </div>
-                                <p class="tm-text">
-                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div class="col-md-4">
-                            <div class="tm-card">
-                                <div class="tm-card-head">
-                                    <div class="tm-user">
-                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
-                                        <div>
-                                            <div class="tm-name">Mr. Shrawan</div>
-                                            <div class="tm-role">Traveller</div>
-                                        </div>
+                                    <div class="tm-stars">
+                                        @for (int s = 1; s <= 5; s++)
+                                        {
+                                            <i class="@(s <= item.Rating ? "fas" : "far") fa-star"></i>
+                                        }
                                     </div>
-                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
                                 </div>
-                                <p class="tm-text">
-                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
-                                </p>
+                                <p class="tm-text">"@item.Review"</p>
                             </div>
                         </div>
-
-                        <!-- Card 3 -->
-                        <div class="col-md-4">
-                            <div class="tm-card">
-                                <div class="tm-card-head">
-                                    <div class="tm-user">
-                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
-                                        <div>
-                                            <div class="tm-name">Abdul Wasim</div>
-                                            <div class="tm-role">Traveller</div>
-                                        </div>
-                                    </div>
-                                    <div class="tm-quote-box"><i class="fas fa-quote-right"></i></div>
-                                </div>
-                                <p class="tm-text">
-                                    "I had an amazing experience with this travel service. The planning was perfect, the team was very supportive, and everything was well organized. From booking to the final journey, every detail was handled professionally, making the entire trip smooth, comfortable, and truly memorable."
-                                </p>
-                            </div>
-                        </div>
+                        }
                     </div>
 
-                    <!-- Pagination Dots -->
-                    <div class="tm-dots text-center">
-                        <span class="tm-dot active"></span>
-                        <span class="tm-dot"></span>
-                        <span class="tm-dot"></span>
-                        <span class="tm-dot"></span>
-                    </div>
+                    <!-- Carousel dots -->
+                    <div class="tm-dots text-center" id="tm-dots"></div>
                 </div>
             </section>
+            }
 
             <style>
                 .tm-mumbai-section {
@@ -11822,6 +11496,20 @@
                     padding: 26px 24px;
                     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
                     height: 100%;
+                }
+                .tm-avatar-img {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid #e8f0f7;
+                    margin-right: 12px;
+                }
+                .tm-stars {
+                    font-size: 13px;
+                    color: #f59e0b;
+                    display: flex;
+                    gap: 2px;
                 }
                 .tm-card-head {
                     display: flex;
@@ -11895,6 +11583,62 @@
                 }
                 .tm-dot.active {
                     background: #0284c7;
+                }
+                /* Header row: left-aligned title + right view more btn */
+                .tm-header-row {
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: space-between;
+                    margin-bottom: 32px;
+                    gap: 16px;
+                }
+                .tm-header-left {
+                    flex: 1;
+                }
+                .tm-header-left .tm-mumbai-title {
+                    text-align: left !important;
+                    margin-bottom: 6px !important;
+                }
+                .tm-header-left .fanned-gallery-subtitle {
+                    text-align: left !important;
+                    margin-bottom: 0 !important;
+                }
+                .tm-header-left .fg-eyebrow-row {
+                    justify-content: flex-start !important;
+                    margin-bottom: 6px !important;
+                }
+                .tm-header-right {
+                    flex-shrink: 0;
+                    padding-bottom: 4px;
+                }
+                .tm-viewmore-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 10px 22px;
+                    background: transparent;
+                    border: 2px solid #0b4666;
+                    color: #0b4666;
+                    border-radius: 8px;
+                    font-family: 'Outfit', 'Montserrat', sans-serif;
+                    font-size: 13px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    text-decoration: none;
+                    transition: background 0.2s, color 0.2s;
+                    white-space: nowrap;
+                }
+                .tm-viewmore-btn:hover {
+                    background: #0b4666;
+                    color: #ffffff;
+                    text-decoration: none;
+                }
+                @@media (max-width: 576px) {
+                    .tm-header-row {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 14px;
+                    }
                 }
 
                 /* Unified Home Page Typography */
@@ -12059,23 +11803,49 @@
             </style>
     <script>
         (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
+            var dotsContainer = document.getElementById('tm-dots');
+            var cardsRow = document.getElementById('tm-cards-row');
+            if (!dotsContainer || !cardsRow) return;
+
+            var cards = Array.prototype.slice.call(cardsRow.querySelectorAll('.col-md-4'));
+            if (!cards.length) return;
+
+            var CARDS_PER_PAGE = 3;
+            var totalPages = Math.ceil(cards.length / CARDS_PER_PAGE);
+
+            // Only show dots if there is more than one page
+            if (totalPages <= 1) return;
+
+            var currentPage = 0;
+
+            function showPage(page) {
+                currentPage = page;
+                cards.forEach(function (card, i) {
+                    var pageOfCard = Math.floor(i / CARDS_PER_PAGE);
+                    card.style.display = (pageOfCard === page) ? '' : 'none';
+                });
+                document.querySelectorAll('#tm-dots .tm-dot').forEach(function (d, di) {
+                    d.classList.toggle('active', di === page);
+                });
             }
+
+            // Build one dot per page
+            for (var p = 0; p < totalPages; p++) {
+                (function (pageIdx) {
+                    var dot = document.createElement('span');
+                    dot.className = 'tm-dot' + (pageIdx === 0 ? ' active' : '');
+                    dot.addEventListener('click', function () { showPage(pageIdx); });
+                    dotsContainer.appendChild(dot);
+                })(p);
+            }
+
+            // Show first page on load
+            showPage(0);
         })();
     </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -14011,25 +13781,9 @@
                 }
 
         </style>
-    <script>
-        (function () {
-            var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
-            }
-        })();
-    </script>
 
-<script>
-    (function () {
-        var track = document.querySelector('.ed-td-track');
-        if (track && !track.dataset.cloned) {
-            track.innerHTML += track.innerHTML;
-            track.dataset.cloned = 'true';
-        }
-    })();
-</script>
+
+
 
 <script>
     (function () {
@@ -14265,7 +14019,7 @@
                                     loop: true,
                                     margin: 16,
                                     nav: false,
-                                    dots: false,
+                                    dots: true,
                                     smartSpeed: 500,
                                     autoplay: true,
                                     autoplayTimeout: 3500,
