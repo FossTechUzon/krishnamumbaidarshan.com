@@ -2,13 +2,29 @@
     ViewData["Title"] = "Book Now - Mumbai Darshan Tour";
 }
 
-<div class="Wirthcarm" style="width: 100%; margin-top: 90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
-    <img src="~/images/BookNowBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-</div>
+<style>
+    .bn-page-body {
+        margin-top: 66px;
+        background:
+            radial-gradient(circle at 10% 15%, rgba(242, 101, 34, 0.06) 0%, transparent 40%),
+            radial-gradient(circle at 90% 85%, rgba(11, 36, 71, 0.06) 0%, transparent 40%),
+            #f8fafc;
+        padding: 24px 0 48px;
+        min-height: calc(100vh - 66px);
+    }
+    @@media (max-width: 767.98px) {
+        .bn-page-body {
+            margin-top: 58px;
+            padding: 14px 0 36px;
+        }
+    }
+</style>
 
-<div class="container" id="booking-form-section" style="scroll-margin-top: 100px; padding-top: 10px; padding-bottom: 40px;">
-    <div id="app"></div>
-</div>
+<section class="bn-page-body">
+    <div class="container" id="booking-form-section" style="scroll-margin-top: 100px;">
+        <div id="app"></div>
+    </div>
+</section>
 
 <script src="/bundle/Booking.js" asp-append-version="true"></script>
 
@@ -27,9 +43,7 @@
             }
         }
 
-        // Auto-scroll to form when navigated with hash #booking-form-section
         if (window.location.hash === '#booking-form-section') {
-            // Trigger immediately and also shortly after in case React is still rendering
             setTimeout(scrollToBookingForm, 50);
             setTimeout(scrollToBookingForm, 350);
         }
@@ -39,7 +53,6 @@
                 setTimeout(scrollToBookingForm, 100);
             }
 
-            // Click listener for any 'Book Now' button in navigation/page
             document.querySelectorAll('.btn-book-now').forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                     if (window.location.pathname.toLowerCase().indexOf('/booknow') !== -1) {

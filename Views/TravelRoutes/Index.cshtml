@@ -669,39 +669,318 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<div class="Wirthcarm pickup-banner-wrapper">
-    <img src="~/images/pickupPointImage.png" alt="Pickup Point Information" class="pickup-banner-img" />
-</div>
+<style>
+    .tours-section {
+        margin-top: 76px;
+        padding-top: 22px !important;
+    }
+    .tr-top-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #e6dfd3;
+    }
+    .tr-breadcrumb-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+    .tr-toolbar-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+    .tr-search-wrap {
+        position: relative;
+        min-width: 240px;
+    }
+    .tr-search-wrap i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #f26522;
+        font-size: 13px;
+        pointer-events: none;
+    }
+    .tr-search-input {
+        width: 100%;
+        height: 40px;
+        padding: 8px 12px 8px 34px;
+        border-radius: 8px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        font-size: 13px;
+        color: #0b2447;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .tr-search-input:focus {
+        border-color: #f26522;
+        box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
+    }
+    .tr-filter-select {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        color: #0b2447;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .tr-filter-select:focus {
+        border-color: #f26522;
+        box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
+    }
+    /* Editorial Pricing Card Overrides */
+    .tours-section {
+        background:
+            radial-gradient(circle at 12% 18%, rgba(242, 101, 34, 0.05) 0%, transparent 40%),
+            radial-gradient(circle at 88% 82%, rgba(11, 36, 71, 0.05) 0%, transparent 40%),
+            #f8fafc !important;
+        padding-bottom: 56px !important;
+    }
+    .tours-section .tour-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 22px !important;
+        margin-top: 0 !important;
+    }
+    .tours-section .tour-card {
+        background: #ffffff !important;
+        border: 1px solid #e6dfd3 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 12px 32px rgba(11, 36, 71, 0.06) !important;
+        flex-direction: column !important;
+        min-height: 100% !important;
+        height: 100% !important;
+    }
+    .tours-section .tour-card:hover {
+        border-color: #fdba74 !important;
+        transform: translateY(-4px) !important;
+        box-shadow: 0 18px 40px rgba(11, 36, 71, 0.11) !important;
+    }
+    .tours-section .tour-image {
+        width: 100% !important;
+        height: 185px !important;
+        min-height: 185px !important;
+    }
+    .tours-section .tour-time-badge,
+    .tours-section .pickup-count-badge {
+        padding: 5px 10px !important;
+        border-radius: 6px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        border: none !important;
+    }
+    .tours-section .tour-time-badge {
+        background: rgba(11, 36, 71, 0.92) !important;
+        top: 12px !important;
+        left: 12px !important;
+    }
+    .tours-section .pickup-count-badge {
+        background: #f26522 !important;
+        bottom: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+    }
+    .tours-section .tour-content {
+        background: #ffffff !important;
+        width: 100% !important;
+        padding: 18px !important;
+        flex: 1 !important;
+    }
+    @@media (max-width: 1100px) {
+        .tours-section .tour-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+    @@media (max-width: 680px) {
+        .tours-section .tour-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+    .tours-section .tour-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 19px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        margin-bottom: 6px !important;
+        text-shadow: none !important;
+    }
+    .tours-section .tour-description {
+        font-size: 13px !important;
+        color: #475569 !important;
+        margin-bottom: 10px !important;
+        line-height: 1.5 !important;
+    }
+    .tr-price-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .tr-price-box {
+        background: #faf7f2;
+        border: 1px solid #ebe3d5;
+        border-radius: 8px;
+        padding: 7px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .tr-price-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #475569;
+    }
+    .tr-price-val {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #f26522;
+    }
+    .tours-section .pickup-points h5 {
+        font-size: 11px !important;
+        color: #64748b !important;
+        margin-bottom: 6px !important;
+    }
+    .tours-section .pickup-item {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px !important;
+        padding: 4px 10px !important;
+        font-size: 11.5px !important;
+        color: #0b2447 !important;
+        box-shadow: none !important;
+    }
+    .tours-section .tour-actions {
+        padding-top: 10px !important;
+        border-top: 1px dashed #e2e8f0;
+    }
+    .tours-section .btn-schedule,
+    .tours-section .btn-book {
+        border-radius: 10px !important;
+        font-size: 13px !important;
+        padding: 9px 14px !important;
+    }
+    .tours-section .btn-schedule {
+        background: #ffffff !important;
+        color: #0b2447 !important;
+        border: 1.5px solid #cbd5e1 !important;
+    }
+    .tours-section .btn-schedule:hover {
+        background: #0b2447 !important;
+        color: #ffffff !important;
+        border-color: #0b2447 !important;
+    }
+    .tours-section .btn-book {
+        background: linear-gradient(90deg, #f26522 0%, #ea580c 100%) !important;
+        color: #ffffff !important;
+        border: none !important;
+    }
+    @@media (max-width: 768px) {
+        .tr-top-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .tr-toolbar-controls {
+            width: 100%;
+        }
+        .tr-search-wrap,
+        .tr-filter-select {
+            width: 100%;
+        }
+    }
+    .tr-breadcrumb-bar a {
+        color: #0b2447;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .tr-breadcrumb-bar a:hover {
+        color: #f26522;
+    }
+    .tr-breadcrumb-sep {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+    .tr-breadcrumb-current {
+        color: #f26522;
+    }
+    @@media (max-width: 768px) {
+        .tours-section {
+            margin-top: 62px;
+            padding-top: 16px !important;
+        }
+    }
+</style>
 
 <!-- Tours Section -->
 <section class="tours-section">
     <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <div class="section-badge">
-                <i class="fas fa-map-marked-alt"></i> Explore
-            </div>
-            <h2 class="section-title">Mumbai Tour Packages</h2>
-            @* <p class="section-subtitle">
-                Discover the best of Mumbai with our carefully crafted tour routes. From heritage sites to modern attractions, experience it all.
-            </p> *@
-        </div>
+        <div class="tr-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="tr-breadcrumb-bar">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="tr-breadcrumb-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="tr-breadcrumb-current">Pickup Points</span>
+                </div>
+            </nav>
 
+            @if (Model != null && Model.Any())
+            {
+                <div class="tr-toolbar-controls">
+                    <div class="tr-search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="trSearchInput" class="tr-search-input" placeholder="Search route or pickup point..." />
+                    </div>
+                    <select id="trRouteFilter" class="tr-filter-select">
+                        <option value="all">All Routes (@Model.Count())</option>
+                        @foreach (var r in Model)
+                        {
+                            <option value="@r.Id">@r.Name</option>
+                        }
+                    </select>
+                </div>
+            }
+        </div>
         @if (Model != null && Model.Any())
         {
             <div class="tour-grid">
                 @foreach (var item in Model)
                 {
-                    <div class="tour-card" data-aos="fade-up" data-aos-delay="@(Model.ToList().IndexOf(item) * 100)">
+                    var pickupAreas = item.RoutePickupPoints != null
+                        ? string.Join(" ", item.RoutePickupPoints.Where(p => p.PickupPoint != null).Select(p => $"{p.PickupPoint.Area} {p.PickupPoint.Location}"))
+                        : "";
+                    var searchText = $"{item.Name} {item.StartTime} {pickupAreas}".ToLower();
+                    <div class="tour-card" data-route-id="@item.Id" data-search="@searchText" data-aos="fade-up" data-aos-delay="@(Model.ToList().IndexOf(item) * 100)">
                         <!-- Left Side: Image -->
                         <div class="tour-image">
                             <img src="@(!string.IsNullOrEmpty(item.ImagePath) ? item.ImagePath : "/images/slide02.jpg")" 
                                  alt="@item.Name" 
                                  onerror="this.src='/images/slide02.jpg'">
                             <div class="tour-time-badge">
-                                <i class="far fa-clock"></i> Starts @item.StartTime
+                                <i class="far fa-clock"></i> @(item.StartTime != null && item.StartTime.IndexOf("start", StringComparison.OrdinalIgnoreCase) >= 0 ? item.StartTime : $"Starts {item.StartTime}")
                             </div>
                             <div class="pickup-count-badge">
-                                <i class="fas fa-bus"></i> @item.NoofPickupPoint Pickup Points
+                                <i class="fas fa-bus"></i> @(item.NoofPickupPoint != null && item.NoofPickupPoint.IndexOf("pickup", StringComparison.OrdinalIgnoreCase) >= 0 ? item.NoofPickupPoint : $"{item.NoofPickupPoint} Pickup Points")
                             </div>
                         </div>
                         
@@ -747,6 +1026,11 @@
                     </div>
                 }
             </div>
+            <div id="trNoResults" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5>No Matching Routes Found</h5>
+                <p class="text-muted mb-0">Try searching another pickup point or select "All Routes".</p>
+            </div>
         }
         else
         {
@@ -756,6 +1040,11 @@
                 </div>
                 <h4>No Tours Available</h4>
                 <p class="text-muted">We're working on adding new exciting tour routes for you. Please check back soon!</p>
+            </div>
+            <div id="trNoResults" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5>No Matching Routes Found</h5>
+                <p class="text-muted mb-0">Try searching another pickup point or select "All Routes".</p>
             </div>
         }
     </div>
@@ -790,6 +1079,32 @@
                 console.log('Tour schedule viewed:', tourName);
                 // Add your analytics tracking code here
             });
+
+            function filterTourCards() {
+                var query = ($('#trSearchInput').val() || '').toLowerCase().trim();
+                var selectedRoute = $('#trRouteFilter').val() || 'all';
+                var visibleCount = 0;
+
+                $('.tour-card').each(function () {
+                    var $card = $(this);
+                    var cardRouteId = String($card.data('route-id') || '');
+                    var cardSearch = String($card.data('search') || '');
+                    var matchesRoute = (selectedRoute === 'all' || cardRouteId === selectedRoute);
+                    var matchesQuery = (!query || cardSearch.indexOf(query) !== -1);
+
+                    if (matchesRoute && matchesQuery) {
+                        $card.show();
+                        visibleCount++;
+                    } else {
+                        $card.hide();
+                    }
+                });
+
+                $('#trNoResults').toggle(visibleCount === 0);
+            }
+
+            $('#trSearchInput').on('input', filterTourCards);
+            $('#trRouteFilter').on('change', filterTourCards);
         });
     </script>
 }

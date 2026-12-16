@@ -2,1101 +2,556 @@
 
 @{
     ViewData["Title"] = Model.Name;
+    var orderedPickups = (Model.RoutePickupPoints ?? new List<FossTech.Models.RoutePickupPoint>())
+        .Where(x => x.PickupPoint != null)
+        .OrderBy(x => x.PickupPoint.Time.TimeOfDay)
+        .ToList();
+    var startTimeText = Model.StartTime != null && Model.StartTime.IndexOf("start", StringComparison.OrdinalIgnoreCase) >= 0
+        ? Model.StartTime
+        : $"Starts {Model.StartTime}";
+    var pickupCountText = Model.NoofPickupPoint != null && Model.NoofPickupPoint.IndexOf("pickup", StringComparison.OrdinalIgnoreCase) >= 0
+        ? Model.NoofPickupPoint
+        : $"{orderedPickups.Count} Pickup Points";
 }
 
-<!-- Hero Section matching the design -->
-@* 
-<section class="hero-section">
-    <div class="hero-bg-image"></div>
+<section class="trd-page-section">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-7">
-                <div class="hero-content">
-                    <div class="hero-badge">
-                        <span class="badge-line"></span>
-                        <span class="badge-text">ONLINE BOOKING</span>
-                        <span class="badge-line"></span>
-                    </div>
-                    <h1 class="hero-title">Choose Your <span class="text-blue">Mumbai Tour</span></h1>
-                    <p class="hero-description">Hop on our comfortable AC / Non-AC buses and explore Mumbai's iconic landmarks, culture and heritage.</p>
-                    
-                    <div class="hero-features-row">
-                        <div class="feature-box">
-                            <div class="feature-icon blue">
-                                <i class="fas fa-shield-check"></i>
-                            </div>
-                            <div class="feature-text">
-                                <strong>Safe & Secure</strong><br>
-                                <small>Trusted by Thousands</small>
-                            </div>
-                        </div>
-                        <div class="feature-box">
-                            <div class="feature-icon blue">
-                                <i class="fas fa-bus"></i>
-                            </div>
-                            <div class="feature-text">
-                                <strong>Comfortable Travel</strong><br>
-                                <small>AC / Non-AC Buses</small>
-                            </div>
-                        </div>
-                        <div class="feature-box">
-                            <div class="feature-icon blue">
-                                <i class="fas fa-route"></i>
-                            </div>
-                            <div class="feature-text">
-                                <strong>Best Routes</strong><br>
-                                <small>Well Planned Itineraries</small>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Breadcrumb & Search Toolbar (No Pills) -->
+        <div class="trd-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="trd-breadcrumb">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="trd-sep"><i class="fas fa-chevron-right"></i></span>
+                    <a href="/travelroutes">Pickup Points</a>
+                    <span class="trd-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="trd-current">@Model.Name</span>
                 </div>
-            </div>
-            <div class="col-lg-5">
-                <div class="hero-right">
-                    <div class="mumbai-text">
-                        <span class="mumbai-main">Mumbai</span><br>
-                        <span class="mumbai-sub">More Than a City</span><br>
-                        <span class="mumbai-feeling">A Feeling</span>
-                    </div>
-                    <div class="hero-landmarks">
-                        <img src="/images/gateway-of-india.jpg" alt="Gateway of India" class="landmark-image">
-                        <img src="/images/mumbai-bus.jpg" alt="Mumbai Tour Bus" class="bus-image">
-                    </div>
-                </div>
+            </nav>
+
+            <div class="trd-search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="trdPickupSearch" class="trd-search-input" placeholder="Search area, location or time..." />
             </div>
         </div>
-    </div>
-</section> *@
-<div 
-    class="Wirthcarm" style="width: 100%; margin-top: 90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
-    <img src="~/images/breathPickuppoint.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-</div>
 
-<!-- Route Info Card -->
-<section class="route-info-section">
-    <div class="container">
-        <div class="route-info-card">
-            <div class="row align-items-center">
-                <div class="col-md-2">
-                    <div class="route-icon">
-                        <i class="fas fa-route"></i>
-                    </div>
+        <!-- Route Overview Card -->
+        <div class="trd-overview-card">
+            <div class="trd-overview-grid">
+                <div class="trd-overview-media">
+                    <img src="@(!string.IsNullOrEmpty(Model.ImagePath) ? Model.ImagePath : "/images/slide02.jpg")"
+                         alt="@Model.Name"
+                         onerror="this.src='/images/slide02.jpg'" />
+                    <span class="trd-media-badge"><i class="far fa-clock"></i> @startTimeText</span>
                 </div>
-                <div class="col-md-7">
-                    <h3 class="route-title">@Model.Name.ToUpper()</h3>
-                    <div class="route-meta">
-                        <span class="meta-item"><i class="fas fa-map-marker-alt"></i> @Model.NoofPickupPoint Pickup Points</span>
-                        <span class="meta-item"><i class="fas fa-clock"></i> Start Time: @Model.StartTime</span>
+                <div class="trd-overview-body">
+                    <div class="trd-eyebrow"><i class="fas fa-route"></i> DAILY ROUTE SCHEDULE</div>
+                    <h1 class="trd-title">@Model.Name</h1>
+                    <div class="trd-meta-row">
+                        <span class="trd-meta-tag"><i class="fas fa-map-marker-alt"></i> @pickupCountText</span>
+                        <span class="trd-meta-tag"><i class="fas fa-clock"></i> @startTimeText</span>
+                        <span class="trd-meta-tag"><i class="fas fa-bus"></i> AC &amp; Non-AC Available</span>
                     </div>
-                    <p class="route-description">@Model.ShortDescription</p>
-                </div>
-                <div class="col-md-3 text-center">
-                    <div class="route-actions">
-                        <a asp-controller="TravelRoutes" asp-action="Booking" asp-route-id="@Model.Id" asp-route-slug="@Model.Slug" class="btn-book-route">
-                            <i class="fas fa-calendar-check"></i> Book The Route
+                    @if (!string.IsNullOrWhiteSpace(Model.ShortDescription))
+                    {
+                        <p class="trd-desc">@Html.Raw(Model.ShortDescription)</p>
+                    }
+                    <div class="trd-actions">
+                        <a asp-controller="TravelRoutes" asp-action="Booking" asp-route-id="@Model.Id" asp-route-slug="@Model.Slug" class="trd-btn-primary">
+                            <i class="fas fa-ticket-alt"></i> Book This Route <i class="fas fa-arrow-right"></i>
                         </a>
-                        <a href="#schedule" class="btn-view-schedule">
-                            <i class="fas fa-calendar-alt"></i> View Full Schedule
+                        <a href="#schedule" class="trd-btn-outline">
+                            <i class="far fa-calendar-alt"></i> View Full Schedule
                         </a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-<!-- Pickup Points Section -->
-<section class="pickup-points-section" id="schedule">
-    <div class="container">
-        <div class="section-header text-center">
-            <span class="section-subtitle">@Model.Name.ToUpper()</span>
-            <h2 class="section-title">PICKUP POINTS</h2>
-            <p class="section-description">Check the complete list of pickup points, timings and locations for this route</p>
-        </div>
 
-        <div class="pickup-table-wrapper">
-            <div class="table-header">
-                <div class="row">
-                    <div class="col-md-2 table-header-col">
-                        <i class="fas fa-clock"></i> TIME
-                    </div>
-                    <div class="col-md-3 table-header-col">
-                        <i class="fas fa-map"></i> AREA  
-                    </div>
-                    <div class="col-md-5 table-header-col">
-                        <i class="fas fa-location-arrow"></i> LOCATION
-                    </div>
-                    <div class="col-md-2 table-header-col">
-                        <i class="fas fa-eye"></i> MAP
-                    </div>
+        <!-- Pickup Points Schedule Table -->
+        <div id="schedule" class="trd-schedule-card">
+            <div class="trd-schedule-head">
+                <div>
+                    <h2 class="trd-schedule-title">Boarding <span>Pickup Points</span></h2>
+                    <p class="trd-schedule-sub">Arrive at your selected pickup stop 15 minutes before departure time.</p>
                 </div>
+                <span class="trd-count-tag" id="trdStopCounter">@orderedPickups.Count Stops Listed</span>
             </div>
-            
-            <div class="pickup-points-list">
-                @foreach (var item in Model.RoutePickupPoints)
+
+            <div class="trd-table-head d-none d-md-grid">
+                <div><i class="far fa-clock me-1"></i> TIME</div>
+                <div><i class="fas fa-map me-1"></i> AREA</div>
+                <div><i class="fas fa-map-marker-alt me-1"></i> LOCATION</div>
+                <div class="text-md-end"><i class="fas fa-directions me-1"></i> MAP</div>
+            </div>
+
+            <div class="trd-schedule-list" id="trdPickupList">
+                @foreach (var item in orderedPickups)
                 {
-                    <div class="pickup-point-item">
-                        <div class="row align-items-center">
-                            <div class="col-md-2">
-                                <div class="time-badge">
-                                    <i class="fas fa-circle time-dot"></i>
-                                    <span class="time-text">@item.PickupPoint.Time.ToString("hh:mm tt")</span>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="area-info">
-                                    <span class="area-name">@item.PickupPoint.Area</span>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="location-info">
-                                    <i class="fas fa-map-marker-alt location-icon"></i>
-                                    <span class="location-text">@item.PickupPoint.Location</span>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn-view-map">
-                                    <i class="fas fa-eye"></i> View on Map
-                                </button>
-                            </div>
+                    var timeStr = item.PickupPoint.Time.ToString("hh:mm tt");
+                    var areaStr = item.PickupPoint.Area ?? "";
+                    var locStr = item.PickupPoint.Location ?? "";
+                    var mapQuery = Uri.EscapeDataString($"{areaStr} {locStr} Mumbai".Trim());
+                    var searchVal = $"{timeStr} {areaStr} {locStr}".ToLower();
+
+                    <div class="trd-schedule-row" data-search="@searchVal">
+                        <div class="trd-col-time">
+                            <span class="trd-time-box"><i class="far fa-clock"></i> @timeStr</span>
+                        </div>
+                        <div class="trd-col-area">@areaStr</div>
+                        <div class="trd-col-loc">
+                            <i class="fas fa-map-pin"></i>
+                            <span>@locStr</span>
+                        </div>
+                        <div class="trd-col-map">
+                            <a href="https://www.google.com/maps/search/?api=1&query=@mapQuery" target="_blank" rel="noopener" class="trd-map-btn">
+                                <i class="fas fa-location-arrow"></i> View Map
+                            </a>
                         </div>
                     </div>
                 }
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- Features Section -->
-<section class="features-section">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <div class="feature-content">
-                        <h4 class="feature-title">Easy Access</h4>
-                        <p class="feature-text">Multiple convenient pickup points</p>
-                    </div>
+            <div id="trdNoMatch" class="text-center py-4" style="display: none;">
+                <i class="fas fa-search fa-2x text-muted mb-2"></i>
+                <p class="text-muted mb-0">No pickup points match your search.</p>
+            </div>
+        </div>
+
+        <!-- 4 Highlight Feature Cards -->
+        <div class="trd-features-grid">
+            <div class="trd-feature-card">
+                <div class="trd-feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <h4>Easy Access</h4>
+                    <p>Multiple convenient boarding stops across Mumbai</p>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <div class="feature-content">
-                        <h4 class="feature-title">On Time Departure</h4>
-                        <p class="feature-text">We value your time</p>
-                    </div>
+            <div class="trd-feature-card">
+                <div class="trd-feature-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h4>On-Time Departure</h4>
+                    <p>Punctual morning pickups with live coordination</p>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-bus"></i>
-                    </div>
-                    <div class="feature-content">
-                        <h4 class="feature-title">Comfortable Buses</h4>
-                        <p class="feature-text">AC / Non-AC options</p>
-                    </div>
+            <div class="trd-feature-card">
+                <div class="trd-feature-icon"><i class="fas fa-bus"></i></div>
+                <div>
+                    <h4>Comfortable Coaches</h4>
+                    <p>AC &amp; Non-AC luxury sightseeing buses</p>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <div class="feature-content">
-                        <h4 class="feature-title">Safe & Secure</h4>
-                        <p class="feature-text">Your safety is our priority</p>
-                    </div>
+            <div class="trd-feature-card">
+                <div class="trd-feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <div>
+                    <h4>Safe &amp; Verified</h4>
+                    <p>Experienced drivers &amp; certified tour guides</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-content text-center">
-            <h2 class="cta-title">Explore Mumbai<br><span class="cta-accent">With Us!</span></h2>
-            <div class="cta-skyline">
-                <img src="/images/mumbai-skyline.svg" alt="Mumbai Skyline" class="skyline-image">
-            </div>
-        </div>
-    </div>
-</section>
-
-@section Styles{
+@section Styles {
     <style>
-        /* Color System inspired by the design */
-        :root {
-            --primary-blue: #1e3a5f;
-            --accent-orange: #ff6b35;
-            --light-blue: #4a90e2;
-            --text-dark: #2c3e50;
-            --text-light: #7f8c8d;
-            --bg-light: #f8fafc;
-            --white: #ffffff;
-            --shadow-soft: 0 10px 30px rgba(30, 58, 95, 0.1);
-            --shadow-card: 0 5px 20px rgba(0, 0, 0, 0.08);
-            --gradient-primary: linear-gradient(135deg, #1e3a5f 0%, #4a90e2 100%);
-            --gradient-hero: linear-gradient(135deg, #1e3a5f 0%, #2980b9 50%, #74b9ff 100%);
+        .trd-page-section {
+            margin-top: 76px;
+            padding: 22px 0 60px;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(242, 101, 34, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(11, 36, 71, 0.05) 0%, transparent 40%),
+                #f8fafc;
         }
-
-        /* Reset and Global Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            overflow-x: hidden;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        /* Hero Section - Matching the image design */
-        .hero-section {
-            position: relative;
-            min-height: 500px;
-            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+        .trd-top-toolbar {
             display: flex;
-            align-items: center;
-            padding: 80px 0;
-            overflow: hidden;
-        }
-
-        .hero-bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('/images/mumbai-skyline.jpg') center right / cover no-repeat;
-            opacity: 0.3;
-            z-index: 1;
-        }
-
-        .hero-section .container {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .badge-line {
-            width: 50px;
-            height: 2px;
-            background: #1565c0;
-        }
-
-        .badge-text {
-            color: #1565c0;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 900;
-            color: #1a237e;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .hero-title .text-blue {
-            color: #1976d2;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: #424242;
-            line-height: 1.6;
-            margin-bottom: 40px;
-            max-width: 500px;
-        }
-
-        .hero-features-row {
-            display: flex;
-            gap: 40px;
             flex-wrap: wrap;
-        }
-
-        .feature-box {
-            display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #e6dfd3;
         }
-
-        .feature-box .feature-icon {
-            width: 50px;
-            height: 50px;
-            background: #1976d2;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-        }
-
-        .feature-box .feature-text {
-            color: #1a237e;
-            font-size: 0.9rem;
-            line-height: 1.3;
-        }
-
-        .feature-box .feature-text strong {
-            font-weight: 700;
-        }
-
-        .feature-box .feature-text small {
-            color: #666;
-            font-size: 0.8rem;
-        }
-
-        .hero-right {
-            position: relative;
-            text-align: right;
-        }
-
-        .mumbai-text {
-            position: absolute;
-            top: 20px;
-            right: 50px;
-            text-align: right;
-            z-index: 3;
-        }
-
-        .mumbai-main {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #1a237e;
-            font-style: italic;
-        }
-
-        .mumbai-sub {
-            font-size: 1.2rem;
-            color: #1976d2;
-            font-weight: 600;
-        }
-
-        .mumbai-feeling {
-            font-size: 1.5rem;
-            color: #1a237e;
-            font-style: italic;
-            font-weight: 400;
-        }
-
-        .hero-landmarks {
-            position: relative;
-            margin-top: 40px;
-        }
-
-        .landmark-image {
-            width: 300px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .bus-image {
-            position: absolute;
-            bottom: -30px;
-            right: -50px;
-            width: 150px;
-            height: auto;
-            z-index: 2;
-        }
-
-        /* Route Info Section */
-        .route-info-section {
-            background: var(--white);
-            position: relative;
-            z-index: 10;
-        }
-
-        .route-info-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: var(--shadow-soft);
-            border: 1px solid rgba(116, 185, 255, 0.1);
-            width: 100%;
-            max-width: 100%;
-        }
-
-        .route-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .route-title {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary-blue);
-            margin-bottom: 15px;
-            letter-spacing: 0.5px;
-        }
-
-        .route-meta {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 15px;
+        .trd-breadcrumb {
+            display: inline-flex;
             flex-wrap: wrap;
-        }
-
-        .route-meta .meta-item {
-            display: flex;
             align-items: center;
             gap: 8px;
-            color: var(--text-light);
+            font-size: 13.5px;
             font-weight: 600;
-            font-size: 1rem;
         }
-
-        .route-meta .meta-item i {
-            color: var(--accent-orange);
-            font-size: 1.1rem;
-        }
-
-        .route-description {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
-        
-        .route-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .btn-book-route {
+        .trd-breadcrumb a {
+            color: #0b2447;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: var(--accent-orange);
-            color: var(--white);
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
-            border: none;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            gap: 5px;
+        }
+        .trd-breadcrumb a:hover { color: #f26522; }
+        .trd-sep { color: #94a3b8; font-size: 11px; }
+        .trd-current { color: #f26522; }
+
+        .trd-search-wrap {
+            position: relative;
+            min-width: 260px;
+        }
+        .trd-search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f26522;
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .trd-search-input {
             width: 100%;
-            justify-content: center;
-            max-width: 250px;
+            height: 40px;
+            padding: 8px 12px 8px 34px;
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            font-size: 13px;
+            color: #0b2447;
+            outline: none;
+        }
+        .trd-search-input:focus {
+            border-color: #f26522;
+            box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
         }
 
-        .btn-book-route:hover {
-            background: #e55a2b;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
-            color: var(--white);
-        }
-
-        .btn-view-schedule {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: transparent;
-            color: var(--primary-blue);
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            border: 2px solid var(--primary-blue);
-            width: 100%;
-            justify-content: center;
-            max-width: 250px;
-        }
-
-        .btn-view-schedule:hover {
-            background: var(--primary-blue);
-            color: var(--white);
-        }
-
-        /* Pickup Points Section */
-        .pickup-points-section {
-            padding: 32px 0;
-            background: var(--bg-light);
-        }
-
-        .section-header {
-            margin-bottom: 60px;
-        }
-
-        .section-subtitle {
-            display: inline-block;
-            color: var(--accent-orange);
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--primary-blue);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .section-description {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        .pickup-table-wrapper {
-            background: var(--white);
-            border-radius: 20px;
-            box-shadow: var(--shadow-soft);
+        /* Overview Card */
+        .trd-overview-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd3;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(11, 36, 71, 0.06);
             overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .trd-overview-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+        }
+        .trd-overview-media {
+            position: relative;
+            min-height: 230px;
+            background: #0b2447;
+        }
+        .trd-overview-media img {
             width: 100%;
-            max-width: 100%;
-        }
-
-        .table-header {
-            background: var(--primary-blue);
-            padding: 20px 30px;
-        }
-
-        .table-header-col {
-            color: var(--white);
-            font-weight: 700;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .pickup-points-list {
-            padding: 0;
-        }
-
-        .pickup-point-item {
-            padding: 10px 30px;
-            border-bottom: 1px solid #f1f2f6;
-            transition: all 0.3s ease;
-            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
-
-        .pickup-point-item:hover {
-            background: #f8fafc;
-        }
-
-        .pickup-point-item:last-child {
-            border-bottom: none;
-        }
-
-        .time-badge {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .time-dot {
-            color: var(--accent-orange);
-            font-size: 0.8rem;
-        }
-
-        .time-text {
+        .trd-media-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(11, 36, 71, 0.92);
+            color: #ffffff;
+            font-size: 11.5px;
             font-weight: 700;
-            color: var(--accent-orange);
-            font-size: 1.1rem;
+            padding: 5px 11px;
+            border-radius: 6px;
         }
-
-        .area-info .area-name {
-            font-weight: 700;
-            color: var(--primary-blue);
-            font-size: 1.1rem;
-        }
-
-        .location-info {
+        .trd-overview-body {
+            padding: 24px 26px;
             display: flex;
-            align-items: center;
-            gap: 12px;
+            flex-direction: column;
+            justify-content: center;
         }
-
-        .location-icon {
-            color: #e74c3c;
-            font-size: 1rem;
+        .trd-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: #f26522;
+            margin-bottom: 6px;
         }
-
-        .location-text {
-            color: var(--text-dark);
-            font-size: 1rem;
-            font-weight: 500;
+        .trd-title {
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-size: 26px !important;
+            font-weight: 700 !important;
+            color: #0b2447 !important;
+            margin: 0 0 10px 0 !important;
+            padding: 0 !important;
+            line-height: 1.25 !important;
         }
-
-        .btn-view-map {
-            background: #74b9ff;
-            color: var(--white);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: 0.9rem;
+        .trd-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .trd-meta-tag {
+            background: #faf7f2;
+            border: 1px solid #ebe3d5;
+            border-radius: 6px;
+            padding: 5px 11px;
+            font-size: 12px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            color: #0b2447;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .trd-meta-tag i { color: #f26522; }
+        .trd-desc {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .trd-actions {
             display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .trd-btn-primary {
+            background: linear-gradient(90deg, #f26522 0%, #ea580c 100%);
+            color: #ffffff !important;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none !important;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            box-shadow: 0 6px 18px rgba(242, 101, 34, 0.28);
+            transition: transform 0.2s;
+        }
+        .trd-btn-primary:hover { transform: translateY(-2px); }
+        .trd-btn-outline {
+            background: #ffffff;
+            color: #0b2447 !important;
+            border: 1.5px solid #cbd5e1;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .trd-btn-outline:hover {
+            background: #0b2447;
+            color: #ffffff !important;
+            border-color: #0b2447;
         }
 
-        .btn-view-map:hover {
-            background: #0984e3;
-            transform: translateY(-1px);
+        /* Schedule Card */
+        .trd-schedule-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd3;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(11, 36, 71, 0.06);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .trd-schedule-head {
+            padding: 20px 24px;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .trd-schedule-title {
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+            color: #0b2447 !important;
+            margin: 0 0 4px 0 !important;
+            padding: 0 !important;
+        }
+        .trd-schedule-title span { color: #f26522 !important; }
+        .trd-schedule-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0;
+        }
+        .trd-count-tag {
+            background: #fff1e6;
+            border: 1px solid #fdba74;
+            color: #ea580c;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+        .trd-table-head {
+            display: grid;
+            grid-template-columns: 140px 220px 1fr 140px;
+            gap: 14px;
+            padding: 12px 24px;
+            background: #0b2447;
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+        }
+        .trd-schedule-row {
+            display: grid;
+            grid-template-columns: 140px 220px 1fr 140px;
+            gap: 14px;
+            align-items: center;
+            padding: 14px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.15s;
+        }
+        .trd-schedule-row:last-child { border-bottom: none; }
+        .trd-schedule-row:hover { background: #faf7f2; }
+        .trd-time-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff1e6;
+            color: #ea580c;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        .trd-col-area {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0b2447;
+        }
+        .trd-col-loc {
+            font-size: 13px;
+            color: #475569;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+        .trd-col-loc i {
+            color: #f26522;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .trd-col-map {
+            text-align: right;
+        }
+        .trd-map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0b2447 !important;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            transition: all 0.2s;
+        }
+        .trd-map-btn:hover {
+            background: #0b2447;
+            color: #ffffff !important;
+            border-color: #0b2447;
         }
 
-        /* Features Section */
-        .features-section {
-            padding: 80px 0;
-            background: var(--white);
+        /* Features Grid */
+        .trd-features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
         }
-
-        .feature-card {
-            background: var(--white);
-            border-radius: 15px;
-            padding: 30px 25px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-            border: 1px solid rgba(116, 185, 255, 0.1);
-            transition: all 0.3s ease;
-            height: 100%;
+        .trd-feature-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd3;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(11, 36, 71, 0.04);
         }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-card .feature-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
+        .trd-feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #fff1e6;
+            color: #f26522;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
-            font-size: 1.5rem;
-            margin: 0 auto 20px;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .trd-feature-card h4 {
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            color: #0b2447 !important;
+            margin: 0 0 3px 0 !important;
+            padding: 0 !important;
+        }
+        .trd-feature-card p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.45;
         }
 
-        .feature-card .feature-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            margin-bottom: 10px;
+        @@media (max-width: 991.98px) {
+            .trd-overview-grid { grid-template-columns: 1fr; }
+            .trd-overview-media { height: 220px; }
+            .trd-features-grid { grid-template-columns: repeat(2, 1fr); }
+            .trd-schedule-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 14px 18px;
+            }
+            .trd-col-map { text-align: left; margin-top: 4px; }
         }
-
-        .feature-card .feature-text {
-            color: var(--text-light);
-            font-size: 1rem;
-            line-height: 1.5;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 0;
-            background: var(--gradient-primary);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .cta-title {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--white);
-            margin-bottom: 40px;
-            line-height: 1.1;
-        }
-
-        .cta-accent {
-            color: var(--accent-orange);
-        }
-
-        .skyline-image {
-            max-width: 100%;
-            height: auto;
-            opacity: 0.7;
-        }
-
-        /* Responsive Design */
-        @@media (max-width: 1200px) {
-            .hero-title {
-                font-size: 3rem;
-            }
-        }
-
-        @@media (max-width: 992px) {
-            .hero-section {
-                min-height: auto;
-                padding: 60px 0;
-            }
-            
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .hero-features-row {
-                gap: 20px;
-                justify-content: center;
-            }
-            
-            .mumbai-text {
-                position: static;
-                text-align: center;
-                margin-bottom: 20px;
-            }
-            
-            .hero-landmarks {
-                text-align: center;
-            }
-            
-            .landmark-image {
-                width: 250px;
-                height: 150px;
-            }
-            
-            .route-meta {
-                justify-content: center;
-            }
-            
-            .route-info-section {
-                padding: 60px 0 40px 0;
-            }
-            
-            .pickup-table-wrapper {
-                overflow-x: auto;
-                margin: 0 -15px;
-                border-radius: 15px;
-            }
-            
-            .table-header-col {
-                font-size: 0.9rem;
-            }
-        }
-
-        @@media (max-width: 768px) {
-            .hero-section {
-                padding: 40px 0;
-            }
-            
-            .hero-title {
-                font-size: 2rem;
-                text-align: center;
-            }
-            
-            .hero-description {
-                font-size: 1rem;
-                text-align: center;
-                margin: 0 auto 30px;
-            }
-            
-            .hero-badge {
-                justify-content: center;
-                margin-bottom: 15px;
-            }
-            
-            .hero-features-row {
-                flex-direction: column;
-                align-items: center;
-                gap: 15px;
-            }
-            
-            .mumbai-main {
-                font-size: 1.8rem;
-            }
-            
-            .mumbai-sub {
-                font-size: 1rem;
-            }
-            
-            .mumbai-feeling {
-                font-size: 1.2rem;
-            }
-            
-            .landmark-image {
-                width: 200px;
-                height: 120px;
-            }
-            
-            .bus-image {
-                width: 100px;
-                bottom: -20px;
-                right: -30px;
-            }
-            
-            .route-info-section {
-                padding: 40px 0 30px 0;
-            }
-            
-            .route-info-card {
-                padding: 25px 20px;
-                text-align: center;
-                margin: 0 10px;
-            }
-            
-            .route-actions {
-                margin-top: 20px;
-            }
-            
-            .btn-book-route,
-            .btn-view-schedule {
-                width: 100%;
-                max-width: 300px;
-            }
-            
-            .route-icon {
-                margin: 0 auto 20px;
-            }
-            
-            .route-meta {
-                flex-direction: column;
-                align-items: center;
-                gap: 15px;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .pickup-points-section {
-                padding: 60px 0;
-            }
-            
-            .pickup-table-wrapper {
-                margin: 0;
-                border-radius: 15px;
-            }
-            
-            .pickup-point-item {
-                padding: 20px 15px;
-            }
-            
-            .table-header {
-                padding: 15px 20px;
-            }
-            
-            .table-header-col {
-                font-size: 0.8rem;
-                margin-bottom: 10px;
-                text-align: center;
-            }
-            
-            .pickup-point-item .row > div {
-                margin-bottom: 15px;
-                text-align: center;
-            }
-            
-            .time-badge, .area-info, .location-info {
-                justify-content: center;
-            }
-            
-            .btn-view-map {
-                margin: 0 auto;
-            }
-            
-            .cta-title {
-                font-size: 2rem;
-            }
-            
-            .feature-card {
-                margin-bottom: 30px;
-            }
-        }
-
-       @@media (max-width: 576px) {
-            .hero-section {
-                padding: 40px 0;
-            }
-            
-            .pickup-points-section {
-                padding: 50px 0;
-            }
-            
-            .features-section {
-                padding: 50px 0;
-            }
-            
-            .cta-section {
-                padding: 50px 0;
-            }
-            
-            .route-info-section {
-                padding: 30px 0 20px 0;
-            }
-            
-            .route-info-card {
-                margin: 0 5px;
-                padding: 20px 15px;
-            }
-            
-            .pickup-table-wrapper {
-                border-radius: 10px;
-            }
-            
-            .table-header {
-                padding: 10px 15px;
-            }
-            
-            .pickup-point-item {
-                padding: 15px 10px;
-            }
-            
-            .container {
-                padding-left: 15px;
-                padding-right: 15px;
-            }
-        }
-
-        /* Animation Classes */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        @@keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .slide-in-left {
-            opacity: 0;
-            transform: translateX(-50px);
-            animation: slideInLeft 0.8s ease forwards;
-        }
-
-        @@keyframes slideInLeft {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .slide-in-right {
-            opacity: 0;
-            transform: translateX(50px);
-            animation: slideInRight 0.8s ease forwards;
-        }
-
-        @@keyframes slideInRight {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        @@media (max-width: 600px) {
+            .trd-page-section { margin-top: 62px; padding-top: 16px; }
+            .trd-top-toolbar { flex-direction: column; align-items: stretch; }
+            .trd-search-wrap { width: 100%; }
+            .trd-features-grid { grid-template-columns: 1fr; }
+            .trd-title { font-size: 21px !important; }
         }
     </style>
 }
 
-@section Scripts{
+@section Scripts {
     <script>
-        // Smooth scrolling for anchor links
-        document.addEventListener('DOMContentLoaded', function() {
-            // Smooth scrolling for schedule link
-            const scheduleLink = document.querySelector('a[href="#schedule"]');
+        document.addEventListener('DOMContentLoaded', function () {
+            var scheduleLink = document.querySelector('a[href="#schedule"]');
             if (scheduleLink) {
-                scheduleLink.addEventListener('click', function(e) {
+                scheduleLink.addEventListener('click', function (e) {
                     e.preventDefault();
-                    const target = document.querySelector('#schedule');
+                    var target = document.querySelector('#schedule');
                     if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                 });
             }
 
-            // Add animation classes on scroll
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('fade-in');
-                    }
+            var searchInput = document.getElementById('trdPickupSearch');
+            var rows = document.querySelectorAll('.trd-schedule-row');
+            var noMatch = document.getElementById('trdNoMatch');
+            var counter = document.getElementById('trdStopCounter');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    var q = (this.value || '').toLowerCase().trim();
+                    var visible = 0;
+                    rows.forEach(function (row) {
+                        var text = row.getAttribute('data-search') || '';
+                        var show = !q || text.indexOf(q) !== -1;
+                        row.style.display = show ? '' : 'none';
+                        if (show) visible++;
+                    });
+                    if (noMatch) noMatch.style.display = visible === 0 ? 'block' : 'none';
+                    if (counter) counter.textContent = visible + ' Stops Listed';
                 });
-            }, {
-                threshold: 0.1
-            });
-
-            // Observe elements for animations
-            const animationElements = document.querySelectorAll('.pickup-point-item, .feature-card');
-            animationElements.forEach(el => observer.observe(el));
-
-            // Add staggered animation delay to pickup points
-            const pickupPoints = document.querySelectorAll('.pickup-point-item');
-            pickupPoints.forEach((point, index) => {
-                point.style.animationDelay = `${index * 0.1}s`;
-            });
-
-            // Add staggered animation delay to feature cards
-            const featureCards = document.querySelectorAll('.feature-card');
-            featureCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.2}s`;
-            });
-
-            // Map button functionality (placeholder)
-            document.querySelectorAll('.btn-view-map').forEach(btn => {
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    // Placeholder for map functionality
-                    alert('Map functionality would open here');
-                });
-            });
+            }
         });
     </script>
 }

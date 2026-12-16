@@ -1,39 +1,60 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Full width Editorial Navbar Wrapper -->
 <div class="navbar-wrapper editorial-header-wrapper w-100">
-    <!-- Editorial Top Masthead Strip (Warm Ivory) -->
-    <div class="top-bar-header editorial-topbar w-100">
-        <div class="container">
-            <div class="top-bar-content editorial-topbar-inner">
-                <div class="top-bar-item editorial-topbar-item">
-                    <span class="editorial-dot"></span>
-                    <div class="top-bar-text">
-                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">Booking &amp; Enquiry: </span>
-                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">Call: </span>
-                        <a href="tel:@(Model.BusinessProfile?.RegisteredContactNumber ?? "")" class="top-bar-link editorial-tel" style="color: #1a1a1a !important;">@(Model.BusinessProfile?.RegisteredContactNumber ?? "")</a>
-                    </div>
-                </div>
-                <div class="editorial-divider d-none d-md-block"></div>
-                <div class="top-bar-item editorial-topbar-item">
-                    <i class="fas fa-award top-bar-icon"></i>
-                    <div class="top-bar-text" style="color: #1a1a1a !important;">@(string.IsNullOrWhiteSpace(Model.BusinessProfile?.TopBarBadgeText) ? "Trusted by 10K+ Travellers" : Model.BusinessProfile.TopBarBadgeText)</div>
-                </div>
-                <div class="editorial-divider d-none d-md-block"></div>
-                <div class="top-bar-item editorial-topbar-item">
-                    <i class="fas fa-headset top-bar-icon"></i>
-                    <div class="top-bar-text">
-                        @{
-                            var supportText = string.IsNullOrWhiteSpace(Model.BusinessProfile?.TopBarSupportText)
-                                ? "24×7 Concierge Support"
-                                : Model.BusinessProfile.TopBarSupportText;
-                        }
-                        <span class="d-none d-md-inline" style="color: #1a1a1a !important;">@supportText</span>
-                        <span class="d-inline d-md-none" style="color: #1a1a1a !important;">@supportText</span>
-                    </div>
+    @{
+        var topPhone = Model.BusinessProfile?.RegisteredContactNumber;
+        var topBadge = Model.BusinessProfile?.TopBarBadgeText;
+        var topSupport = Model.BusinessProfile?.TopBarSupportText;
+        var hasPhone = !string.IsNullOrWhiteSpace(topPhone);
+        var hasBadge = !string.IsNullOrWhiteSpace(topBadge);
+        var hasSupport = !string.IsNullOrWhiteSpace(topSupport);
+    }
+    @if (hasBadge || hasSupport)
+    {
+        <!-- Editorial Top Masthead Strip (Warm Ivory) -->
+        <div class="top-bar-header editorial-topbar w-100">
+            <div class="container">
+                <div class="top-bar-content editorial-topbar-inner">
+                    @if (hasPhone)
+                    {
+                        <div class="top-bar-item editorial-topbar-item">
+                            <span class="editorial-dot"></span>
+                            <div class="top-bar-text">
+                                <span class="d-none d-md-inline" style="color: #1a1a1a !important;">Booking &amp; Enquiry: </span>
+                                <span class="d-inline d-md-none" style="color: #1a1a1a !important;">Call: </span>
+                                <a href="tel:@topPhone" class="top-bar-link editorial-tel" style="color: #1a1a1a !important;">@topPhone</a>
+                            </div>
+                        </div>
+                    }
+                    @if (hasPhone && hasBadge)
+                    {
+                        <div class="editorial-divider d-none d-md-block"></div>
+                    }
+                    @if (hasBadge)
+                    {
+                        <div class="top-bar-item editorial-topbar-item">
+                            <i class="fas fa-award top-bar-icon"></i>
+                            <div class="top-bar-text" style="color: #1a1a1a !important;">@topBadge</div>
+                        </div>
+                    }
+                    @if ((hasPhone || hasBadge) && hasSupport)
+                    {
+                        <div class="editorial-divider d-none d-md-block"></div>
+                    }
+                    @if (hasSupport)
+                    {
+                        <div class="top-bar-item editorial-topbar-item">
+                            <i class="fas fa-headset top-bar-icon"></i>
+                            <div class="top-bar-text">
+                                <span class="d-none d-md-inline" style="color: #1a1a1a !important;">@topSupport</span>
+                                <span class="d-inline d-md-none" style="color: #1a1a1a !important;">@topSupport</span>
+                            </div>
+                        </div>
+                    }
                 </div>
             </div>
         </div>
-    </div>
+    }
 
     <!-- Editorial Main Navigation (Crisp White Masthead + Pill CTA) -->
     <div class="editorial-nav-band w-100">
@@ -103,7 +124,7 @@
                 <!-- Editorial Right CTA -->
                 <div class="d-none d-lg-flex align-items-center ms-3">
                     <a asp-controller="BookNow" asp-action="Index" class="editorial-cta-btn">
-                        Book Tour <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
+                        Book Now <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
                     </a>
                 </div>
             </nav>
@@ -255,7 +276,7 @@
     .editorial-cta-btn {
         display: inline-flex;
         align-items: center;
-        background: #141414 !important;
+        background: #f26522 !important;
         color: #ffffff !important;
         font-size: 12px;
         font-weight: 700;
@@ -269,7 +290,7 @@
     }
 
     .editorial-cta-btn:hover {
-        background: #d97706 !important;
+        background: #d94f00 !important;
         color: #ffffff !important;
         text-decoration: none;
         transform: translateY(-1px);

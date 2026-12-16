@@ -182,15 +182,22 @@ namespace FossTech.Controllers
                 return NotFound("Pickup point not found.");
             }
 
-            var baseBusPrice = isAcBus ? 300.0 : 250.0;
-            var pickupPointPrice = (selectedPickupPoint.PickupPoint != null && selectedPickupPoint.PickupPoint.AcPrice > 400)
-                ? (isAcBus ? selectedPickupPoint.PickupPoint.AcPrice : selectedPickupPoint.PickupPoint.NonAcPrice)
-                : baseBusPrice;
+            var acPrice = (selectedPickupPoint.PickupPoint != null && selectedPickupPoint.PickupPoint.AcPrice > 0)
+                ? selectedPickupPoint.PickupPoint.AcPrice
+                : 300.0;
+            var nonAcPrice = (selectedPickupPoint.PickupPoint != null && selectedPickupPoint.PickupPoint.NonAcPrice > 0)
+                ? selectedPickupPoint.PickupPoint.NonAcPrice
+                : 250.0;
+            var pickupPointPrice = isAcBus ? acPrice : nonAcPrice;
 
             double mealPrice = 0;
-            if (lunchId.HasValue && lunchId.Value > 0 && lunchId.Value != 5)
+            if (lunchId.HasValue && lunchId.Value > 0)
             {
-                mealPrice = 200;
+                var meal = await _context.Meals.FindAsync(lunchId.Value);
+                if (meal != null)
+                {
+                    mealPrice = meal.Price;
+                }
             }
 
             var newTotalPrice = (pickupPointPrice + mealPrice) * numberOfPassengers;
@@ -198,6 +205,8 @@ namespace FossTech.Controllers
             var priceBreakdown = new
             {
                 pickupPointPrice,
+                acPrice,
+                nonAcPrice,
                 mealPrice,
                 totalPrice = newTotalPrice
             };
