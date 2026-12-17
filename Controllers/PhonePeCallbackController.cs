@@ -121,8 +121,8 @@ namespace FossTech.Controllers
                 htmlContent = $@"
                 <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;'>
                     <div style='background: #01726a; color: #fff; padding: 18px; text-align: center; border-radius: 6px;'>
-                        <a href='https://md.techuzon.com' target='_blank' style='text-decoration: none;'>
-                            <img src='https://md.techuzon.com/img/Logos/3969adf5-c014-444d-9fc7-98bfaf42d003.png' alt='CHALO MUMBAI DARSHAN' style='max-height: 55px; background: #ffffff; padding: 6px 14px; border-radius: 6px; display: inline-block; margin-bottom: 10px; border: 0;' />
+                        <a href='https://krishnamumbaidarshan.com' target='_blank' style='text-decoration: none;'>
+                            <img src='https://krishnamumbaidarshan.com/img/Logos/3969adf5-c014-444d-9fc7-98bfaf42d003.png' alt='CHALO MUMBAI DARSHAN' style='max-height: 55px; background: #ffffff; padding: 6px 14px; border-radius: 6px; display: inline-block; margin-bottom: 10px; border: 0;' />
                         </a>
                         <h2 style='margin: 0; color: #ffffff; font-size: 22px;'>Booking Confirmation - CHALO MUMBAI</h2>
                     </div>
@@ -142,8 +142,8 @@ namespace FossTech.Controllers
                         <tr style='background: #f8fafc;'><td style='padding: 8px; font-weight: bold;'>Pickup Location:</td><td style='padding: 8px;'>{order.Location} - {order.Area}</td></tr>
                     </table>
                     <p style='margin-top: 20px;'>Please arrive at the pickup point 15 minutes before the reporting time.</p>
-                    <p>If you have any questions, contact us at <a href='mailto:info@md.techuzon.com' style='color: #01726a; font-weight: bold;'>info@md.techuzon.com</a> or call <a href='tel:+918850680916' style='color: #01726a; font-weight: bold; text-decoration: none;'>+91 88506 80916</a>.</p>
-                    <p>Safe travels and happy sightseeing!<br /><strong>Team CHALO MUMBAI DARSHAN</strong><br /><a href='https://md.techuzon.com' style='color: #01726a; font-weight: bold;'>md.techuzon.com</a><br /><span style='color: #64748b;'>Helpline: <a href='tel:+918850680916' style='color: #01726a; font-weight: bold; text-decoration: none;'>+91 88506 80916</a></span></p>
+                    <p>If you have any questions, contact us at <a href='mailto:info@krishnamumbaidarshan.com' style='color: #01726a; font-weight: bold;'>info@krishnamumbaidarshan.com</a> or call <a href='tel:+918850680916' style='color: #01726a; font-weight: bold; text-decoration: none;'>+91 88506 80916</a>.</p>
+                    <p>Safe travels and happy sightseeing!<br /><strong>Team CHALO MUMBAI DARSHAN</strong><br /><a href='https://krishnamumbaidarshan.com' style='color: #01726a; font-weight: bold;'>krishnamumbaidarshan.com</a><br /><span style='color: #64748b;'>Helpline: <a href='tel:+918850680916' style='color: #01726a; font-weight: bold; text-decoration: none;'>+91 88506 80916</a></span></p>
                 </div>";
             }
 
@@ -157,7 +157,7 @@ namespace FossTech.Controllers
                 ReplyToAddress = new EmailService.EmailAddress
                 {
                     Name = _emailConfiguration.Name ?? "Chalo Mumbai Darshan",
-                    Address = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail) ? _emailConfiguration.OrderEmail : "info@md.techuzon.com"
+                    Address = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail) ? _emailConfiguration.OrderEmail : "info@krishnamumbaidarshan.com"
                 },
                 ToAddress = new EmailService.EmailAddress
                 {
@@ -175,7 +175,7 @@ namespace FossTech.Controllers
         {
             string adminEmail = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail)
                 ? _emailConfiguration.OrderEmail
-                : "info@md.techuzon.com";
+                : "info@krishnamumbaidarshan.com";
 
             string htmlContent = null;
             try
@@ -196,7 +196,7 @@ namespace FossTech.Controllers
                         <p style='margin: 5px 0 0;'>New Booking Confirmed #{order.Id}</p>
                     </div>
                     <p style='margin-top: 15px;'><strong>Dear Admin,</strong></p>
-                    <p>A new booking has been successfully confirmed on <strong>md.techuzon.com – Deva Tours and Travels</strong>.</p>
+                    <p>A new booking has been successfully confirmed on <strong>krishnamumbaidarshan.com – Deva Tours and Travels</strong>.</p>
                     
                     <h3 style='color: #d32f2f; border-bottom: 2px solid #fee2e2; padding-bottom: 5px; margin-top: 15px;'>BOOKING SUMMARY</h3>
                     <table style='width: 100%; border-collapse: collapse; font-size: 14px;'>
@@ -231,13 +231,13 @@ namespace FossTech.Controllers
                         <strong>TICKET ATTACHMENT</strong><br />
                         The confirmed booking ticket is attached to this email in PDF format.<br />
                         Please verify the booking details and ensure that the necessary travel arrangements are completed.<br />
-                        <em>This is an automated booking notification from md.techuzon.com.</em>
+                        <em>This is an automated booking notification from krishnamumbaidarshan.com.</em>
                     </div>
 
                     <p style='margin-top: 20px; font-size: 13px; text-align: center; color: #64748b;'>
                         Regards,<br />
                         <strong>Deva Tours and Travels - Chalo Mumbai Darshan</strong><br />
-                        Website: md.techuzon.com
+                        Website: krishnamumbaidarshan.com
                     </p>
                 </div>";
             }

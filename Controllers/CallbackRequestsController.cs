@@ -32,7 +32,7 @@ namespace FossTech.Controllers
 
                 string adminEmail = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail)
                     ? _emailConfiguration.OrderEmail
-                    : "info@md.techuzon.com";
+                    : "info@krishnamumbaidarshan.com";
 
                 try
                 {

@@ -20,8 +20,8 @@ namespace FossTech.Areas.FossTech.Controllers
 
         public IActionResult Now()
         {
-            string backupFilePath = "C:\\backup\\md.techuzon.com.bak";
-            string databaseName = "md.techuzon.com";
+            string backupFilePath = "C:\\backup\\krishnamumbaidarshan.com.bak";
+            string databaseName = "krishnamumbaidarshan.com";
 
             try
             {

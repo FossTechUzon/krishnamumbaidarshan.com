@@ -130,7 +130,7 @@ namespace FossTech.Helpers
             // Explicit project root fallback
             try
             {
-                string dir3 = @"c:\FOSSTECH\md.techuzon.com\Logs";
+                string dir3 = @"c:\FOSSTECH\krishnamumbaidarshan.com\Logs";
                 if (System.IO.Directory.Exists(dir3))
                 {
                     System.IO.File.AppendAllText(System.IO.Path.Combine(dir3, "EmailLog.txt"), entry);

@@ -66,7 +66,7 @@ namespace FossTech.Services
                     message = "Payment message used for collect requests",
                     merchantUrls = new
                     {
-                        redirectUrl = $"https://md.techuzon.com/booknow/thankyou/{orderId}"
+                        redirectUrl = $"https://krishnamumbaidarshan.com/booknow/thankyou/{orderId}"
                     }
                 }
             };

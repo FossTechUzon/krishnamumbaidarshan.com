@@ -39,7 +39,7 @@ namespace FossTech.Controllers
                 await _context.SaveChangesAsync();
                 string adminEmail = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail)
                     ? _emailConfiguration.OrderEmail
-                    : "info@md.techuzon.com";
+                    : "info@krishnamumbaidarshan.com";
 
                 try
                 {
@@ -91,7 +91,7 @@ namespace FossTech.Controllers
                 await _context.SaveChangesAsync();
                 string adminEmail = !string.IsNullOrEmpty(_emailConfiguration?.OrderEmail)
                     ? _emailConfiguration.OrderEmail
-                    : "info@md.techuzon.com";
+                    : "info@krishnamumbaidarshan.com";
 
                 try
                 {

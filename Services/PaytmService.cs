@@ -48,7 +48,7 @@ namespace FossTech.Services
                 }
                 if (string.IsNullOrWhiteSpace(cbUrl) || cbUrl.Contains("localhost", StringComparison.OrdinalIgnoreCase))
                 {
-                    cbUrl = "https://md.techuzon.com/PaytmCallback";
+                    cbUrl = "https://krishnamumbaidarshan.com/PaytmCallback";
                 }
 
                 var userInfo = new Dictionary<string, string>
