@@ -35,14 +35,19 @@
                                 <a href="tel:@Model.BusinessProfile.AlternateContactNumber">@Model.BusinessProfile.AlternateContactNumber (Alt)</a>
                             </div>
                         }
-                        <div class="md-fc-item">
-                            <i class="fas fa-clock md-fc-icon"></i>
-                            <div style="color: #e2e8f0;">Operating Daily: 06:00 AM - 10:30 PM</div>
-                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.TopBarSupportText))
+                        {
+                            <div class="md-fc-item">
+                                <i class="fas fa-clock md-fc-icon"></i>
+                                <div style="color: #e2e8f0;">@Model.BusinessProfile.TopBarSupportText</div>
+                            </div>
+                        }
                     </div>
 
                     @{
-                        var waRaw = Model.BusinessProfile?.RegisteredContactNumber;
+                        var waRaw = !string.IsNullOrWhiteSpace(Model.BusinessProfile?.WhatsAppForBusinessNumber)
+                            ? Model.BusinessProfile.WhatsAppForBusinessNumber
+                            : Model.BusinessProfile?.RegisteredContactNumber;
                         var waDigits = string.IsNullOrWhiteSpace(waRaw)
                             ? ""
                             : new string(waRaw.Where(char.IsDigit).ToArray());
@@ -129,7 +134,18 @@
         <div class="container">
             <div class="md-bottom-flex">
                 <div class="md-copyright">
-                    &copy; 2026 <span class="md-copy-brand">Mumbai Holidays Tours and Travels.</span> All rights reserved.
+                    @if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.Copyright))
+                    {
+                        @Model.BusinessProfile.Copyright
+                    }
+                    else if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.BusinessName))
+                    {
+                        <text>&copy; @DateTime.Now.Year <span class="md-copy-brand">@Model.BusinessProfile.BusinessName</span> All rights reserved.</text>
+                    }
+                    else
+                    {
+                        <text>&copy; @DateTime.Now.Year All rights reserved.</text>
+                    }
                 </div>
                 <div class="md-policy-links">
                     <a href="/Home/Privacy">Privacy Policy</a>

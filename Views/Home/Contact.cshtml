@@ -1,124 +1,743 @@
 @model FossTech.ViewModels.ContactViewModel
+@inject FossTech.Data.ApplicationDbContext _db
 @{
-    ViewData["Title"] = "Connect with Us - CHALO MUMBAI ";
+    var bp = Model.BusinessProfile ?? _db.BusinessProfile.FirstOrDefault();
+    var siteBrand = !string.IsNullOrWhiteSpace(bp?.BusinessName)
+        ? bp.BusinessName
+        : (!string.IsNullOrWhiteSpace(bp?.Title) ? bp.Title : "Contact Us");
+    ViewData["Title"] = $"Connect with Us - {siteBrand}";
+
+    var supportPill = !string.IsNullOrWhiteSpace(bp?.TopBarBadgeText)
+        ? bp.TopBarBadgeText
+        : bp?.TopBarSupportText;
+    var headerSubtext = !string.IsNullOrWhiteSpace(bp?.Title) && !string.Equals(bp.Title.Trim(), siteBrand.Trim(), System.StringComparison.OrdinalIgnoreCase)
+        ? bp.Title
+        : bp?.TopBarSupportText;
+
+    // Collect all dynamic phone numbers cleanly without duplicates
+    var rawPhones = new[]
+    {
+        bp?.RegisteredContactNumber,
+        Model._contact?.Phone,
+        bp?.AlternateContactNumber,
+        Model._contact?.AlternetPhone,
+        bp?.DisplayContact1,
+        bp?.DisplayContact2,
+        bp?.DisplayContact3
+    };
+    var phoneList = new System.Collections.Generic.List<string>();
+    var seenDigits = new System.Collections.Generic.HashSet<string>();
+    foreach (var ph in rawPhones)
+    {
+        if (string.IsNullOrWhiteSpace(ph)) continue;
+        var clean = ph.Trim();
+        var digits = new string(clean.Where(char.IsDigit).ToArray());
+        var key = digits.Length >= 10 ? digits.Substring(digits.Length - 10) : clean.ToLower();
+        if (!string.IsNullOrEmpty(key) && seenDigits.Add(key))
+        {
+            phoneList.Add(clean);
+        }
+    }
+
+    // Collect dynamic emails without duplicates
+    var emailList = new System.Collections.Generic.List<string>();
+    foreach (var em in new[] { bp?.EmailAddress, Model._contact?.Email })
+    {
+        if (string.IsNullOrWhiteSpace(em)) continue;
+        var trimmed = em.Trim();
+        if (!emailList.Any(x => string.Equals(x, trimmed, System.StringComparison.OrdinalIgnoreCase)))
+        {
+            emailList.Add(trimmed);
+        }
+    }
+
+    // Collect all dynamic addresses (MultipleAddresses + Contact fallback)
+    var addresses = _db.MultipleAddresses
+        .OrderBy(a => a.SortOrder)
+        .Where(a => !string.IsNullOrWhiteSpace(a.Address))
+        .ToList();
+    if (!addresses.Any() && Model.MulAdd != null && !string.IsNullOrWhiteSpace(Model.MulAdd.Address))
+    {
+        addresses.Add(Model.MulAdd);
+    }
+    var contactFallbackAddress = string.Join(", ", new[]
+    {
+        Model._contact?.StreetAddress,
+        Model._contact?.city,
+        Model._contact?.State,
+        Model._contact?.Zipcode,
+        Model._contact?.Country
+    }.Where(s => !string.IsNullOrWhiteSpace(s)));
+
+    var waRaw = !string.IsNullOrWhiteSpace(bp?.WhatsAppForBusinessNumber)
+        ? bp.WhatsAppForBusinessNumber
+        : phoneList.FirstOrDefault();
+    var waDigits = !string.IsNullOrWhiteSpace(waRaw)
+        ? new string(waRaw.Where(char.IsDigit).ToArray())
+        : "";
+    if (waDigits.Length == 10)
+    {
+        waDigits = "91" + waDigits;
+    }
+
+    var otherSite = bp?.OtherWebsite?.Trim();
+    var otherSiteHref = !string.IsNullOrWhiteSpace(otherSite)
+        ? (otherSite.StartsWith("http://", System.StringComparison.OrdinalIgnoreCase) || otherSite.StartsWith("https://", System.StringComparison.OrdinalIgnoreCase)
+            ? otherSite
+            : "https://" + otherSite)
+        : "";
+
+    var fbUrl = bp?.FacebookPageURL;
+    var igUrl = bp?.InstagramPageURL;
+    var twUrl = bp?.TwitterURL;
+    var ytUrl = bp?.YoutubeURL;
+    var liUrl = bp?.LinkedInURL;
+    var hasSocials = !string.IsNullOrWhiteSpace(fbUrl)
+        || !string.IsNullOrWhiteSpace(igUrl)
+        || !string.IsNullOrWhiteSpace(twUrl)
+        || !string.IsNullOrWhiteSpace(ytUrl)
+        || !string.IsNullOrWhiteSpace(liUrl);
 }
 
+<style>
+    .cnt-page-section {
+        margin-top: 76px;
+        padding: 22px 0 65px;
+        background:
+            radial-gradient(circle at 12% 14%, rgba(242, 101, 34, 0.06) 0%, transparent 42%),
+            radial-gradient(circle at 88% 84%, rgba(11, 36, 71, 0.06) 0%, transparent 42%),
+            #f8fafc;
+        min-height: calc(100vh - 76px);
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    /* Flat Top Toolbar */
+    .cnt-top-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #e6dfd3;
+    }
+    .cnt-breadcrumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+    }
+    .cnt-breadcrumb a {
+        color: #0b2447;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .cnt-breadcrumb a:hover { color: #f26522; }
+    .cnt-sep { color: #94a3b8; font-size: 11px; }
+    .cnt-current { color: #f26522; }
 
-<div class="Wirthcarm" style="width: 100%; margin-top:80px; text-align: center; background: #f8f9fa; padding: 0px; border-radius: 10px;">
-    <img src="~/images/contactBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-</div>
+    /* Left Boarding-Pass Contact Card */
+    .cnt-pass-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(11, 36, 71, 0.09);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .cnt-pass-head {
+        background: linear-gradient(135deg, #0b2447 0%, #163b6d 100%);
+        padding: 22px 24px 20px;
+        color: #ffffff;
+    }
+    .cnt-pass-head-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    .cnt-pass-kicker {
+        font-family: 'Outfit', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #ffbd30 !important;
+    }
+    .cnt-pass-pill {
+        background: rgba(242, 101, 34, 0.22);
+        border: 1px solid rgba(242, 101, 34, 0.55);
+        color: #ffffff !important;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+    .cnt-pass-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin: 0 0 6px 0 !important;
+        padding: 0 !important;
+        line-height: 1.25 !important;
+    }
+    .cnt-pass-sub {
+        font-family: 'Outfit', sans-serif;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85) !important;
+        margin: 0;
+        line-height: 1.5;
+    }
 
-<div class="contact-section">
-    <div class="container contact-container">
-        <div class="row g-5">
-            <div class="col-lg-5" data-aos="fade-right">
-                <div class="contact-info-card"> 
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+    /* Perforated Divider */
+    .cnt-pass-divider {
+        position: relative;
+        height: 18px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+    }
+    .cnt-pass-divider::before,
+    .cnt-pass-divider::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #f8fafc;
+        border: 1px solid #e6dfd3;
+        transform: translateY(-50%);
+    }
+    .cnt-pass-divider::before { left: -10px; }
+    .cnt-pass-divider::after { right: -10px; }
+    .cnt-pass-dashed {
+        width: 100%;
+        border-top: 1.5px dashed #e2d8c8;
+    }
+
+    .cnt-pass-body {
+        padding: 8px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+        gap: 14px;
+    }
+    .cnt-info-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .cnt-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 13px 14px;
+        background: #faf7f2;
+        border: 1px solid #e6dfd3;
+        border-radius: 12px;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .cnt-info-item:hover {
+        border-color: #f26522;
+    }
+    .cnt-info-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        color: #f26522;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+    .cnt-info-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #64748b;
+        margin-bottom: 3px;
+    }
+    .cnt-info-val {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #0b2447;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+    .cnt-info-val a {
+        color: #0b2447;
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .cnt-info-val a:hover { color: #f26522; }
+    .cnt-alt-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        color: #64748b;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 1px 6px;
+        margin-left: 6px;
+        vertical-align: middle;
+    }
+
+    .cnt-actions-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 6px;
+        border-top: 1px dashed #e6dfd3;
+    }
+    .cnt-wa-btn {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 10px;
+        background: #f0fdf4;
+        border: 1.5px solid #bbf7d0;
+        color: #15803d !important;
+        font-family: 'Outfit', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+    .cnt-wa-btn:hover {
+        background: #16a34a;
+        border-color: #16a34a;
+        color: #ffffff !important;
+    }
+    .cnt-social-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .cnt-social-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #64748b;
+    }
+    .cnt-social-icons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .cnt-social-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #faf7f2;
+        border: 1px solid #e6dfd3;
+        color: #0b2447 !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+    }
+    .cnt-social-link:hover {
+        background: #f26522;
+        border-color: #f26522;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+
+    /* Right Inquiry Form Card */
+    .cnt-form-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 12px 34px rgba(11, 36, 71, 0.06);
+        height: 100%;
+    }
+    .cnt-form-head {
+        padding-bottom: 16px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #f1ede4;
+    }
+    .cnt-form-eyebrow {
+        font-family: 'Outfit', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #f26522;
+        margin-bottom: 6px;
+    }
+    .cnt-form-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        margin: 0 0 6px 0 !important;
+        padding: 0 !important;
+        line-height: 1.25 !important;
+    }
+    .cnt-form-sub {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 13.5px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .cnt-field-group {
+        margin-bottom: 16px;
+    }
+    .cnt-field-label {
+        display: block;
+        font-family: 'Outfit', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0b2447;
+        margin-bottom: 6px;
+    }
+    .cnt-input-control {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #e2e8f0;
+        background: #faf7f2;
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-size: 13.5px;
+        color: #0b2447;
+        outline: none;
+        transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cnt-input-control:focus {
+        border-color: #f26522;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
+    }
+    textarea.cnt-input-control {
+        resize: vertical;
+        min-height: 118px;
+    }
+
+    .cnt-submit-btn {
+        width: 100%;
+        background: linear-gradient(90deg, #f26522 0%, #ea580c 100%);
+        color: #ffffff !important;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 22px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 8px 22px rgba(242, 101, 34, 0.28);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .cnt-submit-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    /* Bottom Map Card */
+    .cnt-map-card {
+        margin-top: 26px;
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(11, 36, 71, 0.06);
+    }
+    .cnt-map-bar {
+        padding: 14px 22px;
+        background: #faf7f2;
+        border-bottom: 1px solid #e6dfd3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    .cnt-map-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .cnt-map-title i { color: #f26522; }
+    .cnt-map-frame {
+        width: 100%;
+        height: 360px;
+        background: #eef2f6;
+    }
+    .cnt-map-frame iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0 !important;
+        display: block;
+    }
+
+    @@media (max-width: 768px) {
+        .cnt-page-section {
+            margin-top: 62px;
+            padding: 16px 0 40px;
+        }
+        .cnt-form-card {
+            padding: 20px 18px;
+        }
+        .cnt-map-frame {
+            height: 280px;
+        }
+    }
+</style>
+
+<section class="cnt-page-section">
+    <div class="container">
+        <!-- Breadcrumb Toolbar -->
+        <div class="cnt-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="cnt-breadcrumb">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="cnt-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="cnt-current">Contact Us</span>
+                </div>
+            </nav>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- Left: Contact Boarding-Pass Card -->
+            <div class="col-lg-5" data-aos="fade-up">
+                <div class="cnt-pass-card">
+                    <div class="cnt-pass-head">
+                        <div class="cnt-pass-head-row">
+                            <span class="cnt-pass-kicker" style="color: #ffbd30 !important;">CONNECT WITH US</span>
+                            @if (!string.IsNullOrWhiteSpace(supportPill))
+                            {
+                                <span class="cnt-pass-pill" style="color: #ffffff !important;">@supportPill</span>
+                            }
                         </div>
-                        <div class="info-content">
-                            <h4>Find Our Office</h4>
-                            <p>@Model.MulAdd.Address</p>
-                        </div>
+                        <h2 class="cnt-pass-title" style="color: #ffffff !important;">
+                            @siteBrand
+                        </h2>
+                        @if (!string.IsNullOrWhiteSpace(headerSubtext))
+                        {
+                            <p class="cnt-pass-sub" style="color: rgba(255, 255, 255, 0.85) !important;">
+                                @headerSubtext
+                            </p>
+                        }
                     </div>
 
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-phone-alt"></i>
+                    <div class="cnt-pass-divider">
+                        <div class="cnt-pass-dashed"></div>
+                    </div>
+
+                    <div class="cnt-pass-body">
+                        <div class="cnt-info-stack">
+                            @if (addresses.Any())
+                            {
+                                foreach (var addr in addresses)
+                                {
+                                    <div class="cnt-info-item">
+                                        <span class="cnt-info-ico"><i class="fas fa-map-marker-alt"></i></span>
+                                        <div>
+                                            <div class="cnt-info-lbl">Office Address</div>
+                                            <div class="cnt-info-val">
+                                                @addr.Address
+                                                @if (!string.IsNullOrWhiteSpace(addr.GoogleMyBusinessLink))
+                                                {
+                                                    <div class="mt-1">
+                                                        <a href="@addr.GoogleMyBusinessLink" target="_blank" rel="noopener" style="color: #f26522; font-size: 12px;">
+                                                            <i class="fas fa-directions me-1"></i> Open in Google Maps
+                                                        </a>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else if (!string.IsNullOrWhiteSpace(contactFallbackAddress))
+                            {
+                                <div class="cnt-info-item">
+                                    <span class="cnt-info-ico"><i class="fas fa-map-marker-alt"></i></span>
+                                    <div>
+                                        <div class="cnt-info-lbl">Office Address</div>
+                                        <div class="cnt-info-val">@contactFallbackAddress</div>
+                                    </div>
+                                </div>
+                            }
+
+                            @if (phoneList.Any())
+                            {
+                                <div class="cnt-info-item">
+                                    <span class="cnt-info-ico"><i class="fas fa-phone-alt"></i></span>
+                                    <div>
+                                        <div class="cnt-info-lbl">Direct Call &amp; Helpline</div>
+                                        <div class="cnt-info-val">
+                                            @for (int i = 0; i < phoneList.Count; i++)
+                                            {
+                                                var ph = phoneList[i];
+                                                <div class="@(i > 0 ? "mt-1" : "")">
+                                                    <a href="tel:@ph">@ph</a>
+                                                    @if (i > 0)
+                                                    {
+                                                        <span class="cnt-alt-badge">Alt</span>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                            @if (emailList.Any())
+                            {
+                                <div class="cnt-info-item">
+                                    <span class="cnt-info-ico"><i class="fas fa-envelope"></i></span>
+                                    <div>
+                                        <div class="cnt-info-lbl">Email Support</div>
+                                        <div class="cnt-info-val">
+                                            @for (int i = 0; i < emailList.Count; i++)
+                                            {
+                                                <div class="@(i > 0 ? "mt-1" : "")">
+                                                    <a href="mailto:@emailList[i]">@emailList[i]</a>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(otherSiteHref))
+                            {
+                                <div class="cnt-info-item">
+                                    <span class="cnt-info-ico"><i class="fas fa-globe"></i></span>
+                                    <div>
+                                        <div class="cnt-info-lbl">Website</div>
+                                        <div class="cnt-info-val">
+                                            <a href="@otherSiteHref" target="_blank" rel="noopener">@otherSite</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
                         </div>
-                        <div class="info-content">
-                            <h4>Direct Call</h4>
-                            @{
-                                var primaryPhone = !string.IsNullOrWhiteSpace(Model.BusinessProfile?.RegisteredContactNumber)
-                                    ? Model.BusinessProfile.RegisteredContactNumber
-                                    : Model._contact?.Phone;
-                                var altContactPhone = !string.IsNullOrWhiteSpace(Model.BusinessProfile?.AlternateContactNumber)
-                                    ? Model.BusinessProfile.AlternateContactNumber
-                                    : (!string.IsNullOrWhiteSpace(Model._contact?.AlternetPhone)
-                                        ? Model._contact.AlternetPhone
-                                        : Model.BusinessProfile?.DisplayContact1);
-                            }
-                            @if (!string.IsNullOrEmpty(primaryPhone))
-                            {
-                                <p class="mb-1"><a href="tel:@primaryPhone" class="text-black">@primaryPhone</a></p>
-                            }
-                            @if (!string.IsNullOrEmpty(altContactPhone))
-                            {
-                                <p class="mb-0">
-                                    <a href="tel:@altContactPhone" class="text-black">
-                                        <i class="fas fa-mobile-alt me-1 text-muted"></i> @altContactPhone <span class="badge bg-light text-dark border ms-1" style="font-size: 11px;">Alt</span>
+
+                        @if (!string.IsNullOrWhiteSpace(waDigits) || hasSocials)
+                        {
+                            <div class="cnt-actions-bottom">
+                                @if (!string.IsNullOrWhiteSpace(waDigits))
+                                {
+                                    <a href="https://wa.me/@waDigits" target="_blank" rel="noopener" class="cnt-wa-btn">
+                                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
                                     </a>
-                                </p>
-                            }
-                        </div>
-                    </div>
+                                }
 
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-envelope-open-text"></i>
-                        </div>
-                        <div class="info-content">
-                            <h4>Send an Email</h4>
-                            <p><a href="mailto:@Model.BusinessProfile.EmailAddress" class="text-black">@Model.BusinessProfile.EmailAddress</a></p>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 60px;">
-                        <h4 style="font-family: 'Montserrat', sans-serif !important; font-size: 1.40rem; font-weight: 700; margin-bottom: 20px;">Social Connect</h4>
-                        <div class="d-flex gap-3">
-                            <a href="#" class="info-icon" style="width: 45px; height: 45px; font-size: 1.1rem; margin: 0;"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="info-icon" style="width: 45px; height: 45px; font-size: 1.1rem; margin: 0;"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="info-icon" style="width: 45px; height: 45px; font-size: 1.1rem; margin: 0;"><i class="fab fa-twitter"></i></a>
-                        </div>
+                                @if (hasSocials)
+                                {
+                                    <div class="cnt-social-row">
+                                        <span class="cnt-social-label">Follow Us</span>
+                                        <div class="cnt-social-icons">
+                                            @if (!string.IsNullOrWhiteSpace(fbUrl))
+                                            {
+                                                <a href="@fbUrl" target="_blank" rel="noopener" class="cnt-social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(igUrl))
+                                            {
+                                                <a href="@igUrl" target="_blank" rel="noopener" class="cnt-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(twUrl))
+                                            {
+                                                <a href="@twUrl" target="_blank" rel="noopener" class="cnt-social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(ytUrl))
+                                            {
+                                                <a href="@ytUrl" target="_blank" rel="noopener" class="cnt-social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(liUrl))
+                                            {
+                                                <a href="@liUrl" target="_blank" rel="noopener" class="cnt-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
-                <div class="creative-form-card">
-                    <div class="form-header">
-                        <h3>Inquiry Message</h3>
-                        <p>Have a question or custom travel request? Fill out the form and we'll reply shortly.</p>
+            <!-- Right: Inquiry Message Form -->
+            <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+                <div class="cnt-form-card">
+                    <div class="cnt-form-head">
+                        <div class="cnt-form-eyebrow"><i class="fas fa-paper-plane me-1"></i> SEND AN INQUIRY</div>
+                        <h3 class="cnt-form-title">Drop Us a Message</h3>
+                        <p class="cnt-form-sub">Have a question about routes, timings, or group bookings? Fill in your details and we will respond promptly.</p>
                     </div>
 
-                    <form asp-controller="Home" asp-action="Contact">
+                    <form asp-controller="Home" asp-action="Contact" method="post">
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="custom-input-group">
-                                    <input asp-for="Name" class="custom-input" placeholder="Enter Your Name">
-                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                <div class="cnt-field-group">
+                                    <label asp-for="Name" class="cnt-field-label">Full Name</label>
+                                    <input asp-for="Name" class="cnt-input-control" placeholder="Enter your full name" />
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="custom-input-group">
-                                    <input asp-for="Email" class="custom-input" placeholder="Email Address">
-                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                <div class="cnt-field-group">
+                                    <label asp-for="Email" class="cnt-field-label">Email Address</label>
+                                    <input asp-for="Email" class="cnt-input-control" placeholder="you@example.com" />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="custom-input-group">
-                                    <input asp-for="PhoneNumber" class="custom-input" placeholder="Phone Number">
-                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                <div class="cnt-field-group">
+                                    <label asp-for="PhoneNumber" class="cnt-field-label">Phone Number (10 digits)</label>
+                                    <input asp-for="PhoneNumber" class="cnt-input-control" maxlength="10" placeholder="10-digit mobile number" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="custom-input-group">
-                                    <input asp-for="Company" class="custom-input" placeholder="Subject / Company">
-                                    <span asp-validation-for="Company" class="text-danger"></span>
+                                <div class="cnt-field-group">
+                                    <label asp-for="Company" class="cnt-field-label">Subject / Group Name</label>
+                                    <input asp-for="Company" class="cnt-input-control" placeholder="Tour inquiry / Group size" />
+                                    <span asp-validation-for="Company" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="custom-input-group">
-                                    <textarea asp-for="Message" class="custom-input" rows="5" placeholder="How can we help you?"></textarea>
-                                    <span asp-validation-for="Message" class="text-danger"></span>
+                                <div class="cnt-field-group">
+                                    <label asp-for="Message" class="cnt-field-label">Your Message</label>
+                                    <textarea asp-for="Message" class="cnt-input-control" rows="4" placeholder="Tell us your preferred date, pickup point, or question..."></textarea>
+                                    <span asp-validation-for="Message" class="text-danger small"></span>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <button type="submit" class="submit-btn-premium">
-                                    Send Message <i class="fas fa-paper-plane ms-2"></i>
+                                <button type="submit" class="cnt-submit-btn">
+                                    Send Message <i class="fas fa-paper-plane"></i>
                                 </button>
                             </div>
                         </div>
@@ -127,11 +746,21 @@
             </div>
         </div>
 
-        <div class="map-section" data-aos="zoom-in" data-aos-delay="400">
-            @Html.Raw(Model.BusinessProfile?.Iframe)
-        </div>
+        @if (!string.IsNullOrWhiteSpace(bp?.Iframe))
+        {
+            <div class="cnt-map-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="cnt-map-bar">
+                    <h4 class="cnt-map-title">
+                        <i class="fas fa-map-marked-alt"></i> Find Us on Map
+                    </h4>
+                </div>
+                <div class="cnt-map-frame">
+                    @Html.Raw(bp.Iframe)
+                </div>
+            </div>
+        }
     </div>
-</div>
+</section>
 
 @section Scripts {
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -140,14 +769,13 @@
         $(document).ready(function () {
             if (typeof AOS !== 'undefined') {
                 AOS.init({
-                    duration: 1000,
+                    duration: 800,
                     once: true,
-                    offset: 50
+                    offset: 40
                 });
             }
 
-            // Ensure iframe is responsive
-            $('.map-section iframe').css({
+            $('.cnt-map-frame iframe').css({
                 'width': '100%',
                 'height': '100%',
                 'border': '0'
@@ -155,259 +783,3 @@
         });
     </script>
 }
-
-<style>
-    /* Contact Page Design System */
-    :root {
-        --primary-blue: var(--theme-primary, #09425A);
-        --accent-gold: var(--theme-primary, #C5A059);
-        --bg-soft: var(--theme-page-bg, #F4F7F6);
-        --text-dark: var(--theme-page-text, #1A1A1A);
-        --text-muted: var(--theme-page-text, #636E72);
-        --white: #FFFFFF;
-        --glass-bg: rgba(255, 255, 255, 0.9);
-    }
-
-
-    .contact-hero {
-        position: relative;
-        background: linear-gradient(rgba(9, 66, 90, 0.75), rgba(9, 66, 90, 0.6)), url('/images/slide02.jpg');
-        background-size: cover;
-        background-position: center;
-        padding: 90px 0 40px;
-        color: var(--white);
-        text-align: center;
-    }
-
-    .breadcrumb-minimal {
-        background: rgba(255, 255, 255, 0.13);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 20px;
-        border-radius: 30px;
-        margin-bottom: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        font-size: 0.83rem;
-        font-weight: 500;
-    }
-
-    .breadcrumb-minimal a {
-        color: rgba(255,255,255,0.85);
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s;
-    }
-    .breadcrumb-minimal a:hover { color: #ffbd30; }
-    .breadcrumb-minimal .bc-sep {
-        color: rgba(255,255,255,0.45);
-        font-size: 0.62rem;
-    }
-    .breadcrumb-minimal .bc-current {
-        color: #ffffff;
-        font-weight: 700;
-    }
-
-    .contact-hero h1 {
-        font-size: 2.8rem;
-        font-weight: 800;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
-    }
-
-    .contact-hero p {
-        font-size: 1.15rem;
-        opacity: 0.95;
-        max-width: 620px;
-        margin: 0 auto;
-        font-weight: 400;
-    }
-
-    .contact-section {
-        background: var(--bg-soft);
-        position: relative;
-        overflow: hidden;
-        margin-top:20px;
-    }
-
-    /* Decorative element */
-    .contact-section::before {
-        content: '';
-        position: absolute;
-        bottom: -150px;
-        left: -150px;
-        width: 400px;
-        height: 400px;
-        background: rgba(9, 66, 90, 0.03);
-        border-radius: 50%;
-        z-index: 0;
-    }
-
-    .contact-container {
-        position: relative;
-        z-index: 1;
-    }
-
-    .contact-info-card {
-        /* background: var(--primary-blue); */
-        color: var(--white);
-        padding: 60px;
-        border-radius: 30px;
-        box-shadow: 0 30px 60px rgba(9, 66, 90, 0.2);
-        height: 100%;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .contact-info-card::after {
-        content: '';
-        position: absolute;
-        top: -50px;
-        right: -50px;
-        width: 150px;
-        height: 150px;
-        background: rgba(197, 160, 89, 0.1);
-        border-radius: 50%;
-    }
-
-    .info-item {
-        margin-bottom: 40px;
-        display: flex;
-        align-items: flex-start;
-    }
-
-    .info-icon {
-        width: 60px;
-        height: 60px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        color: var(--accent-gold);
-        margin-right: 25px;
-        flex-shrink: 0;
-        transition: all 0.3s;
-    }
-
-    .info-item:hover .info-icon {
-        background: var(--accent-gold);
-        color: var(--primary-blue);
-        transform: scale(1.1);
-    }
-
-    .info-content h4 {
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 1.4rem;
-        font-weight: 700;
-        margin-bottom: 8px;
-        letter-spacing: 0.5px;
-    }
-
-    .info-content p, .info-content a {
-        font-size: 1.15rem;
-        /* color: rgba(255, 255, 255, 0.95); */
-        line-height: 1.6;
-        text-decoration: none !important;
-    }
-
-    .creative-form-card {
-        background: var(--white);
-        padding: 60px;
-        border-radius: 30px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
-        height: 100%;
-        border: 1px solid rgba(0,0,0,0.02);
-    }
-
-    .form-header {
-        margin-bottom: 40px;
-    }
-
-    .form-header h3 {
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 2.2rem;
-        color: var(--primary-blue);
-        font-weight: 800;
-        margin-bottom: 10px;
-    }
-
-    .form-header p {
-        color: #556270;
-        font-size: 1.15rem;
-    }
-
-    .custom-input-group {
-        position: relative;
-        margin-bottom: 30px;
-    }
-
-    .custom-input {
-        width: 100%;
-        padding: 15px 20px;
-        background: #f9f9f9;
-        border: 2px solid #e2e8f0;
-        border-radius: 12px;
-        font-size: 1.15rem;
-        color: var(--text-dark);
-        font-family: 'Montserrat', sans-serif !important;
-        font-weight: 500;
-        transition: all 0.3s;
-        outline: none;
-    }
-
-    .custom-input:focus {
-        background: #fff;
-        border-color: var(--primary-blue);
-        box-shadow: 0 10px 20px rgba(9, 66, 90, 0.05);
-    }
-
-    .submit-btn-premium {
-        width: 100%;
-        padding: 18px;
-        background: var(--primary-blue);
-        color: #fff;
-        border: none;
-        border-radius: 15px;
-        font-size: 1.1rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        cursor: pointer;
-        transition: all 0.3s;
-        box-shadow: 0 15px 30px rgba(9, 66, 90, 0.2);
-    }
-
-    .submit-btn-premium:hover {
-        background: var(--accent-gold);
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(197, 160, 89, 0.3);
-    }
-
-    /* Map Styling */
-    .map-section {
-        margin-top: 80px;
-        border-radius: 30px;
-        overflow: hidden;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-        height: 450px;
-        position: relative;
-    }
-
-    .map-section iframe {
-        width: 100%;
-        height: 100%;
-        border: 0;
-        filter: grayscale(0.2) contrast(1.1);
-    }
-
-    @@media (max-width: 768px) {
-        .contact-hero h1 { font-size: 1.9rem; }
-        .contact-hero p { font-size: 0.92rem; }
-        .contact-info-card, .creative-form-card { padding: 0px 0px; }
-        .info-content h4 { font-size: 1.2rem; }
-    }
-</style>

@@ -1,14 +1,165 @@
 ﻿@model FossTech.Models.BusinessProfile
 
-    <!--Start Sticky Icon--> 
-<div class="sticky-icon">
-     @if (@Model.InstagramPageURL != null) {
-    <a href="@Model.InstagramPageURL" class="Instagram"><i class="fab fa-instagram"></i> Instagram </a>
-    } @if (@Model.FacebookPageURL != null) {
-    <a href="@Model.FacebookPageURL" class="Facebook"><i class="fab fa-facebook-f"> </i> Facebook </a>
-    } @if (@Model.TwitterURL != null) {
-    <a href="@Model.TwitterURL" class="Twitter"><i class="fab fa-twitter"> </i> Twitter </a>
-    } @if (@Model.LinkedInURL != null) {
-    <a href="@Model.LinkedInURL" class="Facebook"><i style="color:#2C80D3 !important;" class="fab fa-linkedin-in"> </i> Linkedin </a> 
-    }   
- </div>
+@{
+    string NormalizeUrl(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var val = raw.Trim();
+        if (val.StartsWith("http://", System.StringComparison.OrdinalIgnoreCase) ||
+            val.StartsWith("https://", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return val;
+        }
+        return "https://" + val;
+    }
+
+    var fbUrl = NormalizeUrl(Model?.FacebookPageURL);
+    var igUrl = NormalizeUrl(Model?.InstagramPageURL);
+    var twUrl = NormalizeUrl(Model?.TwitterURL);
+    var ytUrl = NormalizeUrl(Model?.YoutubeURL);
+    var liUrl = NormalizeUrl(Model?.LinkedInURL);
+
+    var waRaw = Model?.WhatsAppForBusinessNumber;
+    var waDigits = !string.IsNullOrWhiteSpace(waRaw)
+        ? new string(waRaw.Where(char.IsDigit).ToArray())
+        : "";
+    if (waDigits.Length == 10)
+    {
+        waDigits = "91" + waDigits;
+    }
+    var waUrl = !string.IsNullOrEmpty(waDigits) ? "https://wa.me/" + waDigits : null;
+
+    var hasAny = !string.IsNullOrEmpty(fbUrl)
+        || !string.IsNullOrEmpty(igUrl)
+        || !string.IsNullOrEmpty(twUrl)
+        || !string.IsNullOrEmpty(ytUrl)
+        || !string.IsNullOrEmpty(liUrl)
+        || !string.IsNullOrEmpty(waUrl);
+}
+
+@if (hasAny)
+{
+    <style>
+        .sticky-social-rail {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1030;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            pointer-events: none;
+        }
+        .sticky-social-btn {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            height: 40px;
+            width: 40px;
+            padding: 0 11px;
+            border-radius: 10px 0 0 10px;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+            white-space: nowrap;
+            overflow: hidden;
+            box-shadow: -3px 4px 14px rgba(11, 36, 71, 0.22);
+            transition: width 0.26s cubic-bezier(0.4, 0, 0.2, 1), padding 0.26s ease;
+        }
+        .sticky-social-btn i {
+            font-size: 16px !important;
+            width: 18px;
+            text-align: center;
+            color: #ffffff !important;
+            flex-shrink: 0;
+        }
+        .sticky-social-label {
+            color: #ffffff !important;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .sticky-social-btn:hover {
+            width: 126px;
+            padding: 0 14px;
+            color: #ffffff !important;
+        }
+        .sticky-social-btn:hover .sticky-social-label {
+            opacity: 1;
+        }
+        .sticky-social-btn.ss-fb { background: #1877f2; }
+        .sticky-social-btn.ss-ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+        .sticky-social-btn.ss-tw { background: #0f172a; }
+        .sticky-social-btn.ss-yt { background: #ff0000; }
+        .sticky-social-btn.ss-li { background: #0a66c2; }
+        .sticky-social-btn.ss-wa { background: #16a34a; }
+
+        @@media (max-width: 768px) {
+            .sticky-social-btn {
+                width: 34px;
+                height: 34px;
+                padding: 0 8px;
+            }
+            .sticky-social-btn i {
+                font-size: 14px !important;
+            }
+            .sticky-social-btn:hover {
+                width: 34px;
+                padding: 0 8px;
+            }
+            .sticky-social-label {
+                display: none;
+            }
+        }
+    </style>
+
+    <div class="sticky-social-rail" aria-label="Social Media Links">
+        @if (!string.IsNullOrEmpty(fbUrl))
+        {
+            <a href="@fbUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-fb" aria-label="Facebook">
+                <i class="fab fa-facebook-f" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">Facebook</span>
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(igUrl))
+        {
+            <a href="@igUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-ig" aria-label="Instagram">
+                <i class="fab fa-instagram" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">Instagram</span>
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(twUrl))
+        {
+            <a href="@twUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-tw" aria-label="Twitter">
+                <i class="fab fa-twitter" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">Twitter</span>
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(ytUrl))
+        {
+            <a href="@ytUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-yt" aria-label="YouTube">
+                <i class="fab fa-youtube" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">YouTube</span>
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(liUrl))
+        {
+            <a href="@liUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-li" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">LinkedIn</span>
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(waUrl))
+        {
+            <a href="@waUrl" target="_blank" rel="noopener" class="sticky-social-btn ss-wa" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp" style="color: #ffffff !important;"></i>
+                <span class="sticky-social-label" style="color: #ffffff !important;">WhatsApp</span>
+            </a>
+        }
+    </div>
+}

@@ -65,11 +65,11 @@
                 <a class="navbar-brand editorial-brand d-flex align-items-center py-1 me-auto" asp-controller="Home" asp-action="Index">
                     @if (!string.IsNullOrEmpty(Model.Logo?.HeaderLogo))
                     {
-                        <img src="@Url.Content(Model.Logo.HeaderLogo)" alt="CHALO MUMBAI Logo" class="header-logo img-fluid">
+                        <img src="@Url.Content(Model.Logo.HeaderLogo)" alt="@(!string.IsNullOrWhiteSpace(Model.BusinessProfile?.BusinessName) ? Model.BusinessProfile.BusinessName : "Logo")" class="header-logo img-fluid">
                     }
-                    else
+                    else if (!string.IsNullOrWhiteSpace(Model.BusinessProfile?.BusinessName) || !string.IsNullOrWhiteSpace(Model.BusinessProfile?.Title))
                     {
-                        <span class="navbar-logo-text editorial-logo-text">CHALO MUMBAI</span>
+                        <span class="navbar-logo-text editorial-logo-text">@(!string.IsNullOrWhiteSpace(Model.BusinessProfile?.BusinessName) ? Model.BusinessProfile.BusinessName : Model.BusinessProfile.Title)</span>
                     }
                 </a>
 
@@ -110,7 +110,7 @@
                                                    asp-action="Details"
                                                    asp-route-id="@menuRoutes.TravelRouteId"
                                                    asp-route-slug="@menuRoutes.TravelRoute.Slug">
-                                                    CHALO MUMBAI Bus from @menuRoutes.TravelRoute.Name
+                                                    @menuRoutes.TravelRoute.Name
                                                 </a>
                                             </li>
                                         }

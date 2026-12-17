@@ -1043,14 +1043,6 @@
         <!-- Editorial Header Row -->
         <div class="ed-td-header">
             <div>
-                <div class="ed-td-eyebrow">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9.5" stroke="#ea580c" stroke-width="1.8" />
-                        <polygon points="12,6 14.5,12 12,18 9.5,12" fill="#ea580c" />
-                    </svg>
-                    
-                    
-                </div>
                 <h2 class="ed-td-title">TRENDING <span style="color:#0b2447 !important;">DESTINATIONS</span></h2>
                 <p class="ed-td-sub">Curated trips that bring you closer to the real Mumbai.</p>
             </div>
@@ -1149,17 +1141,31 @@
 </section>
 <script>
     (function () {
-        function cloneEdTD() {
-            var track = document.querySelector('.ed-td-track');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
+        function syncMarquee(trackSelector, pxPerSec) {
+            var track = document.querySelector(trackSelector);
+            if (!track || track.dataset.cloned) return;
+            var origHtml = track.innerHTML;
+            if (!origHtml.trim()) return;
+            var parentW = track.parentElement ? track.parentElement.clientWidth : window.innerWidth;
+            var guard = 0;
+            while (track.scrollWidth > 0 && track.scrollWidth < parentW + 320 && guard < 10) {
+                track.innerHTML += origHtml;
+                guard++;
+            }
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+            var halfWidth = track.scrollWidth / 2;
+            if (halfWidth > 0) {
+                track.style.animationDuration = (halfWidth / pxPerSec).toFixed(2) + 's';
             }
         }
+        function initEdTD() {
+            syncMarquee('.ed-td-track', 75);
+        }
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', cloneEdTD);
+            document.addEventListener('DOMContentLoaded', initEdTD);
         } else {
-            cloneEdTD();
+            initEdTD();
         }
     })();
 </script>
@@ -1245,7 +1251,7 @@
         display: flex;
         gap: 18px;
         width: max-content;
-        animation: edMarqueeRight 150s linear infinite;
+        animation: edMarqueeRight 65s linear infinite;
     }
 
     .ed-td-marquee:hover .ed-td-grid.ed-td-track {
@@ -1363,6 +1369,7 @@
             grid-template-columns: 1fr;
         }
         .ed-td-card {
+            width: 285px;
             height: 300px;
         }
     }
@@ -1382,7 +1389,7 @@
             gap: 18px !important;
             width: max-content !important;
             margin: 0 !important;
-            animation: thpMarqueeLeft 25s linear infinite;
+            animation: thpMarqueeLeft 65s linear infinite;
         }
         .trending-holiday-section .container:hover .row {
             animation-play-state: paused;
@@ -1406,12 +1413,19 @@
         .trending-holiday-section .thp-card {
             display: block;
             position: relative;
-            width: 100% !important;
-            height: 360px;
+            width: 285px !important;
+            height: 360px !important;
+            aspect-ratio: auto !important;
             border-radius: 16px !important;
             overflow: hidden;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        @@media (max-width: 575.98px) {
+            .trending-holiday-section .thp-card {
+                width: 285px !important;
+                height: 300px !important;
+            }
         }
         .trending-holiday-section .thp-card:hover {
             transform: translateY(-6px);
@@ -1451,10 +1465,7 @@
     <div class="container">
         <div class="thp-header text-start">
             <div class="steps-title-row" style="justify-content: space-between; align-items: center;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <h2 class="steps-title">TRENDING <span style="color:#0b2447 !important;">HOLIDAY PACKAGES</span></h2>
-                    <span class="steps-line steps-line-right"></span>
-                </div>
+                <h2 class="steps-title">TRENDING <span style="color:#0b2447 !important;">HOLIDAY PACKAGES</span></h2>
                 <a href="/Places" class="ed-td-all-btn">
                     View All <i class="fas fa-arrow-right ms-2" style="font-size: 11px;"></i>
                 </a>
@@ -1551,17 +1562,28 @@
 </section>
 <script>
     (function () {
-        function cloneTHP() {
+        function initTHP() {
             var track = document.querySelector('.trending-holiday-section .row');
-            if (track && !track.dataset.cloned) {
-                track.innerHTML += track.innerHTML;
-                track.dataset.cloned = 'true';
+            if (!track || track.dataset.cloned) return;
+            var origHtml = track.innerHTML;
+            if (!origHtml.trim()) return;
+            var parentW = track.parentElement ? track.parentElement.clientWidth : window.innerWidth;
+            var guard = 0;
+            while (track.scrollWidth > 0 && track.scrollWidth < parentW + 320 && guard < 10) {
+                track.innerHTML += origHtml;
+                guard++;
+            }
+            track.innerHTML += track.innerHTML;
+            track.dataset.cloned = 'true';
+            var halfWidth = track.scrollWidth / 2;
+            if (halfWidth > 0) {
+                track.style.animationDuration = (halfWidth / 75).toFixed(2) + 's';
             }
         }
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', cloneTHP);
+            document.addEventListener('DOMContentLoaded', initTHP);
         } else {
-            cloneTHP();
+            initTHP();
         }
     })();
 </script>
@@ -1578,9 +1600,10 @@
     .thp-card {
         position: relative;
         display: block;
-        aspect-ratio: 1 / 1;
+        width: 285px;
+        height: 360px;
         overflow: hidden;
-        border-radius: 4px;
+        border-radius: 16px;
         text-decoration: none !important;
         box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
         background: #0b2447;
@@ -6714,7 +6737,7 @@
             font-size: 1.05rem;
             color: #5a6e82;
             max-width: 680px;
-            margin: 0 auto 30px;
+            margin: 4px 0 30px;
             line-height: 1.6;
         }
 
@@ -6737,7 +6760,8 @@
             text-align: left !important;
         }
         .halting-header-left .halting-subtitle {
-            margin-bottom: 0 !important;
+            margin: 4px 0 0 !important;
+            max-width: none !important;
         }
         .halting-header-right {
             flex-shrink: 0;
@@ -7282,20 +7306,6 @@
                     <p class="halting-subtitle">
                         Key stops &amp; landmarks on our daily Mumbai Darshan tour.
                     </p>
-                </div>
-                <div class="halting-header-right">
-                    <!-- Tabs: Stops Cards / Checklist View / Drive-Through -->
-                    <div class="halting-tabs-wrap">
-                        <button type="button" class="halting-tab-btn active" data-target="panel-stops-cards">
-                            <i class="fas fa-th-large"></i> Halting Points (Stops)
-                        </button>
-                        <button type="button" class="halting-tab-btn" data-target="panel-stops-summary">
-                            <i class="fas fa-list-ul"></i> Quick Itinerary Checklist
-                        </button>
-                        <button type="button" class="halting-tab-btn" data-target="panel-drivethrough">
-                            <i class="fas fa-road"></i> Drive-Through Views
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -10422,7 +10432,6 @@
                     })();
             </script>
         }
-    }
 
 
     @if (!string.IsNullOrEmpty(Model.WebSetting.GalleryVideoId))
@@ -11134,12 +11143,8 @@
                 <div class="container">
                     <!-- Header -->
                     <div class="faq-mumbai-header" style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; text-align:left !important;">
-                        <div class="faq-mumbai-heading">
-                            <div class="steps-title-row" style="justify-content:flex-start !important;">
-                                <span class="steps-line steps-line-left"></span>
-                                <h2 class="faq-mumbai-title">FAQ'S</h2>
-                                <span class="steps-line steps-line-right"></span>
-                            </div>
+                        <div class="faq-mumbai-heading" style="text-align:left !important;">
+                            <h2 class="faq-mumbai-title" style="text-align:left !important;">FAQ'S</h2>
                             <p class="faq-mumbai-subtitle" style="text-align:left !important; margin:8px 0 0 !important;">
                                 Everything you need to know before you book your Mumbai <em class="about-script-inline">Darshan</em> experience.
                             </p>
@@ -11212,6 +11217,7 @@
                     font-size: 28px !important;
                     font-weight: 700 !important;
                     color: #f26522 !important;
+                    text-align: left !important;
                     margin: 0 !important;
                 }
                 .faq-mumbai-subtitle {
@@ -11418,11 +11424,6 @@
                 <div class="container">
                     <div class="tm-header-row">
                         <div class="tm-header-left">
-                            <div class="fg-eyebrow-row justify-content-start">
-                                <span class="fg-eyebrow-line"></span>
-                                <span class="fg-eyebrow-text">TESTIMONIALS</span>
-                                <span class="fg-eyebrow-line"></span>
-                            </div>
                             <h2 class="tm-mumbai-title">@(!string.IsNullOrWhiteSpace(Model.WebSetting?.TestimonialTitle) ? Model.WebSetting.TestimonialTitle.ToUpper() : "WHAT OUR TRAVELLERS SAY")</h2>
                             @if (!string.IsNullOrWhiteSpace(Model.WebSetting?.TestimonialSubTitle))
                             {
@@ -11615,6 +11616,8 @@
                 }
                 .tm-header-left .fanned-gallery-subtitle {
                     text-align: left !important;
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
                     margin-bottom: 0 !important;
                 }
                 .tm-header-left .fg-eyebrow-row {
