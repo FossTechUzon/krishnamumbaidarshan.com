@@ -1,237 +1,259 @@
 @model IEnumerable<FossTech.Models.Testimonial>
 
 @{
-    ViewData["Title"] = "Client Experiences - CHALO MUMBAI ";
+    ViewData["Title"] = "Traveller Testimonials - CHALO MUMBAI";
 }
 
 <style>
-    /* Testimonials Design System - Modern & Unique */
-    :root {
-        --primary-blue: var(--theme-header-bg, #09425A);
-        --accent-gold: var(--theme-primary, #C5A059);
-        --bg-soft: var(--theme-page-bg, #F4F7F6);
-        --text-dark: var(--theme-page-text, #1A1A1A);
-        --white: #FFFFFF;
-        --quote-color: rgba(9, 66, 90, 0.05);
+    .tm-page-section {
+        margin-top: 76px;
+        padding: 22px 0 60px;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(242, 101, 34, 0.05) 0%, transparent 40%),
+            radial-gradient(circle at 88% 85%, rgba(11, 36, 71, 0.05) 0%, transparent 40%),
+            #f8fafc;
+        min-height: calc(100vh - 76px);
     }
 
-
-    .testimonials-hero {
-        position: relative;
-        background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('/images/slide02.jpg');
-        background-size: cover;
-        background-position: center;
-        padding: 90px 0 40px;
-        color: var(--white);
-        text-align: center;
-        overflow: hidden;
+    .tm-top-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #e6dfd3;
     }
 
-    /* Floating shapes */
-    .testimonials-hero::before {
-        content: '';
-        position: absolute;
-        top: -100px;
-        right: -100px;
-        width: 300px;
-        height: 300px;
-        background: rgba(197, 160, 89, 0.1);
-        border-radius: 50%;
-        z-index: 1;
-    }
-
-    .breadcrumb-minimal {
-        background: rgba(255, 255, 255, 0.13);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+    .tm-breadcrumb {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 20px;
-        border-radius: 30px;
-        margin-bottom: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        font-size: 0.83rem;
-        font-weight: 500;
-        position: relative;
-        z-index: 2;
+        font-size: 13.5px;
+        font-weight: 600;
     }
-
-    .breadcrumb-minimal a {
-        color: rgba(255,255,255,0.85);
+    .tm-breadcrumb a {
+        color: #0b2447;
         text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
-    .breadcrumb-minimal a:hover { color: #ffbd30; }
-    .breadcrumb-minimal .bc-sep {
-        color: rgba(255,255,255,0.45);
-        font-size: 0.62rem;
-    }
-    .breadcrumb-minimal .bc-current {
-        color: #ffffff;
-        font-weight: 700;
+    .tm-breadcrumb a:hover { color: #f26522; }
+    .tm-sep { color: #94a3b8; font-size: 11px; }
+    .tm-current { color: #f26522; }
+
+    .tm-toolbar-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
     }
 
-
-    .testimonials-hero h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: 2.4rem;
-        font-weight: 800;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
-        position: relative;
-        z-index: 2;
+    .tm-filter-select {
+        height: 40px;
+        padding: 8px 32px 8px 12px;
+        border-radius: 8px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        color: #0b2447;
+        outline: none;
+        cursor: pointer;
+    }
+    .tm-filter-select:focus {
+        border-color: #f26522;
     }
 
-    .testimonials-hero p {
-        font-size: 1rem;
-        opacity: 0.9;
-        max-width: 600px;
-        margin: 0 auto;
-        font-weight: 300;
-        position: relative;
-        z-index: 2;
-    }
-
-    .testimonials-section {
-        background: var(--bg-soft);
-        padding: 0px 0;
-        position: relative;
-    }
-
-    /* Masonry-like grid with specific styling */
-    .testimonial-card-wrapper {
-        margin-bottom: 40px;
-    }
-
-    .testimonial-card {
-        background: var(--white);
-        padding: 50px 40px;
-        border-radius: 30px;
-        position: relative;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Testimonial Card — matches Home page .tm-card */
+    .tm-card {
+        background: #ffffff;
+        border: 1px solid #eef2f6;
+        border-radius: 14px;
+        padding: 26px 24px;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
         height: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid rgba(0,0,0,0.02);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .tm-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 36px rgba(11, 36, 71, 0.1);
+        border-color: #f26522;
     }
 
-    .testimonial-card:hover {
-        transform: translateY(-15px);
-        box-shadow: 0 30px 70px rgba(9, 66, 90, 0.12);
-        border-color: var(--accent-gold);
+    .tm-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
     }
-
-    /* Large quote mark background */
-    .testimonial-card::after {
-        content: '“';
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        font-family: 'Playfair Display', serif;
-        font-size: 12rem;
-        color: var(--quote-color);
-        line-height: 1;
-        z-index: 0;
+    .tm-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
     }
-
-    .client-img {
-        width: 90px;
-        height: 90px;
+    .tm-avatar-img {
+        width: 48px;
+        height: 48px;
         border-radius: 50%;
         object-fit: cover;
-        margin-bottom: 25px;
-        border: 4px solid var(--white);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        position: relative;
-        z-index: 1;
+        border: 2px solid #e8f0f7;
+        flex-shrink: 0;
     }
-
-    .client-review {
-        font-size: 1.25rem;
-        line-height: 1.8;
-        color: #444;
-        font-style: italic;
-        margin-bottom: 30px;
-        position: relative;
-        z-index: 1;
-        flex-grow: 1;
+    .tm-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        color: #0b2447;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
     }
-
-    .client-info {
-        position: relative;
-        z-index: 1;
+    .tm-name {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
-
-    .client-name {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.6rem;
-        color: var(--primary-blue);
-        font-weight: 800;
-        margin-bottom: 5px;
+    .tm-role {
+        font-family: 'Outfit', sans-serif !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        color: #64748b !important;
+        margin-top: 2px;
     }
-
-    .client-caption {
-        font-size: 0.95rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: var(--accent-gold);
-        font-weight: 700;
+    .tm-stars {
+        font-size: 13px;
+        color: #f59e0b;
+        display: flex;
+        gap: 2px;
+        flex-shrink: 0;
     }
-
-    /* Rating Stars */
-    .rating-stars {
-        color: #FFD700;
-        margin-bottom: 15px;
-        font-size: 1rem;
+    .tm-text {
+        font-family: 'Outfit', 'Inter', sans-serif !important;
+        font-size: 14px !important;
+        font-style: normal !important;
+        font-weight: 400 !important;
+        line-height: 1.6 !important;
+        color: #475569 !important;
+        margin: 0;
     }
 
     @@media (max-width: 768px) {
-        .testimonials-hero h1 { font-size: 1.9rem; }
-        .testimonials-hero p { font-size: 0.92rem; }
-        .testimonial-card { padding: 40px 30px; }
+        .tm-page-section {
+            margin-top: 62px;
+            padding: 16px 0 40px;
+        }
+        .tm-top-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .tm-toolbar-controls {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .tm-filter-select {
+            width: 100%;
+        }
     }
 </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<div class="Wirthcarm" style="width: 100%; margin-top: 80px ; text-align: center; background: #f8f9fa; padding: 0px; border-radius: 10px;">
-    <img src="~/images/TestimonialsBreathkarm.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-</div>
-
-<div class="testimonials-section">
+<section class="tm-page-section">
     <div class="container">
-        @if (Model.Any())
+        <!-- Breadcrumb & Filter Toolbar -->
+        <div class="tm-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="tm-breadcrumb">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="tm-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="tm-current">Testimonials</span>
+                </div>
+            </nav>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="tm-toolbar-controls">
+                    <select id="tmRatingFilter" class="tm-filter-select" aria-label="Filter by rating">
+                        <option value="0">All Reviews (@Model.Count())</option>
+                        <option value="5">5 Stars Only</option>
+                        <option value="4">4+ Stars</option>
+                    </select>
+                </div>
+            }
+        </div>
+
+        @if (Model != null && Model.Any())
         {
-            <div class="row">
+            <div class="row g-4" id="tmCardsGrid">
                 @foreach (var item in Model)
                 {
-                    <div class="col-lg-4 col-md-6 testimonial-card-wrapper" data-aos="fade-up">
-                        <div class="testimonial-card">
-                            <div class="rating-stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star)</i>
-                                <i class="fas fa-star"></i>
+                    var roleText = !string.IsNullOrWhiteSpace(item.Designation) ? item.Designation : "Traveller";
+                    var reviewText = (item.Review ?? "").Trim().Trim('"', '“', '”');
+                    var ratingVal = item.Rating > 0 ? item.Rating : 5;
+                    <div class="col-lg-4 col-md-6 tm-card-col"
+                         data-rating="@ratingVal"
+                         data-aos="fade-up">
+                        <div class="tm-card">
+                            <div class="tm-card-head">
+                                <div class="tm-user">
+                                    @if (!string.IsNullOrWhiteSpace(item.Image))
+                                    {
+                                        <img src="@item.Image"
+                                             alt="@item.Name"
+                                             class="tm-avatar-img"
+                                             onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                                        <div class="tm-avatar" style="display:none;"><i class="fas fa-user"></i></div>
+                                    }
+                                    else
+                                    {
+                                        <div class="tm-avatar"><i class="fas fa-user"></i></div>
+                                    }
+                                    <div>
+                                        <div class="tm-name">@item.Name</div>
+                                        <div class="tm-role">@roleText</div>
+                                    </div>
+                                </div>
+                                <div class="tm-stars">
+                                    @for (int s = 1; s <= 5; s++)
+                                    {
+                                        <i class="@(s <= ratingVal ? "fas" : "far") fa-star"></i>
+                                    }
+                                </div>
                             </div>
-                            <img class="client-img" src="@item.Image" alt="@item.Name">
-                            <div class="client-review">
-                                “ @item.Review ”
-                            </div>
-                            <div class="client-info">
-                                <h4 class="client-name">@item.Name</h4>
-                                <span class="client-caption">Verified Traveler</span>
-                            </div>
+                            <p class="tm-text">"@reviewText"</p>
                         </div>
                     </div>
                 }
             </div>
+
+            <div id="tmNoResults" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5>No Matching Reviews Found</h5>
+                <p class="text-muted mb-0">Try searching with a different keyword or rating filter.</p>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                <h5>No Testimonials Yet</h5>
+                <p class="text-muted">Traveller stories and reviews will appear here soon.</p>
+            </div>
         }
     </div>
-</div>
+</section>
 
 @section Scripts {
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -240,11 +262,31 @@
         $(document).ready(function () {
             if (typeof AOS !== 'undefined') {
                 AOS.init({
-                    duration: 1000,
+                    duration: 800,
                     once: true,
                     offset: 50
                 });
             }
+
+            var $rating = $('#tmRatingFilter');
+            var $cards = $('.tm-card-col');
+            var $noResults = $('#tmNoResults');
+
+            function filterTestimonials() {
+                var minRating = parseInt($rating.val(), 10) || 0;
+                var visible = 0;
+
+                $cards.each(function () {
+                    var r = parseInt($(this).data('rating'), 10) || 5;
+                    var show = r >= minRating;
+                    $(this).toggle(show);
+                    if (show) visible++;
+                });
+
+                $noResults.toggle(visible === 0);
+            }
+
+            $rating.on('change', filterTestimonials);
         });
     </script>
 }

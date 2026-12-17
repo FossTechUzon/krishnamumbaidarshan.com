@@ -1,265 +1,293 @@
 @model List<FossTech.Models.Post>
 @{
-    ViewData["Title"] = "Latest Travel Stories - CHALO MUMBAI ";
+    ViewData["Title"] = "Latest Travel Stories - CHALO MUMBAI";
 }
 
 <style>
-    /* Blog Design System */
-    :root {
-        --primary-blue: var(--theme-header-bg, #09425A);
-        --accent-gold: var(--theme-primary, #C5A059);
-        --bg-soft: var(--theme-page-bg, #F8F9FA);
-        --text-dark: var(--theme-page-text, #2D3436);
-        --text-muted: #636E72;
-        --white: #FFFFFF;
+    .blg-page-section {
+        margin-top: 76px;
+        padding: 22px 0 60px;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(242, 101, 34, 0.05) 0%, transparent 40%),
+            radial-gradient(circle at 88% 85%, rgba(11, 36, 71, 0.05) 0%, transparent 40%),
+            #f8fafc;
+        min-height: calc(100vh - 76px);
     }
-
-
-    .blog-hero {
-        position: relative;
-        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.65)), url('/images/featured-news.jpg');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        padding: 90px 0 40px;
-        color: var(--white);
-        text-align: center;
+    .blg-top-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #e6dfd3;
     }
-
-    .breadcrumb-minimal {
-        background: rgba(255, 255, 255, 0.13);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+    .blg-breadcrumb {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 20px;
-        border-radius: 30px;
-        margin-bottom: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        font-size: 0.83rem;
-        font-weight: 500;
+        font-size: 13.5px;
+        font-weight: 600;
     }
-
-    .breadcrumb-minimal a {
-        color: rgba(255,255,255,0.85);
+    .blg-breadcrumb a {
+        color: #0b2447;
         text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
-    .breadcrumb-minimal a:hover { color: #ffbd30; }
-    .breadcrumb-minimal .bc-sep {
-        color: rgba(255,255,255,0.45);
-        font-size: 0.62rem;
+    .blg-breadcrumb a:hover { color: #f26522; }
+    .blg-sep { color: #94a3b8; font-size: 11px; }
+    .blg-current { color: #f26522; }
+
+    .blg-toolbar-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
     }
-    .breadcrumb-minimal .bc-current {
-        color: #ffffff;
-        font-weight: 700;
+    .blg-search-wrap {
+        position: relative;
+        min-width: 260px;
+    }
+    .blg-search-wrap i.fa-search {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #f26522;
+        font-size: 13px;
+        pointer-events: none;
+    }
+    .blg-search-input {
+        width: 100%;
+        height: 40px;
+        padding: 8px 34px;
+        border-radius: 8px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        font-size: 13px;
+        color: #0b2447;
+        outline: none;
+    }
+    .blg-search-input:focus {
+        border-color: #f26522;
+        box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
+    }
+    .blg-search-clear {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        display: none;
     }
 
-    .blog-hero h1 {
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 2.8rem;
-        font-weight: 800;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
-    }
-
-    .blog-hero p {
-        font-size: 1.15rem;
-        opacity: 0.95;
-        max-width: 600px;
-        margin: 0 auto;
-        font-weight: 400;
-    }
-
-    .blog-section {
-        background: var(--bg-soft);
-        padding: 80px 0;
-    }
-
-    .blog-card {
-        background: var(--white);
-        border-radius: 20px;
+    /* Editorial Blog Cards */
+    .blg-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         height: 100%;
         display: flex;
         flex-direction: column;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        border: none;
+        box-shadow: 0 12px 32px rgba(11, 36, 71, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
-    .blog-card:hover {
-        transform: translateY(-15px);
-        box-shadow: 0 30px 60px rgba(9, 66, 90, 0.12);
+    .blg-card:hover {
+        transform: translateY(-4px);
+        border-color: #fdba74;
+        box-shadow: 0 18px 40px rgba(11, 36, 71, 0.11);
     }
-
-    .blog-img-box {
+    .blg-img-wrap {
         position: relative;
-        height: 220px;
+        width: 100%;
+        height: 185px;
         overflow: hidden;
-        background: #f0f4f8;
-        padding: 10px;
+        background: #0b2447;
     }
-
-    .blog-img-box a {
+    .blg-img-wrap a,
+    .blg-img-wrap img {
         display: block;
         width: 100%;
         height: 100%;
-        border-radius: 12px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .blg-card:hover .blg-img-wrap img {
+        transform: scale(1.06);
+    }
+    .blg-date-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(11, 36, 71, 0.92);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .blg-date-badge i { color: #ffbd30; }
+
+    .blg-body {
+        padding: 18px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .blg-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        line-height: 1.35 !important;
+        margin: 0 0 8px 0 !important;
+        padding: 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
         overflow: hidden;
     }
-
-    .blog-img-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center;
-        transition: transform 0.8s ease;
-        display: block;
-        border-radius: 8px;
+    .blg-title a {
+        color: inherit !important;
+        text-decoration: none !important;
     }
+    .blg-title a:hover { color: #f26522 !important; }
 
-    .blog-card:hover .blog-img-box img {
-        transform: scale(1.1);
+    .blg-underline {
+        width: 36px;
+        height: 3px;
+        background: #f26522;
+        border-radius: 2px;
+        margin-bottom: 10px;
     }
-
-    .date-badge {
+    .blg-excerpt {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.55;
+        margin: 0 0 14px 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .blg-footer {
+        padding-top: 12px;
+        border-top: 1px dashed #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .blg-tag {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .blg-read-btn {
+        background: linear-gradient(90deg, #f26522 0%, #ea580c 100%);
+        color: #ffffff !important;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 10px;
+        text-decoration: none !important;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #EAF4F8;
-        color: var(--primary-blue);
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.88rem;
-        font-weight: 600;
-        margin-bottom: 8px;
-        border: 1px solid rgba(9, 66, 90, 0.12);
-        letter-spacing: 0.3px;
+        box-shadow: 0 5px 14px rgba(242, 101, 34, 0.25);
+        transition: transform 0.2s;
     }
-
-    .blog-content {
-        padding: 15px;
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .blog-title {
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 1.42rem;
-        color: var(--primary-blue);
-        margin-bottom: 10px;
-        font-weight: 700 !important;
-        line-height: 1.35;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        height: 3.8rem; /* Ensures alignment across rows */
-    }
-
-    .blog-excerpt {
-        color: #333d47;
-        font-size: 1.08rem;
-        line-height: 1.45;
-        margin-bottom: 15px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        flex-grow: 1;
-    }
-
-    .blog-footer {
-        border-top: 1px solid #f0f0f0;
-        padding-top: 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .read-more-link {
-        color: var(--primary-blue);
-        font-weight: 700;
-        text-decoration: none !important;
-        font-size: 1.08rem;
-        display: flex;
-        align-items: center;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .read-more-link i {
-        margin-left: 8px;
-        transition: transform 0.3s;
-    }
-
-    .read-more-link:hover i {
-        transform: translateX(5px);
-    }
-
-    .blog-meta-info {
-        font-size: 0.98rem;
-        color: var(--accent-gold);
-        font-weight: 600;
-    }
+    .blg-read-btn:hover { transform: translateY(-2px); }
 
     @@media (max-width: 768px) {
-        .blog-hero h1 { font-size: 1.9rem; }
-        .blog-hero p { font-size: 0.92rem; }
-        .blog-title { font-size: 1.3rem; height: auto; font-weight: 700 !important; }
-        .blog-excerpt { font-size: 1rem; }
-        .blog-section { padding: 40px 0; }
+        .blg-page-section {
+            margin-top: 62px;
+            padding: 16px 0 40px;
+        }
+        .blg-top-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .blg-search-wrap {
+            width: 100%;
+        }
     }
 </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<div class="Wirthcarm" style="width: 100%; margin-top:90px; text-align: center; background: #f8f9fa; padding: 20px; border-radius: 10px;">
-    <img src="~/images/blogBreathkamr.png" alt="Pickup Point Information" style="width: 100%; max-width: 1200px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-</div>
-
-@* <div class="blog-hero">
+<section class="blg-page-section">
     <div class="container">
-        <div class="breadcrumb-minimal" data-aos="fade-down">
-            <a asp-controller="Home" asp-action="index"><i class="fas fa-home"></i> Home</a>
-            <span class="bc-sep"><i class="fas fa-chevron-right"></i></span>
-            <span class="bc-current">Blogs</span>
+        <!-- Breadcrumb & Search Toolbar -->
+        <div class="blg-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="blg-breadcrumb">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="blg-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="blg-current">Blogs</span>
+                </div>
+            </nav>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="blg-toolbar-controls">
+                    <div class="blg-search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="blogSearchInput" class="blg-search-input" placeholder="Search travel stories &amp; tips..." />
+                        <button type="button" id="blogSearchClear" class="blg-search-clear" aria-label="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            }
         </div>
-   data-aos="fade-up"
-    </div>
-</div> *@
 
-<div class="blog-section">
-    <div class="container">
-        @if (Model.Any())
+        @if (Model != null && Model.Any())
         {
-            <div class="row">
+            <div class="row g-3">
                 @foreach (var item in Model)
                 {
-                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
-                        <div class="blog-card">
-                            <div class="blog-img-box">
+                    var searchVal = $"{item.Title} {item.MetaDescription}".ToLower();
+                    <div class="col-lg-3 col-md-6 blg-card-col" data-search="@searchVal" data-aos="fade-up">
+                        <div class="blg-card">
+                            <div class="blg-img-wrap">
                                 <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
-                                    <img src="@item.Image" alt="@item.Title">
+                                    <img src="@(!string.IsNullOrWhiteSpace(item.Image) ? item.Image : "/images/Gateway.jpg")"
+                                         alt="@(item.Title?.Replace("**", ""))"
+                                         onerror="this.onerror=null;this.src='/images/Gateway.jpg';" />
                                 </a>
+                                <span class="blg-date-badge" style="color: #ffffff !important;">
+                                    <i class="far fa-calendar-alt"></i> @item.CreatedAt.ToString("dd MMM yyyy")
+                                </span>
                             </div>
-                            <div class="blog-content">
-                                <div class="date-badge">
-                                    <i class="far fa-calendar-alt"></i> @item.CreatedAt.ToString("MMM dd, yyyy")
+                            <div class="blg-body">
+                                <div>
+                                    <h3 class="blg-title">
+                                        <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                            @(item.Title?.Replace("**", ""))
+                                        </a>
+                                    </h3>
+                                    <div class="blg-underline"></div>
+                                    @if (!string.IsNullOrWhiteSpace(item.MetaDescription))
+                                    {
+                                        <p class="blg-excerpt">@item.MetaDescription.Replace("**", "")</p>
+                                    }
                                 </div>
-                                <h3 class="blog-title">
-                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" style="color: inherit; text-decoration: none;">
-                                        @item.Title
-                                    </a>
-                                </h3>
-                                <p class="blog-excerpt">@item.MetaDescription</p>
-                                <div class="blog-footer">
-                                    <span class="blog-meta-info">Travel Insights</span>
-                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" class="read-more-link">
-                                        Read Story <i class="fas fa-arrow-right"></i>
+                                <div class="blg-footer">
+                                    <span class="blg-tag">Travel Guide</span>
+                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" class="blg-read-btn">
+                                        Read More <i class="fas fa-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -267,9 +295,23 @@
                     </div>
                 }
             </div>
+
+            <div id="blogNoResults" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5>No Matching Stories Found</h5>
+                <p class="text-muted mb-0">Try searching with a different keyword.</p>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+                <h5>No Blog Stories Yet</h5>
+                <p class="text-muted">Check back soon for Mumbai travel tips and updates.</p>
+            </div>
         }
     </div>
-</div>
+</section>
 
 @section Scripts {
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -278,11 +320,36 @@
         $(document).ready(function () {
             if (typeof AOS !== 'undefined') {
                 AOS.init({
-                    duration: 1000,
+                    duration: 800,
                     once: true,
                     offset: 50
                 });
             }
+
+            var $input = $('#blogSearchInput');
+            var $clear = $('#blogSearchClear');
+            var $cards = $('.blg-card-col');
+            var $noResults = $('#blogNoResults');
+
+            function filterBlogs() {
+                var q = ($input.val() || '').toLowerCase().trim();
+                var visible = 0;
+                $cards.each(function () {
+                    var txt = String($(this).data('search') || '');
+                    var match = !q || txt.indexOf(q) !== -1;
+                    $(this).toggle(match);
+                    if (match) visible++;
+                });
+                $clear.toggle(q.length > 0);
+                $noResults.toggle(visible === 0);
+            }
+
+            $input.on('input', filterBlogs);
+            $clear.on('click', function () {
+                $input.val('');
+                filterBlogs();
+                $input.focus();
+            });
         });
     </script>
 }

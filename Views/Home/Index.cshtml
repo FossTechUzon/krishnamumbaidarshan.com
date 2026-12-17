@@ -9943,13 +9943,13 @@
                             </div>
                         </div>
 
-                        <!-- 3 Cards Row -->
+                        <!-- 4 Cards Row -->
                         <div class="row blog-cards-row">
                             @if (Model.Posts != null && Model.Posts.Any())
                             {
-                                @foreach (var item in Model.Posts.Take(3))
+                                @foreach (var item in Model.Posts.Take(4))
                                 {
-                                    <div class="col-lg-4 col-md-6 col-12 mb-4" data-aos="fade-up">
+                                    <div class="col-lg-3 col-md-6 col-12 mb-4" data-aos="fade-up">
                                         <div class="blog-clean-card">
                                             <div class="blog-card-img-wrap">
                                                 <a asp-controller="Blog" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug">
@@ -11176,12 +11176,12 @@
                                     var iconCls = fqIcons[fqIdx % fqIcons.Length];
                                     var collapseId = "faqCollapse_" + fqIdx;
                                     <div class="faq-row-card">
-                                        <button type="button" class="faq-row-trigger @(fqIdx == 0 ? "" : "collapsed")" data-faq-target="@collapseId" aria-expanded="@(fqIdx == 0 ? "true" : "false")">
+                                        <button type="button" class="faq-row-trigger collapsed" data-faq-target="@collapseId" aria-expanded="false">
                                             <span class="faq-row-icon"><i class="fas @iconCls"></i></span>
                                             <span class="faq-row-question">@faq.Question</span>
                                             <i class="fas fa-chevron-down faq-row-chevron"></i>
                                         </button>
-                                        <div id="@collapseId" class="faq-row-answer @(fqIdx == 0 ? "open" : "")">
+                                        <div id="@collapseId" class="faq-row-answer">
                                             <div class="faq-row-answer-inner">
                                                 @Html.Raw(faq.Answer)
                                             </div>

@@ -1,3 +1,4 @@
+@using Microsoft.Extensions.Configuration
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @inject FossTech.Data.ApplicationDbContext DbContext
 @{
@@ -315,6 +316,31 @@
 
 
 	@await RenderSectionAsync("Styles", required: false)
+    <style>
+        /* Global Uniform Button Border-Radius (10px) across all pages */
+        .btn,
+        button:not(.owl-prev):not(.owl-next):not(.navbar-toggler):not(.close):not(.btn-close):not(.pl-search-clear):not(.faq-row-trigger):not(.tm-dot),
+        .editorial-cta-btn,
+        .ed-td-all-btn,
+        .tm-viewmore-btn,
+        .btn-view-all-blogs,
+        .fg-view-more-btn,
+        .faq-view-more-btn,
+        .faq-expert-btn,
+        .btn-halting-book,
+        .btn-halting-places,
+        .halting-tab-btn,
+        .md-whatsapp-btn,
+        .bn-pay-btn,
+        .premium-btn,
+        .btn-schedule,
+        .btn-book,
+        .trd-btn-primary,
+        .trd-btn-outline,
+        .trd-map-btn {
+            border-radius: 10px !important;
+        }
+    </style>
 </head>
 
 <body class="front @(ViewBag.Title == "Home" ? "is-home" : "is-inner")">

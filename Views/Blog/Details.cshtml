@@ -1,401 +1,502 @@
 @using FossTech.Models
+@inject FossTech.Data.ApplicationDbContext _db
 @model FossTech.Models.Post
 @{
-    ViewData["Title"] = @Model.Title;
+    ViewData["Title"] = Model.Title;
+    var recentPosts = ViewBag.Posts as IEnumerable<Post> ?? Enumerable.Empty<Post>();
+    var sidebarPlaces = _db.Places
+        .Where(p => !(p.Name != null && p.Name.Contains("Nehru") && p.Name.Contains("Science")))
+        .OrderBy(p => p.SortOrder)
+        .Take(5)
+        .ToList();
+    var sidebarRoutes = _db.TravelRoutes
+        .OrderBy(r => r.Id)
+        .Take(5)
+        .ToList();
 }
 
 <style>
-    /* ===== BLOG DETAIL — PREMIUM ARTICLE LAYOUT ===== */
-    .blog-detail-page {
-        background: var(--theme-page-bg, #f7f8fc);
-        padding: 40px 0 70px;
+    .bld-page-section {
+        margin-top: 76px;
+        padding: 22px 0 60px;
+        background:
+            radial-gradient(circle at 12% 15%, rgba(242, 101, 34, 0.05) 0%, transparent 40%),
+            radial-gradient(circle at 88% 85%, rgba(11, 36, 71, 0.05) 0%, transparent 40%),
+            #f8fafc;
+        min-height: calc(100vh - 76px);
     }
-
-    /* Breadcrumb */
-    .blog-breadcrumb {
-        background: var(--theme-page-bg, #fff);
-        border-bottom: 1px solid #eee;
-        padding: 12px 0;
-        font-size: 13px;
-        color: #999;
-        margin-bottom: 0;
-    }
-    .blog-breadcrumb a { color: var(--theme-primary); text-decoration: none; }
-    .blog-breadcrumb a:hover { text-decoration: underline; }
-    .blog-breadcrumb .sep { margin: 0 8px; color: #ccc; }
-
-    /* Article wrapper */
-    .blog-article-wrap {
-        background: var(--theme-page-bg, #fff);
-        border-radius: 18px;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-        overflow: hidden;
-        padding: 0 0 40px;
-    }
-
-    /* Hero image — centered, max width */
-    .blog-hero-img-wrap {
-        width: 100%;
+    .bld-top-toolbar {
         display: flex;
-        justify-content: center;
-        padding: 32px 32px 0;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #e6dfd3;
+    }
+    .bld-breadcrumb {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+    }
+    .bld-breadcrumb a {
+        color: #0b2447;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .bld-breadcrumb a:hover { color: #f26522; }
+    .bld-sep { color: #94a3b8; font-size: 11px; }
+    .bld-current { color: #f26522; }
+
+    .bld-back-btn {
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        color: #0b2447 !important;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+    }
+    .bld-back-btn:hover {
+        background: #0b2447;
+        color: #ffffff !important;
+        border-color: #0b2447;
     }
 
-    .blog-hero-img {
+    /* Article Card */
+    .bld-article-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 16px;
+        padding: 24px 26px 32px;
+        box-shadow: 0 12px 32px rgba(11, 36, 71, 0.06);
+    }
+    .bld-hero-img-wrap {
         width: 100%;
-        max-width: 820px;
-        height: 420px;
+        height: 360px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0b2447;
+        margin-bottom: 22px;
+    }
+    .bld-hero-img {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        border-radius: 14px;
-        box-shadow: 0 10px 36px rgba(0,0,0,0.14);
         display: block;
     }
-
-    /* Article body */
-    .blog-article-body {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 28px 32px 0;
+    .bld-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: #f26522;
+        text-transform: uppercase;
+        margin-bottom: 6px;
     }
-
-    /* Title */
-    .blog-article-title {
-        font-size: 24px;
+    .bld-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 26px !important;
         font-weight: 700 !important;
-        color: var(--theme-primary);
-        line-height: 1.25;
-        margin: 0 0 16px;
+        color: #0b2447 !important;
+        line-height: 1.28 !important;
+        margin: 0 0 14px 0 !important;
+        padding: 0 !important;
     }
-
-    /* Meta bar */
-    .blog-meta-bar {
+    .bld-meta-row {
         display: flex;
-        align-items: center;
-        gap: 20px;
         flex-wrap: wrap;
-        font-size: 13px;
-        color: #888;
-        padding: 14px 0;
-        border-top: 1px solid #f0f0f0;
-        border-bottom: 1px solid #f0f0f0;
-        margin-bottom: 28px;
+        gap: 8px;
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eef2f6;
     }
-    .blog-meta-bar span { display: flex; align-items: center; gap: 6px; }
-    .blog-meta-bar i { color: var(--theme-primary); font-size: 13px; }
-
-    /* Content */
-    .blog-article-content {
-        font-size: 1.15rem;
-        line-height: 1.6;
-        color: var(--theme-page-text, #2d3436);
+    .bld-meta-tag {
+        background: #faf7f2;
+        border: 1px solid #ebe3d5;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0b2447;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
+    .bld-meta-tag i { color: #f26522; }
 
-    .blog-article-content h1,
-    .blog-article-content h2,
-    .blog-article-content h3 {
-        color: var(--theme-page-text, #1a2a3a);
-        margin-top: 32px;
-        margin-bottom: 12px;
-        font-weight: 800;
+    .bld-content {
+        font-size: 14.5px;
+        line-height: 1.75;
+        color: #475569;
     }
-
-    .blog-article-content h2 { font-size: 28px; }
-    .blog-article-content h3 { font-size: 23px; }
-
-    .blog-article-content p { margin-bottom: 18px; }
-
-    .blog-article-content img {
+    .bld-content h1,
+    .bld-content h2,
+    .bld-content h3,
+    .bld-content h4 {
+        font-family: Georgia, "Times New Roman", serif !important;
+        color: #0b2447 !important;
+        margin: 22px 0 10px !important;
+        padding: 0 !important;
+        font-weight: 700 !important;
+    }
+    .bld-content p { margin-bottom: 14px; }
+    .bld-content img {
         max-width: 100%;
         height: auto;
         border-radius: 10px;
-        margin: 16px auto;
+        margin: 14px auto;
         display: block;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
     }
-
-    .blog-article-content a {
-        color: var(--theme-primary);
+    .bld-content a {
+        color: #f26522;
         font-weight: 600;
-        text-decoration: underline;
     }
 
-    .blog-article-content ul,
-    .blog-article-content ol {
-        padding-left: 24px;
-        margin-bottom: 18px;
+    .bld-tags-wrap {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px dashed #e2e8f0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
     }
-
-    .blog-article-content li { margin-bottom: 8px; }
-
-    .blog-article-content blockquote {
-        border-left: 4px solid var(--theme-primary);
-        background: #f0f5f8;
-        padding: 16px 20px;
-        border-radius: 0 10px 10px 0;
-        margin: 24px 0;
-        font-style: italic;
-        color: #5a6a7a;
-    }
-
-    /* Tags */
-    .blog-tags {
-        margin-top: 32px;
-        padding-top: 20px;
-        border-top: 1px solid #f0f0f0;
-        font-size: 13px;
-        color: #888;
-    }
-
-    .blog-tags .tag-label {
+    .bld-tag-label {
+        font-size: 12px;
         font-weight: 700;
-        color: var(--theme-page-text, #1a2a3a);
-        margin-right: 6px;
+        color: #0b2447;
     }
-
-    .blog-tags a {
-        display: inline-block;
-        background: rgba(9,66,90,0.07);
-        color: var(--theme-primary);
-        font-size: 11px;
-        font-weight: 700;
-        padding: 4px 12px;
-        border-radius: 20px;
+    .bld-tag-chip {
+        background: #faf7f2;
+        border: 1px solid #ebe3d5;
+        color: #0b2447 !important;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
         text-decoration: none !important;
-        margin: 3px 2px;
-        transition: all 0.2s;
+    }
+    .bld-tag-chip:hover {
+        background: #fff1e6;
+        border-color: #fdba74;
+        color: #ea580c !important;
     }
 
-    .blog-tags a:hover {
-        background: var(--theme-primary);
-        color: #fff;
-    }
-
-    /* ===== SIDEBAR ===== */
-    .blog-sidebar-wrap {
+    /* Sidebar */
+    .bld-sidebar {
         position: sticky;
-        top: 80px;
+        top: 90px;
     }
-
-    /* Search box */
-    .sidebar-search {
-        background: #fff;
-        border-radius: 14px;
-        padding: 20px;
+    .bld-side-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 10px 28px rgba(11, 36, 71, 0.05);
         margin-bottom: 20px;
-        box-shadow: 0 2px 12px rgba(9,66,90,0.06);
-        border: 1px solid rgba(9,66,90,0.07);
     }
-
-    .sidebar-search-title {
-        font-size: 14px;
-        font-weight: 700;
-        color: #1a2a3a;
-        margin-bottom: 12px;
+    .bld-side-title {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #0b2447 !important;
+        margin: 0 0 12px 0 !important;
+        padding: 0 0 10px 0 !important;
+        border-bottom: 1px solid #eef2f6;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
+    .bld-side-title i { color: #f26522; }
 
-    .sidebar-search-form {
+    .bld-search-form {
         display: flex;
         gap: 8px;
     }
-
-    .sidebar-search-form input {
+    .bld-search-form input {
         flex: 1;
-        border: 1.5px solid #e5e7eb;
+        height: 40px;
+        border: 1.5px solid #e2e8f0;
         border-radius: 8px;
         padding: 8px 12px;
         font-size: 13px;
-        color: #333;
+        color: #0b2447;
         outline: none;
-        transition: border-color 0.2s;
     }
-
-    .sidebar-search-form input:focus { border-color: var(--theme-primary); }
-
-    .sidebar-search-form button {
-        background: var(--theme-primary);
+    .bld-search-form input:focus {
+        border-color: #f26522;
+        box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.12);
+    }
+    .bld-search-form button {
+        height: 40px;
+        padding: 0 14px;
+        background: linear-gradient(90deg, #f26522 0%, #ea580c 100%);
         border: none;
-        border-radius: 8px;
-        color: #fff;
-        padding: 8px 14px;
+        border-radius: 10px;
+        color: #ffffff;
         cursor: pointer;
-        font-size: 14px;
-        transition: background 0.2s;
-    }
-
-    .sidebar-search-form button:hover { background: #0d6080; }
-
-    /* Recent posts */
-    .sidebar-recent {
-        background: #fff;
-        border-radius: 14px;
-        padding: 20px;
-        box-shadow: 0 2px 12px rgba(9,66,90,0.06);
-        border: 1px solid rgba(9,66,90,0.07);
-    }
-
-    .sidebar-section-title {
-        font-size: 15px;
-        font-weight: 800;
-        color: #1a2a3a;
-        margin-bottom: 16px;
-        padding-bottom: 0;
-        border-bottom: none;
-        display: inline-block;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .recent-post-item {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        padding: 12px 0;
-        border-bottom: 1px solid #f5f5f5;
-        text-decoration: none !important;
-        transition: all 0.2s;
-    }
-
-    .recent-post-item:last-child { border-bottom: none; }
-
-    .recent-post-item:hover { padding-left: 4px; }
-
-    .recent-post-num {
-        flex-shrink: 0;
-        width: 28px;
-        height: 28px;
-        background: #09425A;
-        color: #fff;
-        font-size: 11px;
-        font-weight: 800;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 2px;
-    }
-
-    .recent-post-text .rpt-title {
         font-size: 13px;
-        font-weight: 600;
-        color: #1a2a3a;
-        line-height: 1.4;
+    }
+
+    .bld-recent-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 8px;
+        border-radius: 10px;
+        border-bottom: 1px dashed #f1f5f9;
+        text-decoration: none !important;
+        transition: background 0.15s;
+    }
+    .bld-recent-item:last-child { border-bottom: none; }
+    .bld-recent-item:hover { background: #faf7f2; }
+    .bld-recent-thumb {
+        width: 60px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 1px solid #e6dfd3;
+    }
+    .bld-recent-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0b2447;
+        line-height: 1.35;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-
-    .recent-post-item:hover .rpt-title { color: #09425A; }
-
-    .recent-post-text .rpt-date {
+    .bld-recent-item:hover .bld-recent-title { color: #f26522; }
+    .bld-recent-date {
         font-size: 11px;
-        color: #aaa;
+        color: #64748b;
         margin-top: 3px;
     }
 
-    /* Responsive */
-    @@media (max-width: 768px) {
-        .blog-hero-img { height: 240px; }
-        .blog-article-title { font-size: 26px; font-weight: 700 !important; }
-        .blog-article-body { padding: 20px 20px 0; }
-        .blog-hero-img-wrap { padding: 20px 16px 0; }
-        .blog-article-content { font-size: 1.05rem; line-height: 1.5; }
+    .bld-cta-card {
+        background: #ffffff;
+        border: 1px solid #e6dfd3;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(11, 36, 71, 0.07);
+    }
+    .bld-cta-head {
+        background: linear-gradient(135deg, #0b2447 0%, #12386b 100%);
+        padding: 16px 20px;
+    }
+    .bld-cta-head h4 {
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin: 0 0 3px 0 !important;
+        padding: 0 !important;
+    }
+    .bld-cta-head p {
+        font-size: 12px;
+        color: #cbd5e1;
+        margin: 0;
+    }
+    .bld-cta-body {
+        padding: 16px 20px;
+    }
+    .bld-cta-btn {
+        width: 100%;
+        background: linear-gradient(90deg, #f26522 0%, #ea580c 100%);
+        color: #ffffff !important;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(242, 101, 34, 0.25);
+    }
+
+    @@media (max-width: 991.98px) {
+        .bld-sidebar { position: static; margin-top: 20px; }
+    }
+    @@media (max-width: 767.98px) {
+        .bld-page-section { margin-top: 62px; padding-top: 16px; }
+        .bld-article-card { padding: 18px 16px 24px; }
+        .bld-hero-img-wrap { height: 220px; }
+        .bld-title { font-size: 21px !important; }
     }
 </style>
 
-<!-- Breadcrumb -->
-<div class="blog-breadcrumb">
+<section class="bld-page-section">
     <div class="container">
-        <a asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Home</a>
-        <span class="sep">/</span>
-        <a asp-controller="Blog" asp-action="Index">Blog</a>
-        <span class="sep">/</span>
-        @Model.Title
-    </div>
-</div>
+        <!-- Breadcrumb Toolbar -->
+        <div class="bld-top-toolbar">
+            <nav aria-label="breadcrumb">
+                <div class="bld-breadcrumb">
+                    <a href="/"><i class="fas fa-home"></i> Home</a>
+                    <span class="bld-sep"><i class="fas fa-chevron-right"></i></span>
+                    <a asp-controller="Blog" asp-action="Index">Blogs</a>
+                    <span class="bld-sep"><i class="fas fa-chevron-right"></i></span>
+                    <span class="bld-current">@(Model.Title?.Replace("**", ""))</span>
+                </div>
+            </nav>
 
-<!-- Main content -->
-<div class="blog-detail-page">
-    <div class="container">
+            <a asp-controller="Blog" asp-action="Index" class="bld-back-btn">
+                <i class="fas fa-arrow-left"></i> All Blogs
+            </a>
+        </div>
+
         <div class="row">
-
             <!-- Article -->
-            <div class="col-lg-8 col-md-8 col-12 mb-4">
-                <div class="blog-article-wrap">
+            <div class="col-lg-8">
+                <div class="bld-article-card">
+                    @if (!string.IsNullOrWhiteSpace(Model.Image))
+                    {
+                        <div class="bld-hero-img-wrap">
+                            <img class="bld-hero-img"
+                                 src="@Model.Image"
+                                 alt="@(Model.Title?.Replace("**", ""))"
+                                 onerror="this.onerror=null;this.src='/images/Gateway.jpg';"
+                                 loading="eager" />
+                        </div>
+                    }
 
-                    <!-- Hero Image — centered, max 820px -->
-                    <div class="blog-hero-img-wrap">
-                        <img class="blog-hero-img"
-                             src="@Model.Image"
-                             alt="@Model.Title"
-                             loading="eager" />
+                    <div class="bld-eyebrow"><i class="fas fa-compass"></i> TRAVEL STORY &amp; GUIDE</div>
+                    <h1 class="bld-title">@(Model.Title?.Replace("**", ""))</h1>
+
+                    <div class="bld-meta-row">
+                        <span class="bld-meta-tag"><i class="far fa-calendar-alt"></i> @Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                        <span class="bld-meta-tag"><i class="far fa-clock"></i> 4 min read</span>
+                        <span class="bld-meta-tag"><i class="fas fa-map-marker-alt"></i> Mumbai, India</span>
                     </div>
 
-                    <!-- Article Body -->
-                    <div class="blog-article-body">
+                    @{
+                        var formattedContent = Model.Content ?? "";
+                        formattedContent = System.Text.RegularExpressions.Regex.Replace(formattedContent, @"\*\*(.+?)\*\*", "<strong>$1</strong>", System.Text.RegularExpressions.RegexOptions.Singleline);
+                        formattedContent = formattedContent.Replace("**", "");
+                    }
+                    <div class="bld-content">
+                        @Html.Raw(formattedContent)
+                    </div>
 
-                        <!-- Title -->
-                        <h1 class="blog-article-title">@Model.Title</h1>
-
-                        <!-- Meta bar -->
-                        <div class="blog-meta-bar">
-                            <span><i class="fa fa-calendar-o"></i> @Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
-                            <span><i class="fa fa-clock-o"></i> 4 min read</span>
-                            <span><i class="fa fa-map-marker"></i> Mumbai</span>
-                        </div>
-
-                        <!-- Content / Description -->
-                        <div class="blog-article-content">
-                            @Html.Raw(Model.Content)
-                        </div>
-
-                        <!-- Tags -->
-                        @if (!string.IsNullOrEmpty(Model.MetaKeywords))
-                        {
-                            <div class="blog-tags">
-                                <span class="tag-label">Tags:</span>
-                                @foreach (var tag in Model.MetaKeywords.Split(','))
+                    @if (!string.IsNullOrEmpty(Model.MetaKeywords))
+                    {
+                        <div class="bld-tags-wrap">
+                            <span class="bld-tag-label">Tags:</span>
+                            @foreach (var tag in Model.MetaKeywords.Split(','))
+                            {
+                                if (!string.IsNullOrWhiteSpace(tag))
                                 {
-                                    <a href="#">@tag.Trim()</a>
+                                    <a asp-controller="Blog" asp-action="Index" asp-route-query="@tag.Trim()" class="bld-tag-chip">@tag.Trim()</a>
                                 }
-                            </div>
-                        }
-                    </div>
+                            }
+                        </div>
+                    }
                 </div>
             </div>
 
             <!-- Sidebar -->
-            <div class="col-lg-4 col-md-4 col-12">
-                <div class="blog-sidebar-wrap">
-
-                    <!-- Search -->
-                    <div class="sidebar-search">
-                        <div class="sidebar-search-title">Search Articles</div>
-                        <form asp-controller="Blog" asp-action="Index" method="get" class="sidebar-search-form">
+            <div class="col-lg-4">
+                <div class="bld-sidebar">
+                    <div class="bld-side-card">
+                        <h3 class="bld-side-title"><i class="fas fa-search"></i> Search Articles</h3>
+                        <form asp-controller="Blog" asp-action="Index" method="get" class="bld-search-form">
                             <input type="text" placeholder="Search posts..." name="query" value="@ViewBag.Query" />
-                            <button type="submit"><i class="fa fa-search"></i></button>
+                            <button type="submit"><i class="fas fa-search"></i></button>
                         </form>
                     </div>
 
-                    <!-- Recent posts -->
-                    <div class="sidebar-recent">
-                        <div class="sidebar-section-title">Recent Posts</div>
-                        @foreach (Post item in ViewBag.Posts)
-                        {
-                            <a class="recent-post-item"
-                               asp-controller="Blog" asp-action="Details"
-                               asp-route-id="@item.Id" asp-route-slug="@item.Slug">
-                                <div class="recent-post-text">
-                                    <div class="rpt-title">@item.Title</div>
-                                    <div class="rpt-date"><i class="fa fa-calendar-o" style="margin-right:4px;"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</div>
-                                </div>
-                            </a>
-                        }
-                    </div>
+                    @if (recentPosts.Any())
+                    {
+                        <div class="bld-side-card">
+                            <h3 class="bld-side-title"><i class="fas fa-newspaper"></i> Recent Posts</h3>
+                            @foreach (var item in recentPosts.Take(5))
+                            {
+                                <a class="bld-recent-item"
+                                   asp-controller="Blog" asp-action="Details"
+                                   asp-route-id="@item.Id" asp-route-slug="@item.Slug">
+                                    <img src="@(!string.IsNullOrWhiteSpace(item.Image) ? item.Image : "/images/Gateway.jpg")"
+                                         alt="@(item.Title?.Replace("**", ""))"
+                                         class="bld-recent-thumb"
+                                         onerror="this.onerror=null;this.src='/images/Gateway.jpg';"
+                                         loading="lazy" />
+                                    <div>
+                                        <div class="bld-recent-title">@(item.Title?.Replace("**", ""))</div>
+                                        <div class="bld-recent-date"><i class="far fa-calendar-alt me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</div>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    }
+
+                    @if (sidebarPlaces.Any())
+                    {
+                        <div class="bld-side-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2" style="border-bottom: 1px solid #eef2f6;">
+                                <h3 class="bld-side-title border-0 p-0 m-0"><i class="fas fa-map-marked-alt"></i> Places to Visit</h3>
+                                <a href="/Places" style="font-size: 11.5px; font-weight: 700; color: #f26522; text-decoration: none;">View All</a>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                @foreach (var p in sidebarPlaces)
+                                {
+                                    var pUrl = !string.IsNullOrWhiteSpace(p.Slug) ? $"/Places/{p.Slug}" : "/Places";
+                                    <a href="@pUrl" class="bld-recent-item" style="padding: 7px 6px;">
+                                        <img src="@(!string.IsNullOrWhiteSpace(p.MainImage) ? p.MainImage : "/images/Gateway.jpg")"
+                                             alt="@p.Name"
+                                             style="width: 44px; height: 38px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #e6dfd3;"
+                                             onerror="this.onerror=null;this.src='/images/Gateway.jpg';"
+                                             loading="lazy" />
+                                        <div style="min-width: 0;">
+                                            <div class="bld-recent-title" style="font-size: 12.5px;">@p.Name</div>
+                                            @if (!string.IsNullOrWhiteSpace(p.ShortDescription))
+                                            {
+                                                <div class="bld-recent-date" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px;">@p.ShortDescription</div>
+                                            }
+                                        </div>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    @if (sidebarRoutes.Any())
+                    {
+                        <div class="bld-side-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2" style="border-bottom: 1px solid #eef2f6;">
+                                <h3 class="bld-side-title border-0 p-0 m-0"><i class="fas fa-bus"></i> Pickup Points</h3>
+                                <a href="/travelroutes" style="font-size: 11.5px; font-weight: 700; color: #f26522; text-decoration: none;">View All</a>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                @foreach (var r in sidebarRoutes)
+                                {
+                                    var rUrl = Url.Action("Details", "TravelRoutes", new { id = r.Id, slug = r.Slug });
+                                    <a href="@rUrl" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #faf7f2; border: 1px solid #ebe3d5; border-radius: 8px; text-decoration: none;">
+                                        <span style="font-size: 12.5px; font-weight: 700; color: #0b2447;">
+                                            <i class="fas fa-map-pin me-1" style="color: #f26522;"></i> @r.Name
+                                        </span>
+                                        <i class="fas fa-chevron-right" style="font-size: 10px; color: #94a3b8;"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
 
                 </div>
             </div>
-
         </div>
     </div>
-</div>
+</section>

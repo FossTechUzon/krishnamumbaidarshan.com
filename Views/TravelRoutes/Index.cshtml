@@ -820,7 +820,8 @@
         font-size: 19px !important;
         font-weight: 700 !important;
         color: #0b2447 !important;
-        margin-bottom: 6px !important;
+        margin: 0 0 8px 0 !important;
+        padding: 0 !important;
         text-shadow: none !important;
     }
     .tours-section .tour-description {
@@ -858,7 +859,8 @@
     .tours-section .pickup-points h5 {
         font-size: 11px !important;
         color: #64748b !important;
-        margin-bottom: 6px !important;
+        margin: 10px 0 10px 0 !important;
+        padding: 0 !important;
     }
     .tours-section .pickup-item {
         background: #f8fafc !important;
@@ -988,7 +990,6 @@
                         <div class="tour-content">
                             <div class="tour-info">
                                 <h3 class="tour-title">@item.Name</h3>
-                                <p class="tour-description">@Html.Raw(item.ShortDescription)</p>
                                 
                                 @if (item.RoutePickupPoints != null && item.RoutePickupPoints.Any())
                                 {
@@ -1017,7 +1018,7 @@
                                    class="btn-schedule">
                                     <i class="far fa-calendar-alt"></i> View Schedule
                                 </a>
-                                <a href="@Url.Action("Booking", "TravelRoutes", new { id = item.Id, slug = item.Slug })" 
+                                <a href="/BookNow" 
                                    class="btn-book">
                                     <i class="fas fa-ticket-alt"></i> Book Seats
                                 </a>
