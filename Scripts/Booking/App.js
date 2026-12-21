@@ -63,7 +63,7 @@ const App = ({ rules }) => {
             fullName: '',
             mobileNumber: '',
             email: '',
-            paymentGateway: 'paytm'
+            paymentGateway: 'razorpay'
         }
     });
 
@@ -75,12 +75,26 @@ const App = ({ rules }) => {
     const fullName = watch('fullName');
     const mobileNumber = watch('mobileNumber');
     const email = watch('email');
-    const paymentGateway = watch('paymentGateway') || 'paytm';
+    const paymentGateway = watch('paymentGateway') || 'razorpay';
 
     const singlePrice = 50;
     const selectedBreakfastOption = breakfastOptions.find(b => b.id == selectedBreakfast);
     const breakfastPrice = selectedBreakfastOption ? selectedBreakfastOption.price : 0;
 
+
+    const loadRazorpayScript = () => {
+        return new Promise((resolve) => {
+            if (window.Razorpay) {
+                resolve(true);
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.body.appendChild(script);
+        });
+    };
 
     const onSubmit = async () => {
         setFormError("");
@@ -101,6 +115,67 @@ const App = ({ rules }) => {
                 isAcBus: isAcBus,
                 LunchId: parseInt(selectedLunch) || 0
             };
+
+            if (paymentGateway === 'razorpay') {
+                const scriptLoaded = await loadRazorpayScript();
+                if (!scriptLoaded) {
+                    setFormError('Failed to load Razorpay checkout. Please check your internet connection.');
+                    return;
+                }
+
+                const resp = await axios.post('/BookNow/StartRazorpayPayment', payload);
+                const data = resp.data;
+                if (!data || !data.razorpayOrderId || !data.razorpayKey) {
+                    setFormError('Razorpay order initialization failed.');
+                    return;
+                }
+
+                const options = {
+                    key: data.razorpayKey,
+                    amount: data.amount,
+                    currency: data.currency || 'INR',
+                    name: data.name || 'Krishna Mumbai Darshan',
+                    description: data.description || 'Mumbai Darshan Tour Booking',
+                    order_id: data.razorpayOrderId,
+                    prefill: data.prefill || {
+                        name: fullName,
+                        email: email,
+                        contact: mobileNumber
+                    },
+                    theme: {
+                        color: '#F26522'
+                    },
+                    handler: async function (response) {
+                        try {
+                            const verifyResp = await axios.post(data.verifyUrl || '/BookNow/VerifyRazorpayPayment', {
+                                orderId: data.orderId,
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            });
+                            if (verifyResp.data && verifyResp.data.redirectUrl) {
+                                window.location.href = verifyResp.data.redirectUrl;
+                            } else {
+                                window.location.href = `/BookNow/ThankYouTicket/${data.orderId}`;
+                            }
+                        } catch (verifyErr) {
+                            setFormError(verifyErr.response?.data?.message || 'Payment verification failed. Please contact support.');
+                        }
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            setFormError('Payment cancelled. You can try again anytime.');
+                        }
+                    }
+                };
+
+                const rzp = new window.Razorpay(options);
+                rzp.on('payment.failed', function (failureResponse) {
+                    setFormError(failureResponse.error?.description || 'Payment failed. Please try again.');
+                });
+                rzp.open();
+                return;
+            }
 
             const endpoint = paymentGateway === 'phonepe' ? '/BookNow/StartPhonePePayment' : '/BookNow/StartPaytmPayment';
             const resp = await axios.post(endpoint, payload);
@@ -821,12 +896,24 @@ const App = ({ rules }) => {
                                             <label className="form-label-crisp"><i className="bi bi-credit-card"></i> Payment *</label>
                                             <div className="custom-dropdown custom-dropdown-payment">
                                                 <div className="custom-dropdown-toggle" onClick={() => setIsPaymentDropdownOpen(!isPaymentDropdownOpen)}>
-                                                    <span className="fw-semibold">Paytm (UPI / Card)</span>
+                                                    <span className="fw-semibold">
+                                                        {paymentGateway === 'paytm' ? 'Paytm (UPI / Card)' : 'Razorpay (UPI / Card)'}
+                                                    </span>
                                                 </div>
                                                 {isPaymentDropdownOpen && (
                                                     <div className="custom-dropdown-menu">
                                                         <div
-                                                            className="custom-dropdown-option selected"
+                                                            className={`custom-dropdown-option ${paymentGateway === 'razorpay' ? 'selected' : ''}`}
+                                                            onClick={() => {
+                                                                setValue('paymentGateway', 'razorpay');
+                                                                setIsPaymentDropdownOpen(false);
+                                                                trigger('paymentGateway');
+                                                            }}
+                                                        >
+                                                            Razorpay (UPI / Cards / NetBanking)
+                                                        </div>
+                                                        <div
+                                                            className={`custom-dropdown-option ${paymentGateway === 'paytm' ? 'selected' : ''}`}
                                                             onClick={() => {
                                                                 setValue('paymentGateway', 'paytm');
                                                                 setIsPaymentDropdownOpen(false);
@@ -838,7 +925,7 @@ const App = ({ rules }) => {
                                                     </div>
                                                 )}
                                             </div>
-                                            <input type="hidden" value="paytm" {...register('paymentGateway')} />
+                                            <input type="hidden" {...register('paymentGateway')} />
                                         </div>
                                     </div>
 

@@ -24,22 +24,26 @@ namespace FossTech.Controllers
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IPhonePeConfiguration _phonePeConfiguration;
         private readonly IPaytmConfiguration _paytmConfiguration;
+        private readonly IRazorPayConfiguration _razorPayConfiguration;
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly PhonePeService _phonePeService;
         private readonly PaytmService _paytmService;
+        private readonly RazorpayService _razorpayService;
         private readonly IEmailConfiguration _emailConfiguration;
         private readonly IEmailService _emailService;
         private readonly ITemplateHelper _templateHelper;
 
-        public BookNowController(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor, IPhonePeConfiguration phonePeConfiguration, IPaytmConfiguration paytmConfiguration, IWebHostEnvironment webHostEnvironment, PhonePeService phonePeService, PaytmService paytmService, IEmailConfiguration emailConfiguration, IEmailService emailService, ITemplateHelper templateHelper)
+        public BookNowController(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor, IPhonePeConfiguration phonePeConfiguration, IPaytmConfiguration paytmConfiguration, IRazorPayConfiguration razorPayConfiguration, IWebHostEnvironment webHostEnvironment, PhonePeService phonePeService, PaytmService paytmService, RazorpayService razorpayService, IEmailConfiguration emailConfiguration, IEmailService emailService, ITemplateHelper templateHelper)
         {
             _context = context;
             _httpContextAccessor = httpContextAccessor;
             _phonePeConfiguration = phonePeConfiguration;
             _paytmConfiguration = paytmConfiguration;
+            _razorPayConfiguration = razorPayConfiguration;
             _webHostEnvironment = webHostEnvironment;
             _phonePeService = phonePeService;
             _paytmService = paytmService;
+            _razorpayService = razorpayService;
             _emailConfiguration = emailConfiguration;
             _emailService = emailService;
             _templateHelper = templateHelper;
@@ -275,6 +279,132 @@ namespace FossTech.Controllers
             }
 
             return Ok(new { success = true, discountAmount });
+        }
+
+        [HttpPost("[controller]/StartRazorpayPayment")]
+        public async Task<IActionResult> StartRazorpayPayment([FromBody] PaymentRequest request)
+        {
+            try
+            {
+                if (request == null)
+                {
+                    return BadRequest(new { message = "Payment request is empty." });
+                }
+
+                if (request.Amount <= 0)
+                {
+                    return BadRequest(new { message = "Invalid payment amount." });
+                }
+
+                var travelRoute = await _context.TravelRoutes
+                    .FirstOrDefaultAsync(rpp => rpp.Id == request.TravelRouteId);
+
+                if (travelRoute == null)
+                {
+                    return NotFound(new { message = "Travel route not found." });
+                }
+
+                var pickupPoint = await _context.PickupPoints
+                    .FirstOrDefaultAsync(p => p.Id == request.PickupPointId);
+                if (pickupPoint == null)
+                {
+                    return NotFound(new { message = "Pickup point not found." });
+                }
+
+                var ip = _httpContextAccessor?.HttpContext?.Connection?.RemoteIpAddress?.ToString() ?? "127.0.0.1";
+                var address = new Address
+                {
+                    FullName = request.FullName,
+                    MobileNumber = request.MobileNumber,
+                    Email = request.Email,
+                    Ip = ip
+                };
+
+                var meal = (request.LunchId > 0 && request.LunchId != 5)
+                    ? (await _context.Meals.FirstOrDefaultAsync(x => x.Id == request.LunchId) ?? await _context.Meals.FirstOrDefaultAsync(x => x.Price > 0))
+                    : null;
+                var breakfast = request.BreakfastId.HasValue && request.BreakfastId.Value > 0
+                    ? await _context.Breakfasts.FirstOrDefaultAsync(x => x.Id == request.BreakfastId.Value)
+                    : null;
+
+                _context.Add(address);
+                await _context.SaveChangesAsync();
+
+                var order = new Models.Order
+                {
+                    Ip = ip,
+                    PaymentStatus = "Pending",
+                    Amount = request.Amount,
+                    Status = "Pending",
+                    AddressId = address.Id,
+                    TransactionId = Guid.NewGuid().ToString(),
+                    PaymentId = Guid.NewGuid().ToString("N").Substring(0, 15),
+                    Location = pickupPoint.Location,
+                    Area = pickupPoint.Area,
+                    Time = pickupPoint.Time,
+                    Name = travelRoute.Name,
+                    NumberOfPassengers = request.NumberOfPassengers,
+                    BusType = request.IsAcBus ? "AC" : "Non-AC",
+                    BreakfastIncluded = request.BreakfastIncluded,
+                    CreatedAt = DateTime.Now,
+                    TravelDate = request.TravelDate,
+                    LunchName = meal?.Name ?? "No Meal",
+                    BreakfastName = breakfast?.Name ?? "No Breakfast",
+                };
+
+                _context.Add(order);
+                await _context.SaveChangesAsync();
+
+                int amountInPaise = (int)Math.Round(request.Amount * 100);
+                var notes = new Dictionary<string, string>
+                {
+                    { "booking_id", order.Id.ToString() },
+                    { "route", travelRoute.Name ?? "" },
+                    { "mobile", request.MobileNumber ?? "" }
+                };
+
+                var (success, razorpayOrderId, errorMsg) = await _razorpayService.CreateOrderAsync(
+                    amountInPaise,
+                    $"order_{order.Id}",
+                    "INR",
+                    notes);
+
+                if (!success)
+                {
+                    order.Status = "FAILED";
+                    order.PaymentStatus = "FAILED";
+                    _context.Update(order);
+                    await _context.SaveChangesAsync();
+                    return StatusCode(500, new { message = errorMsg ?? "Failed to initialize Razorpay payment." });
+                }
+
+                order.TransactionId = razorpayOrderId;
+                _context.Update(order);
+                await _context.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    orderId = order.Id,
+                    razorpayOrderId = razorpayOrderId,
+                    razorpayKey = _razorPayConfiguration.KeyID,
+                    amount = amountInPaise,
+                    currency = "INR",
+                    name = "Krishna Mumbai Darshan",
+                    description = $"Booking #{order.Id} - {travelRoute.Name}",
+                    prefill = new
+                    {
+                        name = request.FullName,
+                        email = request.Email,
+                        contact = request.MobileNumber
+                    },
+                    verifyUrl = "/BookNow/VerifyRazorpayPayment"
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error in StartRazorpayPayment: " + ex.ToString());
+                return StatusCode(500, new { message = ex.Message, error = ex.ToString() });
+            }
         }
 
         [HttpPost("[controller]/StartPhonePePayment")]

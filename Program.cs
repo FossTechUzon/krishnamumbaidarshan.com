@@ -92,12 +92,15 @@ mvcBuilder.AddRazorRuntimeCompilation();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IEmailConfiguration>(builder.Configuration.GetSection("EmailConfiguration").Get<EmailConfiguration>());
 builder.Services.AddSingleton<IPhonePeConfiguration>(builder.Configuration.GetSection("PhonePeConfiguration").Get<PhonePeConfiguration>() ?? new PhonePeConfiguration());
+builder.Services.AddSingleton<IRazorPayConfiguration>(builder.Configuration.GetSection("RazorPayConfiguration").Get<RazorPayConfiguration>() ?? new RazorPayConfiguration());
 builder.Services.AddSingleton<IPaytmConfiguration, DynamicPaytmConfiguration>();
 builder.Services.AddHttpClient(); 
 builder.Services.AddHttpClient<PhonePeService>();
 builder.Services.AddHttpClient<PaytmService>();
+builder.Services.AddHttpClient<RazorpayService>();
 builder.Services.AddScoped<PhonePeService>();
 builder.Services.AddScoped<PaytmService>();
+builder.Services.AddScoped<RazorpayService>();
 builder.Services.ConfigureWritable<WebsiteSettings>(builder.Configuration.GetSection("WebsiteSettings"));
 
 
